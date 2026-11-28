@@ -69,11 +69,22 @@ func update_state(delta: float) -> void:
 	if stalker_manager.debug_label != null:
 		stalker_manager.debug_label.text = str(self.name)
 
+	# Player detected: transition to SurveilState.
+	if (
+		stalker.is_player_detected
+		and is_instance_valid(stalker.target)
+	):
+		print_debug("[SearchingState] Player detected. Switching to SurveilState.")
+
+		stalker_manager.change_state(
+			stalker_manager.surveilState
+		)
+		return
+
 	if not has_search_target:
 		stalker.movement_component.stop_movement()
 		return
 
-	# Search using running speed.
 	var run_speed := stalker.movement_component.movement_definition.run_speed
 
 	stalker.movement_component.move_to(
@@ -84,7 +95,6 @@ func update_state(delta: float) -> void:
 
 	if is_target_reached():
 		_on_target_reached()
-
 
 # =========================================================
 # Target Checking
@@ -114,6 +124,7 @@ func setup_candidates_pos() -> void:
 # =========================================================
 
 func _on_target_reached() -> void:
+	print("[SearchingState] Target reached: ", target)
 	stalker.movement_component.stop_movement()
 	stalker.movement_component.clear_target()
 
@@ -143,6 +154,14 @@ func _on_target_reached() -> void:
 # =========================================================
 
 func _select_next_target() -> void:
+	print(
+	"[SearchingState] Current position: ",
+	stalker.global_position,
+	" | New target: ",
+	target,
+	" | Distance: ",
+	stalker.global_position.distance_to(target)
+)
 	if target_positions.is_empty():
 		has_search_target = false
 		return

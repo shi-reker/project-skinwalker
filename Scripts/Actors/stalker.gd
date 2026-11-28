@@ -16,7 +16,7 @@ class_name StalkerActor
 @export var detection_component: DetectionComponent
 
 @onready var state_machine: StalkerStateMachine = $StateMachine
-
+@export var capture_distance: float = 24.0
 
 # =========================================================
 # AI Data
@@ -178,9 +178,24 @@ func add_hint() -> void:
 
 	if is_instance_valid(EnvironmentManager.home_node):
 		hints = EnvironmentManager.reveal_hints(hints)
+func check_capture_distance() -> void:
+	if state_machine == null:
+		return
 
-func _physics_process(_delta: float) -> void:
-	print(
-		"[StalkerActor] State: ",
-		state_machine.current_state.name
+	if state_machine.current_state == state_machine.captureState:
+		return
+
+	var player := target
+
+	if not is_instance_valid(player):
+		return
+
+	var distance := global_position.distance_to(
+		player.global_position
 	)
+
+	if distance <= capture_distance:
+		state_machine.change_state(state_machine.captureState)
+		
+func _physics_process(_delta: float) -> void:
+	check_capture_distance()

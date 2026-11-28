@@ -19,7 +19,7 @@ radius = 8.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bj6gk"]
 shader = ExtResource("11_mmacj")
-shader_parameter/contrast = 2.4710001173725002
+shader_parameter/contrast = 2.4710001173725
 shader_parameter/brightness = 0.25600005966000006
 
 [node name="Stalker" type="CharacterBody2D" unique_id=1888125872 node_paths=PackedStringArray("movement_component", "animation", "sprite", "detection_component")]
@@ -68,6 +68,7 @@ state_code = 2
 
 [node name="CaptureState" type="Node" parent="StateMachine" unique_id=399018609]
 script = ExtResource("10_x4g44")
+capture_duration = null
 state_name = &"CaptureState"
 state_code = 3
 
@@ -96,7 +97,7 @@ position = Vector2(2, -12)
 scale = Vector2(0.8951613, 0.89516145)
 sprite_frames = ExtResource("11_07o07")
 animation = &"down"
-frame_progress = 0.8623213
+frame_progress = 0.6327936
 script = ExtResource("11_bj6gk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=776928643]

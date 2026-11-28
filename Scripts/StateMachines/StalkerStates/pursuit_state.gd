@@ -7,7 +7,7 @@ class_name PursuitState
 # Configuration
 # =========================================================
 
-const CATCH_DISTANCE: float = 50.0
+const CATCH_DISTANCE: float = 16.0
 
 var stalker: StalkerActor
 
@@ -93,12 +93,6 @@ func _pursue_visible_player(delta: float) -> void:
 	var distance := stalker.global_position.distance_to(
 		player.global_position
 	)
-
-	# Capture the player when close enough.
-	if distance <= CATCH_DISTANCE:
-		stalker.movement_component.stop_movement()
-		stalker_manager.change_state(stalker_manager.captureState)
-		return
 
 	# Chase using running speed.
 	stalker.movement_component.move_to(

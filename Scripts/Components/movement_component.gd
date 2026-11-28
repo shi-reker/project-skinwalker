@@ -248,18 +248,10 @@ func _apply_movement(
 		else movement_definition.deceleration
 	)
 
-	print("Actor: ", actor.name)
-	print("Current velocity: ", actor.velocity)
-	print("Target velocity: ", target_velocity)
-	print("Acceleration: ", acceleration_rate)
-	print("Delta: ", delta)
-
 	actor.velocity = actor.velocity.move_toward(
 		target_velocity,
 		acceleration_rate * delta
 	)
-
-	print("New velocity: ", actor.velocity)
 
 	actor.move_and_slide()
 
@@ -294,11 +286,11 @@ func _debug_navigation(
 
 	_debug_elapsed = 0.0
 
-	print_debug(
-		"[MovementComponent] actor=", actor.name,
-		" goal=", destination,
-		" distance=", distance,
-		" navigation_finished=", navigator.is_navigation_finished(),
-		" map_valid=", navigator.get_navigation_map().is_valid(),
-		" velocity=", actor.velocity
-	)
+	#print_debug(
+		#"[MovementComponent] actor=", actor.name,
+		#" goal=", destination,
+		#" distance=", distance,
+		#" navigation_finished=", navigator.is_navigation_finished(),
+		#" map_valid=", navigator.get_navigation_map().is_valid(),
+		#" velocity=", actor.velocity
+	#)

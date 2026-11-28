@@ -9,9 +9,9 @@ radius = 50.0
 collision_layer = 0
 script = ExtResource("1_kd1gd")
 detect_shape = NodePath("DetectionShape")
-detect_radius = 100
 
 [node name="DetectionShape" type="CollisionShape2D" parent="." unique_id=782657549]
+scale = Vector2(2.5, 2.5)
 shape = SubResource("CircleShape2D_y8knx")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

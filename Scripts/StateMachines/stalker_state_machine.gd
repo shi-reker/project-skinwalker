@@ -3,6 +3,12 @@ extends StateMachine
 class_name StalkerStateMachine
 
 
+@export_group("Detection")
+@export var detection_loss_grace_period: float = 1.5
+
+var _detection_loss_timer: float = 0.0
+var _pending_detection_loss: bool = false
+
 # =========================================================
 # State Definitions
 # =========================================================
@@ -63,7 +69,7 @@ func setup(actor_node: CharacterBody2D) -> void:
 	super.setup(actor_node)
 
 	_initialize_states()
-
+	_update_debug_label()
 	print_debug(
 		"[StalkerStateMachine] Initialized: ",
 		stalker.name,
@@ -86,7 +92,6 @@ func _initialize_states() -> void:
 # =========================================================
 
 func update_current_state(delta: float) -> void:
-	print("[StalkerStateMachine] UPDATE CURRENT STATE")
 	super.update_current_state(delta)
 
 
@@ -137,6 +142,15 @@ func _log_state_change(
 		current_state_id
 	)
 
+func _update_debug_label() -> void:
+	if debug_label == null:
+		return
+
+	if current_state == null:
+		debug_label.text = "State: None"
+		return
+
+	debug_label.text = "State: " + str(current_state.state_name)
 
 # =========================================================
 # Detection Handling
@@ -144,10 +158,15 @@ func _log_state_change(
 
 func _on_detected(player: PlayerActor) -> void:
 	if is_instance_valid(player):
+		_pending_detection_loss = false
+		_detection_loss_timer = 0.0
+
 		_player_found(player)
 	else:
-		_player_not_found()
-
+		# Jangan langsung kehilangan target.
+		if not _pending_detection_loss:
+			_pending_detection_loss = true
+			_detection_loss_timer = detection_loss_grace_period
 
 func _player_found(player: PlayerActor) -> void:
 	stalker.target = player
@@ -198,5 +217,11 @@ func _player_not_found() -> void:
 		)
 
 func _process(delta: float) -> void:
-	print("[StalkerStateMachine] PROCESS RUNNING")
 	update_current_state(delta)
+
+	if _pending_detection_loss:
+		_detection_loss_timer -= delta
+
+	if _detection_loss_timer <= 0.0:
+		_pending_detection_loss = false
+		_player_not_found()
