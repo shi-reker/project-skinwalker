@@ -12,9 +12,15 @@
 [ext_resource type="SpriteFrames" uid="uid://d3vpl5bjmcmis" path="res://Resources/Stalker/stalker_frames.tres" id="11_07o07"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="11_bj6gk"]
 [ext_resource type="AudioStream" uid="uid://cisr3vddc4bq7" path="res://Assets/Audio/Sound Effects/Heavy Footsteps in Hall by ArchDweller.mp3" id="11_ibjgy"]
+[ext_resource type="Shader" uid="uid://bt62xn8furj1v" path="res://Shaders/stalker_shader.gdshader" id="11_mmacj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ibjgy"]
 radius = 8.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bj6gk"]
+shader = ExtResource("11_mmacj")
+shader_parameter/contrast = 2.4710001173725002
+shader_parameter/brightness = 0.25600005966000006
 
 [node name="Stalker" type="CharacterBody2D" unique_id=1888125872 node_paths=PackedStringArray("movement_component", "animation", "sprite", "detection_component")]
 script = ExtResource("1_stalker")
@@ -85,10 +91,12 @@ grow_horizontal = 2
 horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1170340803]
-position = Vector2(-3, -12)
+material = SubResource("ShaderMaterial_bj6gk")
+position = Vector2(2, -12)
+scale = Vector2(0.8951613, 0.89516145)
 sprite_frames = ExtResource("11_07o07")
 animation = &"down"
-frame_progress = 0.100469396
+frame_progress = 0.8623213
 script = ExtResource("11_bj6gk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=776928643]

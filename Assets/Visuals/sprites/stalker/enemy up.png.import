@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dco1kmghfww0j"
-path="res://.godot/imported/enemy char-Sheet 1.png-cd856c6dc5a4a82b73e9e78d4c69ed38.ctex"
+uid="uid://2gtkbmtwiger"
+path="res://.godot/imported/enemy up.png-97c2da56b6e9b5584e874c769c67a7a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/sprites/stalker/enemy char-Sheet 1.png"
-dest_files=["res://.godot/imported/enemy char-Sheet 1.png-cd856c6dc5a4a82b73e9e78d4c69ed38.ctex"]
+source_file="res://Assets/Visuals/sprites/stalker/enemy up.png"
+dest_files=["res://.godot/imported/enemy up.png-97c2da56b6e9b5584e874c769c67a7a4.ctex"]
 
 [params]
 

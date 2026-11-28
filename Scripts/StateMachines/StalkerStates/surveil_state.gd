@@ -5,7 +5,8 @@ class_name SurveilState
 @export_group("Stalking")
 @export var preferred_distance: float = 250.0
 @export var minimum_distance: float = 180.0
-@export var destination_update_threshold: float = 32.0
+@export var maximum_distance: float = 320.0
+@export var destination_update_threshold: float = 64.0
 
 @export_group("Aggression")
 @export var aggression_distance: float = 300.0
@@ -23,13 +24,18 @@ var _aggression_timer: float = 0.0
 var _lost_sight_timer: float = 0.0
 
 var _last_stalk_destination: Vector2 = Vector2.ZERO
+var _last_player_position: Vector2 = Vector2.ZERO
+
 var _has_stalk_destination: bool = false
+var _has_last_player_position: bool = false
 
 
 func enter(previous_state: StringName) -> void:
 	_aggression_timer = 0.0
 	_lost_sight_timer = 0.0
+
 	_has_stalk_destination = false
+	_has_last_player_position = false
 
 	if stalker == null:
 		return
@@ -49,6 +55,7 @@ func exit(next_state: StringName) -> void:
 		stalker.movement_component.clear_target()
 
 	_has_stalk_destination = false
+	_has_last_player_position = false
 
 
 func update_state(delta: float) -> void:
@@ -69,6 +76,7 @@ func update_state(delta: float) -> void:
 		return
 
 	var player := stalker.target
+
 	_lost_sight_timer = 0.0
 
 	# Player melihat stalker: langsung mengejar.
@@ -128,34 +136,55 @@ func _update_stalking_movement(
 	var movement := stalker.movement_component
 	var speed := movement.movement_definition.walk_speed
 
-	var direction_to_player := (
-		stalker.global_position.direction_to(player.global_position)
+	var player_moved := false
+
+	if _has_last_player_position:
+		player_moved = (
+			_last_player_position.distance_to(player.global_position)
+			>= destination_update_threshold
+		)
+
+	# Periksa apakah stalker berada di luar jarak ideal.
+	var outside_distance_range := (
+		distance < minimum_distance
+		or distance > maximum_distance
 	)
 
-	var desired_position: Vector2
-
-	if distance < preferred_distance:
-		# Terlalu dekat: menjauh dari player.
-		desired_position = (
-			player.global_position
-			- direction_to_player * preferred_distance
-		)
-	else:
-		# Jaga jarak dan bergerak mengikuti player.
-		desired_position = (
-			player.global_position
-			- direction_to_player * preferred_distance
-		)
-
-	# Perbarui target hanya jika player/stalker sudah berpindah cukup jauh.
-	if (
+	# Buat destination hanya ketika diperlukan.
+	var should_update_destination := (
 		not _has_stalk_destination
-		or _last_stalk_destination.distance_to(desired_position)
-		> destination_update_threshold
-	):
-		_last_stalk_destination = desired_position
-		_has_stalk_destination = true
+		or player_moved
+		or (
+			outside_distance_range
+			and movement.navigator != null
+			and movement.navigator.is_navigation_finished()
+		)
+	)
 
+	if should_update_destination:
+		var direction_to_player := (
+			stalker.global_position.direction_to(
+				player.global_position
+			)
+		)
+
+		# Titik tujuan berada pada jarak ideal dari player.
+		_last_stalk_destination = (
+			player.global_position
+			- direction_to_player * preferred_distance
+		)
+
+		_last_player_position = player.global_position
+
+		_has_stalk_destination = true
+		_has_last_player_position = true
+
+		print(
+			"[SurveilState] New destination: ",
+			_last_stalk_destination
+		)
+
+	# Gunakan destination yang stabil.
 	movement.move_to(
 		_last_stalk_destination,
 		delta,
@@ -167,7 +196,10 @@ func _update_stalking_movement(
 # AGGRESSION
 # --------------------------------------------------
 
-func _update_aggression_timer(distance: float, delta: float) -> void:
+func _update_aggression_timer(
+	distance: float,
+	delta: float
+) -> void:
 	if distance <= aggression_distance:
 		_aggression_timer += delta
 	else:
