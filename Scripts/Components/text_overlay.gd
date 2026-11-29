@@ -18,6 +18,7 @@ func _ready() -> void:
 		hide()
 
 func Spawn(_bg:Texture2D = NotifManager.blackBG, _mssg:String = ""):
+	show()
 	timer.start(2)
 	SpawnAnimation(_bg, _mssg)
 
