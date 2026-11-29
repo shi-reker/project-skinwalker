@@ -2,8 +2,8 @@ extends CharacterBody2D
 class_name PlayerActor
 
 @onready var movement: MovementComponent = $Components/MovementComponent
-@onready var state_machine: PlayerStateMachine = $StateMachine
 @onready var interact_pop_up: Control = $InteractPopUp
+@onready var stamBar:TextureProgressBar = $TextureProgressBar
 @export var animation: AnimationComponent
 @export var on_screen_detect: Area2D = null
 
@@ -15,29 +15,42 @@ var cur_interactables: Array[InteractableComponent] = []
 var holding_interact: bool = false
 var hold_target: InteractableComponent = null
 var is_interacting_with_house: bool = false
-
 var nearby_NPCs:Array[NPCActor] = []
+var is_disguised: bool = false
+var isRecharging: bool = false
 
 var player_hints: Array[HintDefinition] = []
 
-var is_disguised: bool = false
+const SPRINTDURATION := 5.0
+const SPRINTRECHARGE := 3.0
 
 func _ready() -> void:
 	add_to_group("player")
-	state_machine.setup(self)
 	interact_pop_up.hide()
 	movement.setup(self)
 	movement.direction_changed.connect(animation._on_movement_direction_changed)
 
-
 func _physics_process(delta: float) -> void:
+	var moveDir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var wants_sprint := Input.is_action_pressed("Sprint")
+	var isSprinting = wants_sprint and !isRecharging
+
+	if isSprinting:
+		if moveDir:
+			stamBar.value -= (stamBar.max_value / SPRINTDURATION) * delta
+			isRecharging = stamBar.value <= 0
+	else:
+		if stamBar.value >= 30:
+			isRecharging = false
+		stamBar.value += (stamBar.max_value / SPRINTRECHARGE) * delta
+
+	stamBar.value = clampf(stamBar.value, 0.0, stamBar.max_value)
 	movement.move_with_input(
-		Input.get_vector("move_left", "move_right", "move_up", "move_down"),
-		delta
+		moveDir,
+		delta, isSprinting
 	)
 	var label: Label = $Label
 	label.text = str(global_position)
-
 
 func set_interaction_available(available: bool, position: Vector2 = global_position) -> void:
 	can_interact = available

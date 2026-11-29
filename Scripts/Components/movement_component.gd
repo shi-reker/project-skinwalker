@@ -68,16 +68,17 @@ func _ready() -> void:
 # Manual Movement
 # =========================================================
 
-func move_with_input(direction: Vector2, delta: float) -> void:
+func move_with_input(direction: Vector2, delta: float, sprint:bool) -> void:
 	if movement_definition == null:
 		return
-
-	move_in_direction(
-		direction,
-		delta,
-		movement_definition.walk_speed
-	)
-
+	
+	var spd
+	if sprint:
+		spd = movement_definition.run_speed
+	else:
+		spd = movement_definition.walk_speed
+	
+	move_in_direction(direction, delta, spd)
 
 func move_in_direction(
 	direction: Vector2,

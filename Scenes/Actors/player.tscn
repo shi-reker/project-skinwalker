@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://d3jlynljihy0e" path="res://Scripts/Actors/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://vc0g7sdmcnqh" path="res://Scripts/Components/movement_component.gd" id="2_movement"]
-[ext_resource type="Script" uid="uid://pm6p8ifuqg4d" path="res://Scripts/StateMachines/player_state_machine.gd" id="3_state_machine"]
-[ext_resource type="Script" uid="uid://ijcu5f51cw6y" path="res://Scripts/StateMachines/PlayerStates/idle_state.gd" id="4_mqoqv"]
 [ext_resource type="Resource" uid="uid://c1x5dk6jqle6b" path="res://Resources/Player/player_moveDef.tres" id="5_movement_definition"]
 [ext_resource type="Texture2D" uid="uid://bycg5gscpt0l1" path="res://Assets/Visuals/sprites/player/female-char-Sheet.png" id="6_b2ja5"]
+[ext_resource type="Texture2D" uid="uid://cq0lr67rmojyr" path="res://Assets/Visuals/icons/Stamina empty.png" id="6_tvyim"]
+[ext_resource type="Texture2D" uid="uid://cmqegbtocc1ef" path="res://Assets/Visuals/icons/Stamina fill.png" id="7_4sjoo"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="7_tvyim"]
 
 [sub_resource type="Gradient" id="Gradient_sfcrp"]
@@ -230,14 +230,6 @@ script = ExtResource("2_movement")
 movement_definition = ExtResource("5_movement_definition")
 actor = NodePath("../..")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1831636250]
-script = ExtResource("3_state_machine")
-
-[node name="IdleState" type="Node" parent="StateMachine" unique_id=135366136]
-script = ExtResource("4_mqoqv")
-
-[node name="MoveState" type="Node" parent="StateMachine" unique_id=881009881]
-
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1170548618]
 color = Color(0, 0, 0, 1)
 energy = 8.11
@@ -307,6 +299,19 @@ offset_bottom = 23.0
 grow_horizontal = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=598633618]
+offset_left = 7.0
+offset_top = -11.0
+offset_right = 29.0
+offset_bottom = 11.0
+step = 0.1
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("6_tvyim")
+texture_over = ExtResource("6_tvyim")
+texture_progress = ExtResource("7_4sjoo")
+texture_progress_offset = Vector2(1, 1)
 
 [connection signal="area_entered" from="DetectArea" to="." method="_on_detect_area_area_entered"]
 [connection signal="area_exited" from="DetectArea" to="." method="_on_detect_area_area_exited"]
