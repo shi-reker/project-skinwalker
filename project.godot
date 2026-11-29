@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="project skinwalker"
-run/main_scene="uid://ufv38cgpwhj6"
+run/main_scene="uid://cujnjxthnql4w"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -26,6 +26,7 @@ SoundManager="*uid://c033tldb0wexa"
 DialogueManager="*uid://dhmh0nxiyifc8"
 DebugManager="*uid://b0chii7bb0yvf"
 PauseManager="*uid://cepxswefambiy"
+NotifManager="*uid://2m8822gy7uda"
 
 [display]
 

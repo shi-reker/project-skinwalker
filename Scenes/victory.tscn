@@ -1,23 +1,78 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cxurr6odoosn8"]
 
-[ext_resource type="Theme" uid="uid://c3lmp4q05ajph" path="res://Assets/UI/pause_button_theme.tres" id="1_victory"]
+[ext_resource type="Script" uid="uid://4xotwofg2xs" path="res://Scripts/Menus/victory.gd" id="1_1dl4n"]
+[ext_resource type="Texture2D" uid="uid://5q0h8b3ks7jr" path="res://Assets/Game Over & Victory Screens/Victory.png" id="1_1fp7o"]
+[ext_resource type="Texture2D" uid="uid://cbhj0iaxuwqr8" path="res://Assets/Game Over & Victory Screens/retry butotn idle 2.png" id="3_vjssh"]
+[ext_resource type="Texture2D" uid="uid://76cruryi51v0" path="res://Assets/Game Over & Victory Screens/retry butotn pressed 2.png" id="4_fxnk1"]
+[ext_resource type="Texture2D" uid="uid://b83jqeq7egrq5" path="res://Assets/Game Over & Victory Screens/retry butotn hover 2.png" id="5_rpxkf"]
+[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="6_oogxl"]
+[ext_resource type="Texture2D" uid="uid://bwn16uqn1y4ri" path="res://Assets/Game Over & Victory Screens/to menu button idle.png" id="7_nfg8y"]
+[ext_resource type="Texture2D" uid="uid://bjfrn3upusq0h" path="res://Assets/Game Over & Victory Screens/to menu button pressed.png" id="8_5v66y"]
+[ext_resource type="Texture2D" uid="uid://bbnol7u7271to" path="res://Assets/Game Over & Victory Screens/to menu button hover.png" id="9_apju7"]
 
-[node name="Control" type="Control"]
+[sub_resource type="LabelSettings" id="LabelSettings_k74ab"]
+font = ExtResource("6_oogxl")
+font_size = 60
+
+[node name="Victory" type="CanvasLayer" unique_id=2071342845]
+script = ExtResource("1_1dl4n")
+
+[node name="BG" type="TextureRect" parent="." unique_id=1492446825]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_1fp7o")
+
+[node name="UI" type="Control" parent="." unique_id=888863623]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_victory")
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="."]
+[node name="PlayAgain" type="TextureButton" parent="UI" unique_id=695335551]
+layout_mode = 0
+offset_left = 1075.0
+offset_top = 650.0
+offset_right = 1482.0
+offset_bottom = 730.0
+texture_normal = ExtResource("3_vjssh")
+texture_pressed = ExtResource("4_fxnk1")
+texture_hover = ExtResource("5_rpxkf")
+
+[node name="Label" type="Label" parent="UI/PlayAgain" unique_id=363432291]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 0.04
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "YOU MADE IT HOME"
-horizontal_alignment = 1
+text = "Play Again"
+label_settings = SubResource("LabelSettings_k74ab")
 vertical_alignment = 1
+
+[node name="BackToMenu" type="TextureButton" parent="UI" unique_id=1890958129]
+layout_mode = 0
+offset_left = 915.0
+offset_top = 750.0
+offset_right = 1428.0
+offset_bottom = 830.0
+texture_normal = ExtResource("7_nfg8y")
+texture_pressed = ExtResource("8_5v66y")
+texture_hover = ExtResource("9_apju7")
+
+[node name="Label" type="Label" parent="UI/BackToMenu" unique_id=1919150707]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.96
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back to Menu"
+label_settings = SubResource("LabelSettings_k74ab")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="UI/PlayAgain" to="." method="_on_play_again_mouse_entered"]
+[connection signal="pressed" from="UI/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="mouse_entered" from="UI/BackToMenu" to="." method="_on_back_to_menu_mouse_entered"]
+[connection signal="pressed" from="UI/BackToMenu" to="." method="_on_back_to_menu_pressed"]

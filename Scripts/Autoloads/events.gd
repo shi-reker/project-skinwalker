@@ -1,7 +1,7 @@
 extends Node
 
 var world: World
-
+var ending:int
 var is_camera_nearby: bool = false
 var is_npc_nearby: bool = false
 
@@ -33,4 +33,4 @@ func resolve_house_entry(is_home: bool, stalker_detected: bool = false):
 
 func reset_nearby_checks():
 	is_camera_nearby = false
-	is_npc_nearby = false  
+	is_npc_nearby = false

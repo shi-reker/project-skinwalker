@@ -17,4 +17,10 @@ Tilemap Assets:
 	"Pixel Houses" by Fin_nio
 	"Trick or Treat Town", "Cozy Town" by Spaceyyy
 	"Modern Interiors" by LimeZu
-	
+	"Summer Plains 32x32" by schwarnhild
+	"Pixelarium - Grasslands 16x16" by LukeThePolice
+	"rpg Urban Kit" by kenney
+	"Cozy Town" by Spaceyyy
+	"16x16 RPG character" by route1rodent
+	"Weird Horror Asset Pack" by pixelpata
+	"Haunted Forest" by CaffeinatedCreature

@@ -1,0 +1,53 @@
+WEIRD HORROR ASSET PACK
+ASSET LICENSE - VERSION 1.0
+
+
+Creator credit: @pixelpata (Instagram)
+https://www.instagram.com/pixelpata/
+Originally shared for The Monster Bash - Bash.tv Halloween Game Jam 2026.
+
+ABOUT THIS PACK
+This pack contains original pixel-art horror assets made by hand in Aseprite
+using the SLSO8 color palette. The artwork was not AI-generated.
+
+1. PERMITTED USES
+You may:
+- Use the assets in personal, educational, and other noncommercial games or
+  creative projects, including projects created outside The Monster Bash jam.
+- Use the assets in Bash.tv or other development tools, subject to the AI
+  restrictions below.
+- Edit, recolor, animate, or adapt the assets yourself for noncommercial projects.
+- Share and publish finished noncommercial games and projects containing the
+  assets, as long as you provide the required credit.
+
+2. REQUIRED ATTRIBUTION
+Credit the original artist in your game's credits, itch.io description, or
+another reasonably visible location.
+
+Suggested credit:
+"Original pixel art by @pixelpata (Instagram)."
+
+If you modify or adapt the artwork, also make clear that your version is based
+on the original artwork. Suggested wording:
+"Modified artwork based on original assets by @pixelpata (Instagram)."
+
+3. RESTRICTIONS
+You may not:
+- Use the assets or adaptations of them in commercial projects, products, or
+  other monetized uses without separate permission from the artist.
+- Use AI tools to modify, transform, extend, or generate artwork based on these
+  assets. Do not submit the assets as reference images or prompts for AI artwork
+  generation.
+- Use the assets to train, fine-tune, or assemble datasets for AI models.
+- Sell, repackage, or redistribute the original assets as a standalone asset
+  pack, whether modified or unmodified.
+- Present the original artwork as your own or omit the required credit.
+
+4. OWNERSHIP
+The artist retains all rights they hold in the original artwork. You retain
+rights in your own original contributions to a project, subject to this license.
+This license does not transfer ownership of the assets.
+
+5. DISCLAIMER
+The assets are provided "as is" without warranties of any kind. The artist
+and Bash.tv are not responsible for issues arising from their use.

@@ -20,6 +20,7 @@ height = 18.0
 radius = 55.0
 
 [node name="NPC" type="CharacterBody2D" unique_id=676992456 node_paths=PackedStringArray("quest_component", "sprite", "animation") groups=["npc"]]
+disable_mode = 1
 script = ExtResource("1_npc")
 quest_component = NodePath("Components/QuestComponent")
 sprite = NodePath("Sprite2D2")
@@ -31,10 +32,9 @@ animation = NodePath("AnimatedSprite2D")
 movement_definition = ExtResource("4_0t8mi")
 actor = NodePath("../..")
 
-[node name="FollowComponent" type="Node" parent="Components" unique_id=1923050650 node_paths=PackedStringArray("actor", "movement_component") groups=["npc"]]
+[node name="FollowComponent" type="Node" parent="Components" unique_id=1923050650 node_paths=PackedStringArray("actor") groups=["npc"]]
 script = ExtResource("7_follow")
 actor = NodePath("../..")
-movement_component = NodePath("")
 
 [node name="QuestComponent" type="Node" parent="Components" unique_id=1324082495]
 script = ExtResource("7_quest")
