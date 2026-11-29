@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://2xyiim153ei6"]
+
+[ext_resource type="Script" uid="uid://fvpt752bv6hw" path="res://Scripts/Menus/game_over.gd" id="1_j3ryr"]
+[ext_resource type="Texture2D" uid="uid://bod2giexije8p" path="res://Assets/Game Over Screens/gameover2.png" id="2_j3ryr"]
+[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="3_gjtdd"]
+[ext_resource type="Texture2D" uid="uid://dqhpn5fx231ew" path="res://Assets/Game Over Screens/retry butotn.png" id="4_uylih"]
+[ext_resource type="Texture2D" uid="uid://xhae4mxbq5wg" path="res://Assets/Game Over Screens/to menu button.png" id="5_3817r"]
+[ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="6_mitgx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y8knx"]
+font = ExtResource("3_gjtdd")
+font_size = 110
+
+[sub_resource type="LabelSettings" id="LabelSettings_pkeh2"]
+font = ExtResource("3_gjtdd")
+font_size = 36
+
+[sub_resource type="SystemFont" id="SystemFont_c53bp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_53qbn"]
+font = SubResource("SystemFont_c53bp")
+font_size = 60
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gs2es"]
+shader = ExtResource("6_mitgx")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.046000002185
+shader_parameter/scanlines_width = 0.030000001425
+shader_parameter/grille_opacity = 0.058000002755
+shader_parameter/resolution = Vector2(1920, 1080)
+shader_parameter/pixelate = true
+shader_parameter/roll = false
+shader_parameter/roll_speed = 1.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 0.10000000149012
+shader_parameter/distort_intensity = 0.00400000019
+shader_parameter/noise_opacity = 0.122000005795
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.2070000098325
+shader_parameter/aberration = 0.00900004792750008
+shader_parameter/brightness = 1.0
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.06800000323
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.326000015485
+
+[node name="GameOver" type="CanvasLayer" unique_id=1188413750 node_paths=PackedStringArray("UIBlock", "bg", "sub")]
+script = ExtResource("1_j3ryr")
+UIBlock = NodePath("UI")
+bg = NodePath("BG")
+sub = NodePath("UI/Texts/Subtitle")
+
+[node name="BG" type="TextureRect" parent="." unique_id=248851018]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_j3ryr")
+
+[node name="UI" type="VBoxContainer" parent="." unique_id=1654665714]
+anchors_preset = -1
+anchor_left = 0.83
+anchor_top = 0.5
+anchor_right = 0.83
+anchor_bottom = 0.5
+offset_left = -660.0
+offset_top = -320.5
+offset_bottom = 320.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 300
+
+[node name="Texts" type="VBoxContainer" parent="UI" unique_id=1537964252]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/Texts" unique_id=1141628800]
+layout_mode = 2
+text = "game over"
+label_settings = SubResource("LabelSettings_y8knx")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Subtitle" type="Label" parent="UI/Texts" unique_id=1017853125]
+layout_mode = 2
+text = "You've Been Caught by The Stalker"
+label_settings = SubResource("LabelSettings_pkeh2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="UI" unique_id=423017722]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Retry" type="TextureButton" parent="UI/Buttons" unique_id=496679712]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_uylih")
+texture_pressed = ExtResource("4_uylih")
+texture_hover = ExtResource("4_uylih")
+
+[node name="Label" type="Label" parent="UI/Buttons/Retry" unique_id=1911077716]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.94
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Retry"
+label_settings = SubResource("LabelSettings_53qbn")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BackToMenu" type="TextureButton" parent="UI/Buttons" unique_id=1235537067]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("5_3817r")
+texture_pressed = ExtResource("5_3817r")
+texture_hover = ExtResource("5_3817r")
+
+[node name="Label" type="Label" parent="UI/Buttons/BackToMenu" unique_id=443481900]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.96
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_53qbn")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VHSShader" type="ColorRect" parent="." unique_id=2004100088]
+material = SubResource("ShaderMaterial_gs2es")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="UI/Buttons/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="UI/Buttons/BackToMenu" to="." method="_on_back_to_menu_pressed"]
