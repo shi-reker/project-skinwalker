@@ -30,10 +30,10 @@ offset_bottom = 40.0
 
 [node name="PlayAgain" type="TextureButton" parent="UI" unique_id=695335551]
 layout_mode = 0
-offset_left = 1075.0
-offset_top = 650.0
-offset_right = 1482.0
-offset_bottom = 730.0
+offset_left = 1391.0
+offset_top = 585.0
+offset_right = 1798.0
+offset_bottom = 665.0
 texture_normal = ExtResource("3_vjssh")
 texture_pressed = ExtResource("4_fxnk1")
 texture_hover = ExtResource("5_rpxkf")
@@ -52,10 +52,10 @@ vertical_alignment = 1
 
 [node name="BackToMenu" type="TextureButton" parent="UI" unique_id=1890958129]
 layout_mode = 0
-offset_left = 915.0
-offset_top = 750.0
-offset_right = 1428.0
-offset_bottom = 830.0
+offset_left = 1231.0
+offset_top = 685.0
+offset_right = 1744.0
+offset_bottom = 765.0
 texture_normal = ExtResource("7_nfg8y")
 texture_pressed = ExtResource("8_5v66y")
 texture_hover = ExtResource("9_apju7")
