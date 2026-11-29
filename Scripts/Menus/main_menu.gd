@@ -25,7 +25,6 @@ func _on_music_finished() -> void:
 func _on_music_delay_timeout() -> void:
 	SoundManager.start_menu_music()
 	
-
 func _on_play_pressed() -> void:
 	SoundManager.play_button_sfx()
 	get_tree().change_scene_to_file("res://Scenes/alt-world.tscn")
@@ -41,7 +40,11 @@ func _on_options_pressed() -> void:
 func _on_exit_pressed() -> void:
 	SoundManager.quit_button_sfx()
 	get_tree().quit()
-	
+
+func _on_credits_pressed() -> void:
+	SoundManager.general_button_sfx()
+	pass # Replace with function body.
+
 func _on_play_mouse_entered() -> void:
 	SoundManager._play_ui_hover(SoundManager.tv_on_sfx)
 	SoundManager._play_ui_hover(SoundManager.tv_static_on_sfx)

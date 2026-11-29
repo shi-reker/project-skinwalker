@@ -1,9 +1,11 @@
 extends Node
 
-var debug_label: Label
+var debug_label: Label = null
 var _debug_elapsed: float = 0
 
 func setup(_debug_label: Label):
+	if _debug_label == null:
+		return
 	debug_label = _debug_label
 	debug_label.show()
 	print_debug("yesssss")
