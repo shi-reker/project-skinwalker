@@ -9,14 +9,15 @@ func setup(_debug_label: Label):
 	print_debug("yesssss")
 
 func _process(delta: float) -> void:
+	if debug_label == null:
+		return
 	_debug_elapsed += delta
-	if _debug_elapsed >= 1.0:
+	if _debug_elapsed >= 2.0:
 		debug_label.text = "debug turned on"
-	_debug_elapsed = 0.0
+		_debug_elapsed = 0.0
 
 func add_debug(text: String, node_name: String = ""):
 	if debug_label != null:
-		debug_label.text = "showing"
 		debug_label.text += "\n"+ node_name + " " + text
 	else: 
 		print_debug("whereeeee")

@@ -1,0 +1,2 @@
+extends TextureProgressBar
+class_name InteractionProgressBar

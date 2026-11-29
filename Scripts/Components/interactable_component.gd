@@ -1,12 +1,14 @@
 extends Area2D
 class_name InteractableComponent
 
+signal interaction_ended
+
 @export var interact_name: String = ""
 @export var is_interactable: bool = true
 @export var weight: ItemManager.Weight = ItemManager.Weight.NONE
 
 var entity: Node2D
-var progress_bar: ProgressBar = null
+var progress_bar: TextureProgressBar
 var interact: Callable = func (): pass
 
 var _holding: bool = false
@@ -19,6 +21,12 @@ const WEIGHT_DURATION := {
 	ItemManager.Weight.MEDIUM: 20,
 	ItemManager.Weight.HEAVY: 30,
 }
+const PROGRESS_BAR_SCENE: PackedScene = preload(
+	"res://Scenes/Components/interaction_progress_bar.tscn"
+)
+
+func _ready() -> void:
+	_ensure_progress_bar()
 
 func setup(_entity: Node2D, name: String = "", _weight: ItemManager.Weight = ItemManager.Weight.NONE, _interact: Callable = Callable()):
 	entity = _entity
@@ -26,10 +34,23 @@ func setup(_entity: Node2D, name: String = "", _weight: ItemManager.Weight = Ite
 		interact_name = name 
 	if _weight != ItemManager.Weight.NONE:
 		weight = _weight
-		progress_bar = ProgressBar.new()
-		add_child(progress_bar)
+		_ensure_progress_bar()
 	if _interact.is_valid():
 		interact = _interact
+
+func _ensure_progress_bar() -> void:
+	if progress_bar != null or not WEIGHT_DURATION.has(weight):
+		return
+
+	progress_bar = PROGRESS_BAR_SCENE.instantiate() as TextureProgressBar
+	if progress_bar == null:
+		push_error("Interaction progress bar scene must have a TextureProgressBar root.")
+		return
+	add_child(progress_bar)
+	# go down a bit
+	progress_bar.position = Vector2(0, -20)
+	progress_bar.z_index = 100
+	progress_bar.hide()
 
 func begin_hold() -> void:
 	if not is_interactable:
@@ -37,6 +58,9 @@ func begin_hold() -> void:
 	if not WEIGHT_DURATION.has(weight):
 		# NONE should never reach here, but guard anyway
 		interact.call()
+		return
+	if progress_bar == null:
+		push_error("Weighted interaction has no progress bar instance.")
 		return
 
 	_holding = true
@@ -57,12 +81,14 @@ func cancel_hold() -> void:
 		_tween = null
 	_hide_progress_bar()
 	_hold_progress = 0.0
+	interaction_ended.emit()
 
 func _on_hold_finished() -> void:
 	if not _holding:
 		return
 	_holding = false
 	_hide_progress_bar()
+	interaction_ended.emit()
 	if interact.is_valid():
 		interact.call()
 
@@ -70,12 +96,12 @@ func _show_progress_bar() -> void:
 	if progress_bar == null:
 		return
 	progress_bar.value = 0.0
-	progress_bar.visible = true
+	progress_bar.show()
 
 func _hide_progress_bar() -> void:
 	if progress_bar == null:
 		return
-	progress_bar.visible = false
+	progress_bar.hide()
 
 func interact_with_player() -> void:
 	if not is_interactable:

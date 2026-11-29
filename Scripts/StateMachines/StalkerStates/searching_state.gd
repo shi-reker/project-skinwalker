@@ -11,16 +11,21 @@ class_name SearchingState
 
 var stalker: StalkerActor
 
+const ROUTE_RESTART_DELAY := 1.0
+
 
 # =========================================================
 # Search Data
 # =========================================================
 
 var target_positions: Array[Vector2] = []
+var search_route_cycle: Array[Vector2] = []
 var target: Vector2 = Vector2.ZERO
 
 var has_search_target: bool = false
 var investigating_last_known_position: bool = false
+var following_search_route: bool = false
+var route_restart_timer: float = 0.0
 
 
 # =========================================================
@@ -30,6 +35,13 @@ var investigating_last_known_position: bool = false
 func enter(previous_state: StringName) -> void:
 	if stalker == null:
 		return
+
+	target_positions.clear()
+	search_route_cycle.clear()
+	has_search_target = false
+	investigating_last_known_position = false
+	following_search_route = false
+	route_restart_timer = 0.0
 
 	if noise != null:
 		noise.play()
@@ -46,7 +58,8 @@ func enter(previous_state: StringName) -> void:
 		)
 	else:
 		investigating_last_known_position = false
-		setup_candidates_pos()
+		if not setup_search_route():
+			setup_candidates_pos()
 
 
 func exit(next_state: StringName) -> void:
@@ -81,6 +94,15 @@ func update_state(delta: float) -> void:
 		)
 		return
 
+	if route_restart_timer > 0.0:
+		route_restart_timer = maxf(route_restart_timer - delta, 0.0)
+		if route_restart_timer == 0.0:
+			target_positions = search_route_cycle.duplicate()
+			_select_next_target()
+		else:
+			stalker.movement_component.stop_movement()
+			return
+
 	if not has_search_target:
 		stalker.movement_component.stop_movement()
 		return
@@ -112,11 +134,50 @@ func is_target_reached() -> bool:
 # =========================================================
 
 func setup_candidates_pos() -> void:
+	following_search_route = false
+	search_route_cycle.clear()
+	route_restart_timer = 0.0
 	target_positions = EnvironmentManager.get_candidates_pos(
 		stalker.hints
 	)
 
 	_select_next_target()
+
+func setup_search_route() -> bool:
+	var route: Array[Street] = []
+	for street in EnvironmentManager.search_route_locs:
+		if is_instance_valid(street):
+			route.append(street)
+
+	if route.is_empty():
+		if not EnvironmentManager.search_route_locs.is_empty():
+			push_warning(
+				"[SearchingState] Search route has no valid streets."
+			)
+		return false
+
+	var closest_index := 0
+	var closest_distance := stalker.global_position.distance_squared_to(
+		route[0].global_position
+	)
+
+	for index in range(1, route.size()):
+		var distance := stalker.global_position.distance_squared_to(
+			route[index].global_position
+		)
+		if distance < closest_distance:
+			closest_index = index
+			closest_distance = distance
+
+	search_route_cycle.clear()
+	for offset in range(route.size()):
+		var route_index := (closest_index + offset) % route.size()
+		search_route_cycle.append(route[route_index].global_position)
+
+	target_positions = search_route_cycle.duplicate()
+	following_search_route = true
+	_select_next_target()
+	return true
 
 
 # =========================================================
@@ -137,11 +198,19 @@ func _on_target_reached() -> void:
 			"[SearchingState] Last-known position investigated."
 		)
 
-		# Continue searching the surrounding environment.
-		setup_candidates_pos()
+		if not setup_search_route():
+			setup_candidates_pos()
 		return
 
-	# Continue to the next candidate position.
+	if following_search_route and target_positions.is_empty():
+		has_search_target = false
+		route_restart_timer = ROUTE_RESTART_DELAY
+		print_debug(
+			"[SearchingState] Search route complete; restarting route."
+		)
+		return
+
+	# Continue to the next search destination.
 	_select_next_target()
 
 	if not has_search_target:
@@ -154,6 +223,20 @@ func _on_target_reached() -> void:
 # =========================================================
 
 func _select_next_target() -> void:
+	if following_search_route:
+		if target_positions.is_empty():
+			following_search_route = false
+			has_search_target = false
+			return
+
+		target = target_positions.pop_front()
+		has_search_target = true
+		print_debug(
+			"[SearchingState] Next route destination: ",
+			target
+		)
+		return
+
 	print(
 	"[SearchingState] Current position: ",
 	stalker.global_position,

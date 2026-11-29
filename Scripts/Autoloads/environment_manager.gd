@@ -15,6 +15,17 @@ class HomeHints:
 
 var street_nodes: Array[Street] = []
 var street_houses: Dictionary[Street, Array] = {} # street_node: [house_node1, house_node2]
+var search_route_locs: Array[Street] = []
+
+func setup(_home: House, _search_route_locs: Array[Street]) -> void:
+	search_route_locs = _search_route_locs.duplicate()
+	if search_route_locs.is_empty():
+		search_route_locs = street_nodes.duplicate()
+		if not search_route_locs.is_empty():
+			push_warning(
+				"EnvironmentManager: No search route configured; using registered street order."
+			)
+	set_home(_home)
 
 func set_home(house: House) -> void:
 	if not is_instance_valid(house):

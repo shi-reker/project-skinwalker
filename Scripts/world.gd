@@ -10,6 +10,7 @@ var last_track := -1
 @export var player: PlayerActor = null
 @export var stalker: StalkerActor = null
 @export var home: House = null
+@export var search_route_locs: Array[Street]
 
 #Rendering related variable
 @export var foreground: TileMapLayer
@@ -32,14 +33,19 @@ func _ready() -> void:
 	SoundManager.play_ambience("night", 1)
 	#Debugging
 	if active_debug_label == true:
-		print_debug(debug_label)
+		print_debug("connecting ",debug_label)
 		DebugManager.setup(debug_label)
 		DebugManager.add_debug("debug turned on")
 		
-	if home == null:
+	if not is_instance_valid(home):
 		EnvironmentManager.assign_home()
+		home = EnvironmentManager.home_node
+	if is_instance_valid(home):
+		EnvironmentManager.setup(home, search_route_locs)
 	else:
-		push_error("ADD HOME AND AND SETUP HOME VAR")
+		push_error("World: No home house is available.")
+	if EnvironmentManager.search_route_locs.is_empty():
+		push_warning("World: No valid search route streets are available.")
 	if stalker == null:
 		push_error("ADD STALKER AND SETUP STALKER VAR")
 	else:
@@ -56,6 +62,7 @@ func _ready() -> void:
 	
 	Events.home_entered.connect(_on_player_entered_home)
 	Events.player_captured.connect(_on_player_captured)
+	Events.setup(self)
 
 	# _apply_spawn_layout()
 	
@@ -103,8 +110,10 @@ func on_player_captured() -> void:
 
 func _on_player_entered_home():
 	print("gone home!")
-	if stalker.is_player_detected:
-		stalker.detected_player_entered_home()
+	Events.resolve_house_entry(
+		true,
+		is_instance_valid(stalker) and stalker.is_player_detected
+	)
 
 func _on_player_captured():
 	print_debug("YOU LOSEEEEE")
@@ -137,3 +146,12 @@ func play_next_gameplay_music() -> void:
 		return
 
 	play_next_gameplay_music()
+
+func game_over_captured():
+	get_tree().change_scene_to_file("res://Scenes/game_over_captured.tscn")
+func game_over_exposed():
+	get_tree().change_scene_to_file("res://Scenes/game_over_exposed.tscn")
+func game_over_tresspassed():
+	get_tree().change_scene_to_file("res://Scenes/game_over_tresspassing.tscn")
+func game_won():
+	get_tree().change_scene_to_file("res://Scenes/victory.tscn")
