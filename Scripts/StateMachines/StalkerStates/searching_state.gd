@@ -11,9 +11,6 @@ class_name SearchingState
 
 var stalker: StalkerActor
 
-const ROUTE_RESTART_DELAY := 1.0
-
-
 # =========================================================
 # Search Data
 # =========================================================
@@ -21,11 +18,11 @@ const ROUTE_RESTART_DELAY := 1.0
 var target_positions: Array[Vector2] = []
 var search_route_cycle: Array[Vector2] = []
 var target: Vector2 = Vector2.ZERO
+var cur_route_index: int = 0
 
 var has_search_target: bool = false
 var investigating_last_known_position: bool = false
 var following_search_route: bool = false
-var route_restart_timer: float = 0.0
 
 
 # =========================================================
@@ -38,10 +35,10 @@ func enter(previous_state: StringName) -> void:
 
 	target_positions.clear()
 	search_route_cycle.clear()
+	cur_route_index = 0
 	has_search_target = false
 	investigating_last_known_position = false
 	following_search_route = false
-	route_restart_timer = 0.0
 
 	if noise != null:
 		noise.play()
@@ -94,18 +91,13 @@ func update_state(delta: float) -> void:
 		)
 		return
 
-	if route_restart_timer > 0.0:
-		route_restart_timer = maxf(route_restart_timer - delta, 0.0)
-		if route_restart_timer == 0.0:
-			target_positions = search_route_cycle.duplicate()
-			_select_next_target()
-		else:
-			stalker.movement_component.stop_movement()
-			return
-
 	if not has_search_target:
-		stalker.movement_component.stop_movement()
-		return
+		if following_search_route:
+			_select_next_target()
+		elif not setup_search_route():
+			setup_candidates_pos()
+		#stalker.movement_component.stop_movement()
+		#return
 
 	var run_speed := stalker.movement_component.movement_definition.run_speed
 
@@ -136,10 +128,8 @@ func is_target_reached() -> bool:
 func setup_candidates_pos() -> void:
 	following_search_route = false
 	search_route_cycle.clear()
-	route_restart_timer = 0.0
-	target_positions = EnvironmentManager.get_candidates_pos(
-		stalker.hints
-	)
+	cur_route_index = 0
+	target_positions = EnvironmentManager.get_candidates_pos()
 
 	_select_next_target()
 
@@ -170,13 +160,22 @@ func setup_search_route() -> bool:
 			closest_distance = distance
 
 	search_route_cycle.clear()
-	for offset in range(route.size()):
-		var route_index := (closest_index + offset) % route.size()
-		search_route_cycle.append(route[route_index].global_position)
+	for street in route:
+		search_route_cycle.append(street.global_position)
 
-	target_positions = search_route_cycle.duplicate()
+	cur_route_index = closest_index
+	target_positions.clear()
 	following_search_route = true
 	_select_next_target()
+	print(
+		"[SearchingState] Initialized search route with ",
+		search_route_cycle.size(),
+		" stops; starting at index ",
+		cur_route_index,
+		" (",
+		target,
+		")."
+	)
 	return true
 
 
@@ -202,11 +201,23 @@ func _on_target_reached() -> void:
 			setup_candidates_pos()
 		return
 
-	if following_search_route and target_positions.is_empty():
-		has_search_target = false
-		route_restart_timer = ROUTE_RESTART_DELAY
-		print_debug(
-			"[SearchingState] Search route complete; restarting route."
+	if following_search_route and not search_route_cycle.is_empty():
+		print(
+			"[SearchingState] Reached route index ",
+			cur_route_index,
+			" at ",
+			target
+		)
+		var previous_route_index := cur_route_index
+		cur_route_index = (cur_route_index + 1) % search_route_cycle.size()
+		_select_next_target()
+		print(
+			"[SearchingState] Advancing route index ",
+			previous_route_index,
+			" -> ",
+			cur_route_index,
+			"; next target: ",
+			target
 		)
 		return
 
@@ -223,16 +234,19 @@ func _on_target_reached() -> void:
 # =========================================================
 
 func _select_next_target() -> void:
+	DebugManager.add_debug(str(cur_route_index)+" of "+str(EnvironmentManager.search_route_locs.size()))
 	if following_search_route:
-		if target_positions.is_empty():
+		if search_route_cycle.is_empty():
 			following_search_route = false
 			has_search_target = false
 			return
 
-		target = target_positions.pop_front()
+		target = search_route_cycle[cur_route_index]
 		has_search_target = true
 		print_debug(
-			"[SearchingState] Next route destination: ",
+			"[SearchingState] Route destination ",
+			cur_route_index,
+			": ",
 			target
 		)
 		return

@@ -94,11 +94,12 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.0
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground")]
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu", "foreground")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
 stalker = NodePath("Actors/Stalker")
+search_route_locs = [NodePath("Environment/Streets/North 1 St"), NodePath("Environment/Streets/North 2 St"), NodePath("Environment/Streets/Waterfront St2"), NodePath("Environment/Streets/Waterfront 1 2 St2"), NodePath("Environment/Streets/SouthsideRiver St"), NodePath("Environment/Streets/WestBridge St"), NodePath("Environment/Streets/Ghost St")]
 foreground = NodePath("Environment/Building-Layer3")
 active_debug_label = true
 
@@ -144,22 +145,28 @@ obstacle_layers = [NodePath("../Building-Layer3"), NodePath("../ObjectInfront-La
 obstacle_collision_mask = 1
 agent_radius = 7.0
 
-[node name="Streets" type="Node" parent="Environment" unique_id=721054284]
+[node name="Streets" type="Node2D" parent="Environment" unique_id=1060597279]
+position = Vector2(594, -223)
 
-[node name="North St" parent="Environment/Streets" unique_id=449041247 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
-position = Vector2(2261, 806)
-street_name = "North"
-connected_street = [NodePath("../Ghost St"), NodePath("../WestBridge St"), NodePath("../CentralBridge St"), NodePath("../EastPass St"), NodePath("../RiverMarket St")]
+[node name="North 1 St" parent="Environment/Streets" unique_id=449041247 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
+position = Vector2(1833, 806)
+street_name = "North 1"
+connected_street = [NodePath("../Ghost St"), NodePath("../WestBridge St"), NodePath("../CentralBridge St"), NodePath("../EastPass St"), NodePath("../RiverMarket St"), NodePath("../North 2 St")]
+
+[node name="North 2 St" parent="Environment/Streets" unique_id=164468053 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
+position = Vector2(3361, 813)
+street_name = "North 2"
+connected_street = [NodePath("../North 1 St")]
 
 [node name="CentralBridge St" parent="Environment/Streets" unique_id=201812012 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(2622, 1322)
 street_name = "Central Bridge"
-connected_street = [NodePath("../North St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St"), NodePath("../SouthsideRiver St"), NodePath("../Valley St")]
+connected_street = [NodePath("../North 1 St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St"), NodePath("../SouthsideRiver St"), NodePath("../Valley St")]
 
 [node name="WestBridge St" parent="Environment/Streets" unique_id=2027324198 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1837, 1329)
 street_name = "West Bridge"
-connected_street = [NodePath("../North St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St"), NodePath("../SouthsideRiver St")]
+connected_street = [NodePath("../North 1 St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St"), NodePath("../SouthsideRiver St")]
 
 [node name="Spine St" parent="Environment/Streets" unique_id=44069621 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(2252, 1122)
@@ -169,12 +176,12 @@ connected_street = [NodePath("../Ghost St"), NodePath("../WestBridge St"), NodeP
 [node name="Ghost St" parent="Environment/Streets" unique_id=1472226797 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1215, 996)
 street_name = "Ghost"
-connected_street = [NodePath("../North St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St")]
+connected_street = [NodePath("../North 1 St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St")]
 
 [node name="RiverMarket St" parent="Environment/Streets" unique_id=1100538477 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(3963, 1117)
 street_name = "River Market"
-connected_street = [NodePath("../North St"), NodePath("../NorthsideRiver St")]
+connected_street = [NodePath("../North 1 St"), NodePath("../NorthsideRiver St")]
 
 [node name="NorthsideRiver St" parent="Environment/Streets" unique_id=119336522 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(2240, 1445)
@@ -182,14 +189,14 @@ street_name = "Northside River"
 connected_street = [NodePath("../RiverMarket St"), NodePath("../WestBridge St"), NodePath("../CentralBridge St"), NodePath("../Ghost St"), NodePath("../EastPass St")]
 
 [node name="SouthsideRiver St" parent="Environment/Streets" unique_id=37280137 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
-position = Vector2(2240, 1717)
+position = Vector2(1603, 1714)
 street_name = "Southside River"
 connected_street = [NodePath("../WestBridge St"), NodePath("../CentralBridge St"), NodePath("../EastPass St"), NodePath("../EastRiver St"), NodePath("../WestPass St"), NodePath("../WestInner St"), NodePath("../EastPark St"), NodePath("../Nook St")]
 
 [node name="WestPass St" parent="Environment/Streets" unique_id=478331399 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1003, 2418)
 street_name = "West Pass"
-connected_street = [NodePath("../SouthsideRiver St"), NodePath("../Worm St"), NodePath("../Mangroove St"), NodePath("../Waterfront St"), NodePath("../WestGate St")]
+connected_street = [NodePath("../SouthsideRiver St"), NodePath("../Worm St"), NodePath("../Mangroove St"), NodePath("../Waterfront 2 St"), NodePath("../WestGate St")]
 
 [node name="WestGate St" parent="Environment/Streets" unique_id=396923548 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(733, 2033)
@@ -199,27 +206,37 @@ connected_street = [NodePath("../WestPass St")]
 [node name="WestInner St" parent="Environment/Streets" unique_id=129317432 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1358, 2418)
 street_name = "West Inner"
-connected_street = [NodePath("../SouthsideRiver St"), NodePath("../Worm St"), NodePath("../NorthPark St"), NodePath("../Ramp St"), NodePath("../Mangroove St"), NodePath("../Waterfront St")]
+connected_street = [NodePath("../SouthsideRiver St"), NodePath("../Worm St"), NodePath("../NorthPark St"), NodePath("../Ramp St"), NodePath("../Mangroove St"), NodePath("../Waterfront 2 St")]
 
 [node name="Worm St" parent="Environment/Streets" unique_id=1153138205 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1570, 2547)
 street_name = "Worm"
 connected_street = [NodePath("../WestInner St"), NodePath("../WestPass St"), NodePath("../WestPark St")]
 
-[node name="Waterfront St" parent="Environment/Streets" unique_id=117178070 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
+[node name="Waterfront 1 2 St2" parent="Environment/Streets" unique_id=1272918412 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
+position = Vector2(1357, 3676)
+street_name = "Waterfront 1"
+connected_street = [NodePath("../Waterfront St2"), NodePath("."), NodePath("../CentralWaterfront St"), NodePath("."), NodePath("../CentralWaterfront St"), NodePath("../Mangroove St")]
+
+[node name="Waterfront 2 St" parent="Environment/Streets" unique_id=117178070 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(2490, 3666)
-street_name = "Waterfront"
-connected_street = [NodePath("../WestPass St"), NodePath("../WestInner St"), NodePath("../Palm St"), NodePath("../CentralWaterfront St"), NodePath("../EastPass St"), NodePath("../EastRiver St")]
+street_name = "Waterfront 2"
+connected_street = [NodePath("../Waterfront St2"), NodePath("."), NodePath("../CentralWaterfront St"), NodePath("."), NodePath("../CentralWaterfront St"), NodePath("../Mangroove St")]
+
+[node name="Waterfront St2" parent="Environment/Streets" unique_id=1288990282 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
+position = Vector2(3376, 3666)
+street_name = "Waterfront 3"
+connected_street = [NodePath("../Waterfront 2 St"), NodePath("../EastPass St")]
 
 [node name="EastPass St" parent="Environment/Streets" unique_id=1266950128 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(3372, 2933)
 street_name = "East Pass"
-connected_street = [NodePath("../Waterfront St"), NodePath("../North St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St"), NodePath("../SouthsideRiver St"), NodePath("../Valley St"), NodePath("../CentralPass St"), NodePath("../Maze St"), NodePath("../Rain St"), NodePath("../Mangroove St")]
+connected_street = [NodePath("../Waterfront 2 St"), NodePath("../North 1 St"), NodePath("../Spine St"), NodePath("../NorthsideRiver St"), NodePath("../SouthsideRiver St"), NodePath("../Valley St"), NodePath("../CentralPass St"), NodePath("../Maze St"), NodePath("../Rain St"), NodePath("../Mangroove St")]
 
 [node name="EastRiver St" parent="Environment/Streets" unique_id=2098675645 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(3967, 2644)
 street_name = "East River"
-connected_street = [NodePath("../EastPass St"), NodePath("../CentralPass St"), NodePath("../Maze St"), NodePath("../Rain St"), NodePath("../Waterfront St")]
+connected_street = [NodePath("../EastPass St"), NodePath("../CentralPass St"), NodePath("../Maze St"), NodePath("../Rain St"), NodePath("../Waterfront 2 St")]
 
 [node name="CentralPass St" parent="Environment/Streets" unique_id=129591449 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(3025, 2306)
@@ -239,17 +256,17 @@ connected_street = [NodePath("../SouthsideRiver St"), NodePath("../CentralPass S
 [node name="CentralWaterfront St" parent="Environment/Streets" unique_id=1258657221 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(2636, 2871)
 street_name = "Central Waterfront"
-connected_street = [NodePath("../Waterfront St"), NodePath("../Mangroove St"), NodePath("../Rain St"), NodePath("../Ramp St"), NodePath("../Maze St"), NodePath("../SouthPark St"), NodePath("../CentralPass St")]
+connected_street = [NodePath("../Waterfront St2"), NodePath("../Waterfront 2 St"), NodePath("."), NodePath("../Waterfront 2 St"), NodePath("."), NodePath("../Mangroove St")]
 
 [node name="Mangroove St" parent="Environment/Streets" unique_id=1296590838 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(2144, 3281)
 street_name = "Mangroove"
-connected_street = [NodePath("../Palm St"), NodePath("../WestPass St"), NodePath("../WestInner St"), NodePath("../CentralWaterfront St"), NodePath("../EastPass St")]
+connected_street = [NodePath("../Waterfront St2"), NodePath("../Waterfront 2 St"), NodePath("../CentralWaterfront St"), NodePath("../Waterfront 2 St"), NodePath("../CentralWaterfront St"), NodePath(".")]
 
 [node name="Palm St" parent="Environment/Streets" unique_id=279326881 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1933, 3483)
 street_name = "Palm"
-connected_street = [NodePath("../Mangroove St"), NodePath("../Waterfront St")]
+connected_street = [NodePath("../Mangroove St"), NodePath("../Waterfront 2 St")]
 
 [node name="Rain St" parent="Environment/Streets" unique_id=200146445 node_paths=PackedStringArray("connected_street") instance=ExtResource("34_la76y")]
 position = Vector2(1985, 3070)
@@ -295,31 +312,31 @@ connected_street = [NodePath("../Maze St"), NodePath("../CentralPass St")]
 
 [node name="house1" parent="Environment/Houses" unique_id=1714198596 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1397, 707)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house2" parent="Environment/Houses" unique_id=1289674069 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1585, 736)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house3" parent="Environment/Houses" unique_id=1952640322 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1861, 738)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house4" parent="Environment/Houses" unique_id=1786518863 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2113, 716)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house5" parent="Environment/Houses" unique_id=170291225 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2518, 642)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house6" parent="Environment/Houses" unique_id=112144963 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2980, 725)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house7" parent="Environment/Houses" unique_id=1123336644 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(3606, 710)
-street = NodePath("../../Streets/North St")
+street = NodePath("../../Streets/North 1 St")
 
 [node name="house8" parent="Environment/Houses" unique_id=294637612 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(997, 1303)
@@ -507,103 +524,103 @@ street = NodePath("../../Streets/WestPass St")
 
 [node name="house54" parent="Environment/Houses" unique_id=1440012298 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(741, 3619)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house55" parent="Environment/Houses" unique_id=1293373255 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(804, 3794)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house56" parent="Environment/Houses" unique_id=1271646116 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1237, 3841)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house57" parent="Environment/Houses" unique_id=1820382444 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1478, 3491)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house58" parent="Environment/Houses" unique_id=58606190 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1125, 3443)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house59" parent="Environment/Houses" unique_id=686570882 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1656, 3525)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house60" parent="Environment/Houses" unique_id=1689012591 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1838, 3528)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house61" parent="Environment/Houses" unique_id=1814375592 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2036, 3574)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house62" parent="Environment/Houses" unique_id=770528651 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2131, 3574)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house63" parent="Environment/Houses" unique_id=382404248 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2222, 3572)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house64" parent="Environment/Houses" unique_id=704993083 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2333, 3573)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house65" parent="Environment/Houses" unique_id=910418989 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2421, 3572)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house66" parent="Environment/Houses" unique_id=1367881008 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2517, 3571)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house67" parent="Environment/Houses" unique_id=307343015 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2543, 3460)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house68" parent="Environment/Houses" unique_id=796948103 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2428, 3460)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house69" parent="Environment/Houses" unique_id=1708382201 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2340, 3461)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house70" parent="Environment/Houses" unique_id=1062195005 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2228, 3461)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house71" parent="Environment/Houses" unique_id=815576426 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2103, 3459)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house72" parent="Environment/Houses" unique_id=2022770850 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2005, 3461)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house73" parent="Environment/Houses" unique_id=200306543 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(1781, 3829)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house74" parent="Environment/Houses" unique_id=1353041443 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2355, 3843)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house75" parent="Environment/Houses" unique_id=855903157 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(3061, 3811)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house76" parent="Environment/Houses" unique_id=189153230 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(3748, 3825)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house77" parent="Environment/Houses" unique_id=1421338084 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(3157, 3490)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house78" parent="Environment/Houses" unique_id=1060340002 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2805, 3525)
-street = NodePath("../../Streets/Waterfront St")
+street = NodePath("../../Streets/Waterfront 2 St")
 
 [node name="house79" parent="Environment/Houses" unique_id=325566292 node_paths=PackedStringArray("street") instance=ExtResource("33_866uu")]
 position = Vector2(2738, 3180)
