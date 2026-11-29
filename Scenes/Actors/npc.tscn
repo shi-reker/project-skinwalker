@@ -31,10 +31,9 @@ animation = NodePath("AnimatedSprite2D")
 movement_definition = ExtResource("4_0t8mi")
 actor = NodePath("../..")
 
-[node name="FollowComponent" type="Node" parent="Components" unique_id=1923050650 node_paths=PackedStringArray("actor", "movement_component") groups=["npc"]]
+[node name="FollowComponent" type="Node" parent="Components" unique_id=1923050650 node_paths=PackedStringArray("actor") groups=["npc"]]
 script = ExtResource("7_follow")
 actor = NodePath("../..")
-movement_component = NodePath("")
 
 [node name="QuestComponent" type="Node" parent="Components" unique_id=1324082495]
 script = ExtResource("7_quest")

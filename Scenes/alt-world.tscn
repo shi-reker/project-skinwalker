@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="29_jp7ex"]
 [ext_resource type="PackedScene" uid="uid://bxsfjho2h3vhj" path="res://Scenes/Actors/stalker.tscn" id="30_fyxux"]
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="31_lkpmk"]
+[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="32_1eudv"]
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="33_866uu"]
 [ext_resource type="PackedScene" uid="uid://dal3i3qvx2elt" path="res://Scenes/Environments/street.tscn" id="34_la76y"]
 [ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/pause_menu.tscn" id="39_amo57"]
@@ -1290,6 +1291,16 @@ anchors_preset = -1
 anchor_top = 0.48
 anchor_bottom = 0.48
 offset_top = -178.0
+offset_bottom = 0.0
+grow_vertical = 0
+
+[node name="TextNotif" parent="ShaderCanvas/HUD" unique_id=1289257448 instance=ExtResource("32_1eudv")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.3
+anchor_bottom = 0.3
+offset_top = -105.0
 offset_bottom = 0.0
 grow_vertical = 0
 

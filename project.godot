@@ -26,6 +26,7 @@ SoundManager="*uid://c033tldb0wexa"
 DialogueManager="*uid://dhmh0nxiyifc8"
 DebugManager="*uid://b0chii7bb0yvf"
 PauseManager="*uid://cepxswefambiy"
+NotifManager="*uid://2m8822gy7uda"
 
 [display]
 

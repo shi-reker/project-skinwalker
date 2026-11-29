@@ -1,16 +1,31 @@
 extends TextureRect
+class_name TextDisplay
 
 const FADE_IN := 0.7
-#const FLICKER := 0.07
 const FADE_OUT := 0.6
 
+enum overlayMode {START, NOTIF}
+
+@export var text:Label
 @export var timer:Timer
+@export var mode:overlayMode
 
 func _ready() -> void:
-	timer.start(2)
-	SpawnAnimation()
+	if mode == overlayMode.START:
+		Spawn(NotifManager.blackBG, "get home safely")
+	else:
+		NotifManager.RegisterDisplay(self)
+		hide()
 
-func SpawnAnimation() -> void:
+func Spawn(_bg:Texture2D = NotifManager.blackBG, _mssg:String = ""):
+	timer.start(2)
+	SpawnAnimation(_bg, _mssg)
+
+func SpawnAnimation(_bg:Texture2D = NotifManager.blackBG, _mssg:String = "") -> void:
+	if _mssg != "":
+		text.text = _mssg
+	
+	texture = _bg
 	modulate.a = 0.0
 	await get_tree().process_frame
 	

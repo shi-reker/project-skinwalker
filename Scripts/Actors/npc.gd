@@ -82,14 +82,14 @@ func setup_npc() -> void:
 func interact_with_player() -> void:
 	if dialogue_component.is_dialogue_active:
 		return
-
+	
 	QuestManager.record_actor_interaction(npc_definition.id)
 	
 	if is_recruited:
 		dialogue_component.update_status(DialogueManager.DialogueStatus.RECRUITED)
 		dialogue_component.start_dialogue()
 		return
-
+	
 	dialogue_component.update_status(quest_component.check_quest_progress())
 	
 	if not has_talked_once:
