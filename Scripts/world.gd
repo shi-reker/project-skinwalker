@@ -10,6 +10,7 @@ var last_track := -1
 @export var player: PlayerActor = null
 @export var stalker: StalkerActor = null
 @export var home: House = null
+@export var search_route_locs: Array[Street]
 
 #Rendering related variable
 @export var foreground: TileMapLayer
@@ -36,10 +37,15 @@ func _ready() -> void:
 		DebugManager.setup(debug_label)
 		DebugManager.add_debug("debug turned on")
 		
-	if home == null:
+	if not is_instance_valid(home):
 		EnvironmentManager.assign_home()
+		home = EnvironmentManager.home_node
+	if is_instance_valid(home):
+		EnvironmentManager.setup(home, search_route_locs)
 	else:
-		push_error("ADD HOME AND AND SETUP HOME VAR")
+		push_error("World: No home house is available.")
+	if EnvironmentManager.search_route_locs.is_empty():
+		push_warning("World: No valid search route streets are available.")
 	if stalker == null:
 		push_error("ADD STALKER AND SETUP STALKER VAR")
 	else:
