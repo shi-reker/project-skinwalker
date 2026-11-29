@@ -8,6 +8,12 @@ class_name StalkerStateMachine
 
 var _detection_loss_timer: float = 0.0
 var _pending_detection_loss: bool = false
+var _marked_house_position: Vector2 = Vector2.ZERO
+var _has_marked_house_position: bool = false
+
+const CAMERA_SCENE: PackedScene = preload(
+	"res://Scenes/Environments/camera.tscn"
+)
 
 # =========================================================
 # State Definitions
@@ -174,6 +180,8 @@ func _player_found(player: PlayerActor) -> void:
 	stalker.has_last_known_position = true
 	stalker.is_player_detected = true
 
+	_mark_house_interaction(player)
+
 	pursuitState.set_target(player)
 
 	print_debug(
@@ -190,6 +198,14 @@ func _player_found(player: PlayerActor) -> void:
 	if current_state != surveilState:
 		change_state(surveilState)
 
+func _mark_house_interaction(player: PlayerActor) -> void:
+	if not player.is_interacting_with_house:
+		return
+
+	_marked_house_position = player.global_position
+	_has_marked_house_position = true
+	player.cancel_house_interaction()
+
 func _player_not_found() -> void:
 	if stalker == null:
 		return
@@ -205,23 +221,54 @@ func _player_not_found() -> void:
 
 	stalker.target = null
 	stalker.is_player_detected = false
+	_spawn_marked_camera()
 
 	if stalker.has_last_known_position:
-		print_debug(
-			"[StalkerStateMachine] Player lost. Last known position: ",
-			stalker.last_known_position
-		)
+		pass
+		#print_debug(
+			#"[StalkerStateMachine] Player lost. Last known position: ",
+			#stalker.last_known_position
+		#)
 	else:
-		print_debug(
-			"[StalkerStateMachine] Player lost. No last-known position available."
-		)
+		pass
+		#print_debug(
+			#"[StalkerStateMachine] Player lost. No last-known position available."
+		#)
+
+func _spawn_marked_camera() -> void:
+	if not _has_marked_house_position:
+		return
+
+	var camera_parent := stalker.get_parent()
+	if camera_parent == null:
+		push_error("StalkerStateMachine: Cannot spawn a camera without a parent.")
+		return
+
+	var camera := CAMERA_SCENE.instantiate() as Camera
+	if camera == null:
+		push_error("StalkerStateMachine: Camera scene root must be a Camera.")
+		return
+
+	camera_parent.add_child(camera)
+	camera.global_position = _marked_house_position
+	_has_marked_house_position = false
 
 func _process(delta: float) -> void:
+	if (
+		not _pending_detection_loss
+		and stalker != null
+		and stalker.is_player_detected
+		and is_instance_valid(stalker.target)
+	):
+		_mark_house_interaction(stalker.target)
+
 	update_current_state(delta)
 
-	if _pending_detection_loss:
-		_detection_loss_timer -= delta
+	if not _pending_detection_loss:
+		return
 
+	_detection_loss_timer -= delta
 	if _detection_loss_timer <= 0.0:
 		_pending_detection_loss = false
+		_detection_loss_timer = 0.0
 		_player_not_found()
