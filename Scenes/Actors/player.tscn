@@ -303,6 +303,7 @@ shape = SubResource("RectangleShape2D_l0xjo")
 debug_color = Color(0.92482716, 0.06767778, 0.65130615, 0.41960785)
 
 [node name="Label" type="Label" parent="." unique_id=1869333331]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

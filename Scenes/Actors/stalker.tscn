@@ -89,6 +89,7 @@ state_code = 3
 shape = SubResource("CircleShape2D_ibjgy")
 
 [node name="Label" type="Label" parent="." unique_id=656796524]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
