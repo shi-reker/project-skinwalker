@@ -151,6 +151,8 @@ func _on_dialogue_finished(status: DialogueManager.DialogueStatus) -> void:
 
 func _on_detected(stalker: StalkerActor) -> void:
 	#print_debug("[NPC] detected")
+	if npc_definition.ability == null:
+		return
 	if is_instance_valid(stalker) and npc_definition.ability.is_active():
 		#print_debug("[NPC] stalker detected")
 		npc_definition.ability._is_using = true

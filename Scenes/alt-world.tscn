@@ -1243,6 +1243,7 @@ position = Vector2(3517.6714, 1616.2395)
 position = Vector2(3807.9958, 1612.7195)
 
 [node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
+visible = false
 color = Color(0.14074641, 0.3891648, 0.57953393, 1)
 
 [node name="ShaderCanvas" type="CanvasLayer" parent="." unique_id=246099404]
