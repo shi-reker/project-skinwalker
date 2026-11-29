@@ -56,6 +56,7 @@ func _ready() -> void:
 	
 	Events.home_entered.connect(_on_player_entered_home)
 	Events.player_captured.connect(_on_player_captured)
+	Events.setup(self)
 
 	# _apply_spawn_layout()
 	
@@ -137,3 +138,12 @@ func play_next_gameplay_music() -> void:
 		return
 
 	play_next_gameplay_music()
+
+func game_over_captured():
+	get_tree().change_scene_to_file("res://Scenes/game_over_captured.tscn")
+func game_over_exposed():
+	get_tree().change_scene_to_file("res://Scenes/game_over_exposed.tscn")
+func game_over_tresspassed():
+	get_tree().change_scene_to_file("res://Scenes/game_over_tresspassing.tscn")
+func game_won():
+	get_tree().change_scene_to_file("res://Scenes/victory.tscn")

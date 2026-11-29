@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://s5marykbx544"]
+
+[ext_resource type="Theme" uid="uid://c3lmp4q05ajph" path="res://Assets/UI/pause_button_theme.tres" id="1_jor8t"]
+
+[node name="Control" type="Control" unique_id=1182573161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jor8t")
+
+[node name="Label" type="Label" parent="." unique_id=796655665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "YOU ARE ACCUSED OF TRESSPASSING"
+horizontal_alignment = 1
+vertical_alignment = 1
