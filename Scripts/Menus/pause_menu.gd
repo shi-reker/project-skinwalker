@@ -81,24 +81,31 @@ func refresh_map() -> void:
 
 	var map_world := PauseManager.world
 	if is_instance_valid(map_world.player) and map_world.player.is_inside_tree():
-		_add_map_pointer(map_world.player, PLAYER_ICON, marked_nodes)
+		_add_map_pointer(map_world.player, PLAYER_ICON, marked_nodes, true)
 
 	if is_instance_valid(map_world.home) and map_world.home.is_inside_tree():
 		_add_map_pointer(
 			map_world.home,
 			HOME_ICON_TEXTURE,
-			marked_nodes
+			marked_nodes,
+			true
 		)
 
 
 func _add_map_pointer(
 	node: Node2D,
 	texture: Texture2D,
-	marked_nodes: Array[Node2D]
+	marked_nodes: Array[Node2D],
+	is_special: bool = false
 ) -> void:
 	if node in marked_nodes:
 		return
 	marked_nodes.append(node)
+
+	# if node is cat, make red
+
+	if node is Pet:
+		is_special = true
 
 	var pointer := POINTER_SCENE.instantiate() as Pointer
 	if pointer == null:
@@ -109,6 +116,8 @@ func _add_map_pointer(
 	if texture != null:
 		pointer.set_texture(texture)
 	pointer.position = _world_to_map_position(node.global_position)
+	if is_special:
+		pointer.pointerTex.texture = pointer.red_pointer
 	_map_pointers.append(pointer)
 
 

@@ -222,6 +222,8 @@ func _player_not_found() -> void:
 	stalker.is_player_detected = false
 	_spawn_marked_camera()
 
+	
+
 	if stalker.has_last_known_position:
 		pass
 		#print_debug(
@@ -251,6 +253,7 @@ func _spawn_marked_camera() -> void:
 	camera_parent.add_child(camera)
 	camera.global_position = _marked_house_position
 	_has_marked_house_position = false
+	NotifManager.mssgDisplay.Spawn(NotifManager.whiteBG, "A camera was setup!")
 
 func _process(delta: float) -> void:
 	if (

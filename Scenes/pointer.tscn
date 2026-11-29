@@ -4,11 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://p0mxyv4o0nlf" path="res://Assets/UI/Map Legend Icons 2 by spoicat.itch.io/Map Legend Icons 2/Icons/Blank.png" id="2_hkr6o"]
 [ext_resource type="Texture2D" uid="uid://b2nem6yy15557" path="res://icon.svg" id="3_eoonh"]
 
-[node name="Pointer" type="Control" unique_id=845883254]
+[node name="Pointer" type="Control" unique_id=845883254 node_paths=PackedStringArray("pointerTex")]
 custom_maximum_size = Vector2(1, 1)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_eoonh")
+pointerTex = NodePath("TextureRect")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2006073622]
 custom_minimum_size = Vector2(54, 54)

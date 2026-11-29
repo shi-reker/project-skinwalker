@@ -32,6 +32,8 @@ var following_search_route: bool = false
 func enter(previous_state: StringName) -> void:
 	if stalker == null:
 		return
+	
+	NotifManager.mssgDisplay.Spawn(NotifManager.whiteBG, "It has lost you...")
 
 	target_positions.clear()
 	search_route_cycle.clear()
