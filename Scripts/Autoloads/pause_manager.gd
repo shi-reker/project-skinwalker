@@ -12,6 +12,8 @@ func setup(_world: World, _pause_menu: PauseMenu):
 	pause_menu.hide()
 
 func toggle_pause() -> void:
+	if pause_menu == null:
+		return
 	if pause_menu.visible:
 		pause_menu._on_resume_pressed()
 	else:

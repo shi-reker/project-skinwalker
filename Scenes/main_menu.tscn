@@ -134,13 +134,6 @@ texture_normal = ExtResource("14_m3bi6")
 texture_pressed = ExtResource("15_wyh8j")
 texture_hover = ExtResource("15_wyh8j")
 
-[node name="Credits1" type="TextureButton" parent="SubViewportContainer/SubViewport/Buttons" unique_id=904509934]
-layout_mode = 0
-offset_left = 1131.37
-offset_top = 380.0
-offset_right = 1171.3706
-offset_bottom = 420.0
-
 [node name="MainMenuContent" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1253420565]
 layout_mode = 3
 anchors_preset = 0

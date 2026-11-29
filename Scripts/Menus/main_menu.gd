@@ -19,10 +19,6 @@ func _ready() -> void:
 	SoundManager.play_ambience("vhs", 0.256)
 	SoundManager.play_ambience("fire", -10)
 
-func _on_credits_pressed() -> void:
-	SoundManager.play_button_sfx() 
-	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
-
 func _on_music_finished() -> void:
 	music_delay.start()
 
@@ -47,7 +43,7 @@ func _on_exit_pressed() -> void:
 
 func _on_credits_pressed() -> void:
 	SoundManager.general_button_sfx()
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
 
 func _on_gallery_pressed() -> void:
 	SoundManager.general_button_sfx()
