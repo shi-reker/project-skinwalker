@@ -6,9 +6,13 @@
 [ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="3_gjtdd"]
 [ext_resource type="Texture2D" uid="uid://bsx7why8dosmc" path="res://Assets/Game Over & Victory Screens/enemy-battle-Sheet.png" id="3_uylih"]
 [ext_resource type="Texture2D" uid="uid://bk7irat8ufdpb" path="res://Assets/Game Over & Victory Screens/enemy-battle-Sheet 1.png" id="4_3817r"]
-[ext_resource type="Texture2D" uid="uid://dqhpn5fx231ew" path="res://Assets/Game Over & Victory Screens/retry butotn.png" id="4_uylih"]
-[ext_resource type="Texture2D" uid="uid://xhae4mxbq5wg" path="res://Assets/Game Over & Victory Screens/to menu button.png" id="5_3817r"]
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="6_mitgx"]
+[ext_resource type="Texture2D" uid="uid://cqxxo07x8ccaj" path="res://Assets/Game Over & Victory Screens/retry butotn idle.png" id="7_asocn"]
+[ext_resource type="Texture2D" uid="uid://chcm0uflovuq4" path="res://Assets/Game Over & Victory Screens/retry butotn pressed.png" id="8_61f6c"]
+[ext_resource type="Texture2D" uid="uid://by10u7un61kb4" path="res://Assets/Game Over & Victory Screens/retry butotn hover.png" id="9_xqply"]
+[ext_resource type="Texture2D" uid="uid://bwn16uqn1y4ri" path="res://Assets/Game Over & Victory Screens/to menu button idle.png" id="10_i8bap"]
+[ext_resource type="Texture2D" uid="uid://bjfrn3upusq0h" path="res://Assets/Game Over & Victory Screens/to menu button pressed.png" id="11_e3ik1"]
+[ext_resource type="Texture2D" uid="uid://bbnol7u7271to" path="res://Assets/Game Over & Victory Screens/to menu button hover.png" id="12_4sv83"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gjtdd"]
 atlas = ExtResource("3_uylih")
@@ -250,9 +254,9 @@ theme_override_constants/separation = 30
 [node name="Retry" type="TextureButton" parent="UI/Buttons" unique_id=496679712]
 layout_mode = 2
 size_flags_horizontal = 8
-texture_normal = ExtResource("4_uylih")
-texture_pressed = ExtResource("4_uylih")
-texture_hover = ExtResource("4_uylih")
+texture_normal = ExtResource("7_asocn")
+texture_pressed = ExtResource("8_61f6c")
+texture_hover = ExtResource("9_xqply")
 
 [node name="Label" type="Label" parent="UI/Buttons/Retry" unique_id=1911077716]
 layout_mode = 1
@@ -269,9 +273,9 @@ vertical_alignment = 1
 [node name="BackToMenu" type="TextureButton" parent="UI/Buttons" unique_id=1235537067]
 layout_mode = 2
 size_flags_horizontal = 8
-texture_normal = ExtResource("5_3817r")
-texture_pressed = ExtResource("5_3817r")
-texture_hover = ExtResource("5_3817r")
+texture_normal = ExtResource("10_i8bap")
+texture_pressed = ExtResource("11_e3ik1")
+texture_hover = ExtResource("12_4sv83")
 
 [node name="Label" type="Label" parent="UI/Buttons/BackToMenu" unique_id=443481900]
 layout_mode = 1
