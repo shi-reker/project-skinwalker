@@ -130,7 +130,7 @@ func play_next_gameplay_music() -> void:
 	await SoundManager.BGMPlayer.finished
 
 	# Tunggu 30 detik sebelum lagu berikutnya.
-	await get_tree().create_timer(30.0).timeout
+	await get_tree().create_timer(90.0).timeout
 
 	# Pastikan scene masih aktif.
 	if not is_inside_tree():

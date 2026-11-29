@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="7_tvyim"]
 
 [sub_resource type="Gradient" id="Gradient_sfcrp"]
-offsets = PackedFloat32Array(0.124624625, 0.6861862)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0.15465465, 0.34384385, 0.7012012)
+colors = PackedColorArray(0.76156104, 0.76156086, 0.761561, 1, 0.7514611, 0.751461, 0.751461, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wj5hs"]
 gradient = SubResource("Gradient_sfcrp")
@@ -238,16 +238,17 @@ script = ExtResource("4_mqoqv")
 [node name="MoveState" type="Node" parent="StateMachine" unique_id=881009881]
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1170548618]
-color = Color(0.87673354, 0.8720054, 3.85046e-06, 1)
-energy = 1.08
+color = Color(0, 0, 0, 1)
+energy = 8.11
+blend_mode = 1
 texture = SubResource("GradientTexture2D_wj5hs")
-texture_scale = 2.14
+texture_scale = 22.29
 
 [node name="PointLight2D2" type="PointLight2D" parent="." unique_id=672561810]
-color = Color(0.59299874, 0.53615445, 0.06698165, 1)
-energy = 1.08
+color = Color(0.22665021, 0.20519635, 2.4065375e-08, 1)
+energy = 5.33
 texture = SubResource("GradientTexture2D_wj5hs")
-texture_scale = 0.74
+texture_scale = 2.14
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1678289881]
 visible = false

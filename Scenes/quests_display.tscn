@@ -3,14 +3,18 @@
 [ext_resource type="Script" uid="uid://dhyhtxur58sse" path="res://Scripts/Menus/quests_display.gd" id="1_rf0si"]
 [ext_resource type="PackedScene" uid="uid://g77uxggti7hd" path="res://Scenes/quest_progress_display.tscn" id="2_jkj3m"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wj5hs"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="QuestsDisplay" type="PanelContainer" unique_id=2563716 node_paths=PackedStringArray("quests_container")]
-anchors_preset = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -1920.0
-offset_right = -1520.0
+offset_left = -1921.0
+offset_right = -1521.0
 offset_bottom = 400.0
 grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wj5hs")
 script = ExtResource("1_rf0si")
 quests_container = NodePath("MarginContainer/VBoxContainer/QuestsContainer")
 quest_scene = ExtResource("2_jkj3m")

@@ -48,8 +48,8 @@ fog_light_energy = 0.87
 fog_sun_scatter = 0.04
 fog_density = 0.0505
 adjustment_enabled = true
-adjustment_brightness = 0.5
-adjustment_contrast = 1.115
+adjustment_brightness = 0.15
+adjustment_contrast = 0.88
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eumpm"]
 shader = ExtResource("4_7oe7p")
@@ -76,23 +76,23 @@ shader_parameter/overlay = true
 shader_parameter/scanlines_opacity = 0.046000002185
 shader_parameter/scanlines_width = 0.030000001425
 shader_parameter/grille_opacity = 0.058000002755
-shader_parameter/resolution = Vector2(1920, 1080)
-shader_parameter/pixelate = true
-shader_parameter/roll = false
-shader_parameter/roll_speed = 1.0
-shader_parameter/roll_size = 0.0
-shader_parameter/roll_variation = 0.10000000149012
-shader_parameter/distort_intensity = 0.00400000019
-shader_parameter/noise_opacity = 0.122000005795
-shader_parameter/noise_speed = 5.0
-shader_parameter/static_noise_intensity = 0.2070000098325
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = false
+shader_parameter/roll = true
+shader_parameter/roll_speed = 1.5
+shader_parameter/roll_size = 1.9890000944775
+shader_parameter/roll_variation = 0.28100001008762
+shader_parameter/distort_intensity = 0.0230000010925
+shader_parameter/noise_opacity = 0.0
+shader_parameter/noise_speed = 0.0
+shader_parameter/static_noise_intensity = 0.0
 shader_parameter/aberration = 0.00900004792750008
-shader_parameter/brightness = 1.0
+shader_parameter/brightness = 1.2
 shader_parameter/discolor = false
 shader_parameter/warp_amount = 0.06800000323
 shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
-shader_parameter/vignette_opacity = 0.326000015485
+shader_parameter/vignette_opacity = 0.0
 
 [node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground", "quests_display", "pause_menu")]
 y_sort_enabled = true
@@ -100,8 +100,8 @@ script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
 stalker = NodePath("Actors/Stalker")
 foreground = NodePath("Environment/Building-Layer3")
-quests_display = NodePath("ShaderCanvas/HUD/QuestsDisplay")
-pause_menu = NodePath("CanvasLayer/PauseMenu")
+quests_display = NodePath("Overlays/HUD/QuestsDisplay")
+pause_menu = NodePath("Overlays/PauseMenu")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=596834013]
 environment = SubResource("Environment_wj5hs")
@@ -775,6 +775,9 @@ position = Vector2(1321, 1502)
 scale = Vector2(3.2714837, 3.2714837)
 frame_progress = 0.2780434
 
+[node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
+color = Color(0.21376091, 0.45668876, 0.70330316, 1)
+
 [node name="Actors" type="Node2D" parent="." unique_id=315016326]
 y_sort_enabled = true
 position = Vector2(2400, 2200)
@@ -1242,13 +1245,9 @@ position = Vector2(3517.6714, 1616.2395)
 [node name="LightSource76" parent="LightSources" unique_id=1064754595 instance=ExtResource("24_ssnla")]
 position = Vector2(3807.9958, 1612.7195)
 
-[node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
-visible = false
-color = Color(0.14074641, 0.3891648, 0.57953393, 1)
+[node name="Overlays" type="CanvasLayer" parent="." unique_id=246099404]
 
-[node name="ShaderCanvas" type="CanvasLayer" parent="." unique_id=246099404]
-
-[node name="HUD" type="Control" parent="ShaderCanvas" unique_id=1813744342]
+[node name="HUD" type="Control" parent="Overlays" unique_id=1813744342]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1256,12 +1255,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="QuestsDisplay" parent="ShaderCanvas/HUD" unique_id=2563716 instance=ExtResource("39_la76y")]
+[node name="QuestsDisplay" parent="Overlays/HUD" unique_id=2563716 instance=ExtResource("39_la76y")]
 layout_mode = 1
-offset_left = -400.0
-offset_right = 0.0
+offset_left = -452.0
+offset_top = 40.0
+offset_right = -52.0
+offset_bottom = 440.0
 
-[node name="DialogueBox" parent="ShaderCanvas/HUD" unique_id=942182066 instance=ExtResource("29_jp7ex")]
+[node name="DialogueBox" parent="Overlays/HUD" unique_id=942182066 instance=ExtResource("29_jp7ex")]
 visible = false
 layout_mode = 1
 anchors_preset = 7
@@ -1275,7 +1276,7 @@ offset_right = 865.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="DebugLabel" type="Label" parent="ShaderCanvas/HUD" unique_id=289459073]
+[node name="DebugLabel" type="Label" parent="Overlays/HUD" unique_id=289459073]
 visible = false
 layout_mode = 1
 offset_left = 173.0
@@ -1284,7 +1285,7 @@ offset_right = 213.0
 offset_bottom = 15.0
 label_settings = SubResource("LabelSettings_amo57")
 
-[node name="TextOverlay" parent="ShaderCanvas/HUD" unique_id=1299591244 instance=ExtResource("17_p50x7")]
+[node name="TextOverlay" parent="Overlays/HUD" unique_id=1299591244 instance=ExtResource("17_p50x7")]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.48
@@ -1293,7 +1294,10 @@ offset_top = -178.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="VHSShader" type="ColorRect" parent="ShaderCanvas" unique_id=722996177]
+[node name="PauseMenu" parent="Overlays" unique_id=627930756 instance=ExtResource("39_amo57")]
+visible = false
+
+[node name="VHSShader" type="ColorRect" parent="Overlays" unique_id=722996177]
 material = SubResource("ShaderMaterial_68xk4")
 anchors_preset = 15
 anchor_right = 1.0
@@ -1334,11 +1338,6 @@ polygon = PackedVector2Array(4292, 9, 4294, 4124, 5009, 4129, 5013, 9)
 
 [node name="LakeCollision" type="CollisionPolygon2D" parent="WorldCollisions" unique_id=461095006]
 polygon = PackedVector2Array(1862, 2218, 1862, 2203, 1941, 2203, 1941, 2219, 1956, 2219, 1957, 2251, 1973, 2251, 1972, 2283, 1989, 2282, 1988, 2394, 1972, 2394, 1973, 2410, 1956, 2410, 1956, 2427, 1940, 2427, 1940, 2442, 1877, 2442, 1877, 2426, 1845, 2426, 1845, 2394, 1829, 2394, 1829, 2361, 1813, 2362, 1813, 2250, 1829, 2250, 1829, 2234, 1845, 2234, 1845, 2218)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1044929413]
-
-[node name="PauseMenu" parent="CanvasLayer" unique_id=627930756 instance=ExtResource("39_amo57")]
-visible = false
 
 [node name="AudioSources" type="Node2D" parent="." unique_id=1114014552]
 
