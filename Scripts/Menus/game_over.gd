@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@export var animatedStalker1:AnimatedSprite2D
+@export var animatedStalker2:AnimatedSprite2D
 @export var UIBlock:VBoxContainer
 @export var bg:TextureRect
 @export var sub:Label
@@ -14,11 +16,15 @@ var subText2:String = "The Stalker Has Found Your House"
 func _ready() -> void:
 	match Events.ending:
 		1:
-			bg.texture = bg1
+			bg.hide()
+			animatedStalker1.show()
+			animatedStalker2.hide()
 			UIBlock.position = gameOver1Pos
 			sub.text = subText1
 		2:
 			bg.texture = bg2
+			animatedStalker1.hide()
+			animatedStalker2.show()
 			UIBlock.position = gameOver2Pos
 			sub.text = subText2
 		_:

@@ -20,6 +20,7 @@ height = 18.0
 radius = 55.0
 
 [node name="NPC" type="CharacterBody2D" unique_id=676992456 node_paths=PackedStringArray("quest_component", "sprite", "animation") groups=["npc"]]
+disable_mode = 1
 script = ExtResource("1_npc")
 quest_component = NodePath("Components/QuestComponent")
 sprite = NodePath("Sprite2D2")

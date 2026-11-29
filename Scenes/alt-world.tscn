@@ -1303,6 +1303,7 @@ anchor_bottom = 0.3
 offset_top = -105.0
 offset_bottom = 0.0
 grow_vertical = 0
+mode = 1
 
 [node name="VHSShader" type="ColorRect" parent="ShaderCanvas" unique_id=722996177]
 material = SubResource("ShaderMaterial_68xk4")
