@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://d3jlynljihy0e" path="res://Scripts/Actors/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://vc0g7sdmcnqh" path="res://Scripts/Components/movement_component.gd" id="2_movement"]
 [ext_resource type="Script" uid="uid://pm6p8ifuqg4d" path="res://Scripts/StateMachines/player_state_machine.gd" id="3_state_machine"]
+[ext_resource type="AudioStream" uid="uid://cisr3vddc4bq7" path="res://Assets/Audio/Sound Effects/Heavy Footsteps in Hall by ArchDweller.mp3" id="4_4sjoo"]
 [ext_resource type="Script" uid="uid://ijcu5f51cw6y" path="res://Scripts/StateMachines/PlayerStates/idle_state.gd" id="4_mqoqv"]
+[ext_resource type="PackedScene" uid="uid://boeh3l5d4y1i2" path="res://Scenes/Components/footstep_component.tscn" id="5_borc1"]
 [ext_resource type="Resource" uid="uid://c1x5dk6jqle6b" path="res://Resources/Player/player_moveDef.tres" id="5_movement_definition"]
 [ext_resource type="Texture2D" uid="uid://bycg5gscpt0l1" path="res://Assets/Visuals/sprites/player/female-char-Sheet.png" id="6_b2ja5"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="7_tvyim"]
@@ -229,6 +231,17 @@ on_screen_detect = NodePath("NPCDetectZone")
 script = ExtResource("2_movement")
 movement_definition = ExtResource("5_movement_definition")
 actor = NodePath("../..")
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="Components" unique_id=452144773]
+stream = ExtResource("4_4sjoo")
+volume_db = -5.0
+autoplay = true
+max_distance = 1000.0
+bus = &"Gameplay"
+
+[node name="FootstepComponent" parent="Components" unique_id=528981324 node_paths=PackedStringArray("actor", "audio_player") instance=ExtResource("5_borc1")]
+actor = NodePath("../..")
+audio_player = NodePath("../Footsteps")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1831636250]
 script = ExtResource("3_state_machine")
