@@ -57,6 +57,7 @@ func offer_quest(definition: QuestDefinition) -> bool:
 	quest_resource[definition.id] = definition
 	quest_statuses[definition.id] = QuestStatus.ACTIVE
 	quest_status_changed.emit(definition.id, QuestStatus.ACTIVE)
+	NotifManager.ShowWhiteMessage("New quest: " + definition.title)
 	
 	if objective == QuestObjectiveId.PICKUP:
 		quest_progress[definition.id] = int(ItemManager.item_quantities.get(definition.target_item_id, 0))

@@ -81,6 +81,7 @@ func _move_to_another_street() -> void:
 	is_fleeing_to_street = true
 	has_fled_once = true
 	interactable.is_interactable = false
+	NotifManager.ShowWhiteMessage("The cat ran away!")
 
 func _start_following_player() -> void:
 	print_debug("SEARCH PLAYER")

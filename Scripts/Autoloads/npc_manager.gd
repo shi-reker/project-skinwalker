@@ -71,5 +71,10 @@ func _on_npc_recruited(npc: NPCActor) -> void:
 		return
 	recruitable_npcs.erase(npc)
 	recruited_npcs.append(npc)
-	npc.npc_definition.ability.activate(world)
+	if npc.npc_definition == null or npc.npc_definition.ability == null:
+		push_error("NPCManager: Recruited NPC has no ability to activate.")
+		return
+	var ability := npc.npc_definition.ability
+	ability.activate(world)
+	NotifManager.ShowWhiteMessage("New ability: " + ability.ability_name)
 	print("[NPCManager] Recruited: ", npc.name, " (total: ", recruited_npcs.size(), ")")

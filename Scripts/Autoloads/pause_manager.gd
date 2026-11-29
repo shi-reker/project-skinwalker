@@ -20,7 +20,8 @@ func toggle_pause() -> void:
 		pause_menu._on_resume_pressed()
 	else:
 		pause_menu.refresh_map()
-		hud.hide()
+		if hud != null:
+			hud.hide()
 		pause_menu.show()
 		get_tree().paused = true
 

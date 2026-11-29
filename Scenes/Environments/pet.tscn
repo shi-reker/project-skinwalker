@@ -140,8 +140,8 @@ movement_def = SubResource("Resource_ihll7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1209891278]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"move"
-frame_progress = 0.59451497
+animation = &"idle"
+frame_progress = 0.16469902
 speed_scale = 2.0
 script = ExtResource("3_5i7fv")
 

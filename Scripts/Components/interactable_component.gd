@@ -18,8 +18,8 @@ var _tween: Tween = null
 
 const WEIGHT_DURATION := {
 	ItemManager.Weight.LIGHT: 10,
-	ItemManager.Weight.MEDIUM: 20,
-	ItemManager.Weight.HEAVY: 30,
+	ItemManager.Weight.MEDIUM: 15,
+	ItemManager.Weight.HEAVY: 20,
 }
 const PROGRESS_BAR_SCENE: PackedScene = preload(
 	"res://Scenes/Components/interaction_progress_bar.tscn"

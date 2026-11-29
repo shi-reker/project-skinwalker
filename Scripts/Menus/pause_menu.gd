@@ -13,11 +13,11 @@ const MAP_DISPLAY_SIZE := Vector2(778.0, 760.0)
 const HOME_ICON_TEXTURE: Texture2D = preload("res://Assets/Visuals/icons/home by Flaticon.png")
 const PLAYER_ICON: Texture2D = preload("res://Assets/Visuals/WeirdHorroAssets/Assets/Portraits/female-portrait.png")
 # "Assets/Visuals/WeirdHorroAssets/Assets/Portraits/female-portrait.png")
-
-@onready var resume_button: Button = $PauseContent/ResumeButton
+@export var resume_button: Button
 @onready var options_button: Button = $PauseContent/OptionsButton
 @onready var main_menu_button: Button = $PauseContent/MainMenuButton
 @export var map_control: Control
+
 
 var will_queue_free: bool = true
 var world: World
@@ -26,13 +26,15 @@ var _map_pointers: Array[Pointer] = []
 
 func setup(_world: World) -> void:
 	world = _world
+	
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-
-	resume_button.pressed.connect(_on_resume_pressed)
+	if world == null or not is_instance_valid(world.pause_menu):
+		return
 	options_button.pressed.connect(_on_options_pressed)
+	resume_button.pressed.connect(_on_resume_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
 
 
@@ -188,6 +190,7 @@ func _get_animation_texture(animation: AnimatedSprite2D) -> Texture2D:
 
 # Resume gameplay
 func _on_resume_pressed() -> void:
+	print_debug("PAUSING")
 	get_tree().paused = false
 
 	# Show HUD again.

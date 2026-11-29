@@ -10,12 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="8_ytxsv"]
 [ext_resource type="PackedScene" uid="uid://0m4qe4w4uu0p" path="res://Scenes/Environments/pet.tscn" id="10_b0yhb"]
 [ext_resource type="PackedScene" uid="uid://cd6t27wb4rlh5" path="res://Scenes/Environments/camera.tscn" id="10_nc72j"]
+[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="11_nc72j"]
 
 [node name="Node2D" type="Node2D" unique_id=1552784915 node_paths=PackedStringArray("player", "stalker", "home", "search_route_locs", "quests_display", "debug_label", "pause_menu")]
 script = ExtResource("1_cy3qn")
 player = NodePath("Player")
 stalker = NodePath("Stalker")
-home = NodePath("house3")
+home = NodePath("house2")
 search_route_locs = [NodePath("Street"), NodePath("Street2")]
 quests_display = NodePath("CanvasLayer/Control/QuestsDisplay")
 debug_label = NodePath("CanvasLayer/Control/Label")
@@ -44,9 +45,8 @@ uv = PackedVector2Array(-64.33368, -60.666664, -107.66699, 12, 17.66632, 3.33333
 position = Vector2(-396, -165)
 
 [node name="house1" parent="." unique_id=1714198596 node_paths=PackedStringArray("street") instance=ExtResource("5_1jlw6")]
-position = Vector2(124, -94)
+position = Vector2(-1158, -149)
 street = NodePath("../Street")
-is_home = true
 
 [node name="Polygon2D" type="Polygon2D" parent="house1" unique_id=2051750633]
 color = Color(1, 0, 0, 1)
@@ -54,7 +54,7 @@ polygon = PackedVector2Array(8.999664, -12.666664, -24.33368, 1.3333359, 24.3330
 uv = PackedVector2Array(-64.33368, -60.666664, -107.66699, 12, 17.66632, 3.3333359)
 
 [node name="house2" parent="." unique_id=71780726 node_paths=PackedStringArray("street") instance=ExtResource("5_1jlw6")]
-position = Vector2(-909, -73)
+position = Vector2(-933, -96)
 street = NodePath("../Street")
 is_home = true
 
@@ -96,11 +96,13 @@ offset_bottom = 0.0
 grow_vertical = 0
 
 [node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=270254486]
+visible = false
 layout_mode = 1
 offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="QuestsDisplay" parent="CanvasLayer/Control" unique_id=2563716 instance=ExtResource("7_1jlw6")]
+visible = false
 layout_mode = 1
 offset_left = -400.0
 offset_right = 0.0
@@ -112,4 +114,7 @@ visible = false
 position = Vector2(-335, 21)
 
 [node name="StaticBody2D" parent="." unique_id=992993642 instance=ExtResource("10_nc72j")]
-position = Vector2(-888, -27)
+position = Vector2(-1114, -65)
+
+[node name="TextNotif" parent="." unique_id=1299591244 instance=ExtResource("11_nc72j")]
+mode = 1

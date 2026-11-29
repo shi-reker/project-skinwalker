@@ -14,7 +14,7 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.49125367, 0, 0, 0, 0)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wj5hs"]
 gradient = SubResource("Gradient_bpi0q")
 
-[node name="PauseMenu" type="Control" unique_id=627930756 node_paths=PackedStringArray("map_control")]
+[node name="PauseMenu" type="Control" unique_id=627930756 node_paths=PackedStringArray("resume_button", "map_control")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k0w1u")
+resume_button = NodePath("PauseContent/ResumeButton")
 map_control = NodePath("HBoxContainer/Map/MapControl")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1982182866]

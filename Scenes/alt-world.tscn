@@ -796,6 +796,7 @@ scale = Vector2(3.2714837, 3.2714837)
 frame_progress = 0.2780434
 
 [node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
+visible = false
 color = Color(0.21376091, 0.45668876, 0.70330316, 1)
 
 [node name="Actors" type="Node2D" parent="." unique_id=315016326]
@@ -804,7 +805,7 @@ position = Vector2(2400, 2200)
 script = ExtResource("12_gn53j")
 
 [node name="Player" parent="Actors" unique_id=473171831 groups=["player"] instance=ExtResource("27_2105l")]
-position = Vector2(-349, -177)
+position = Vector2(76, 120)
 
 [node name="Camera2D" type="Camera2D" parent="Actors/Player" unique_id=1530724991]
 position = Vector2(-1, 0)
@@ -820,7 +821,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 
 [node name="Stalker" parent="Actors" unique_id=1888125872 instance=ExtResource("30_fyxux")]
-position = Vector2(-110, -177)
+position = Vector2(911, 492)
 
 [node name="NPCs" type="Node2D" parent="Actors" unique_id=1003355819]
 
