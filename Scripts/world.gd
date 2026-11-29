@@ -44,6 +44,7 @@ func _ready() -> void:
 		DebugManager.add_debug("debug turned on")
 		
 	if not is_instance_valid(home):
+		EnvironmentManager.world = self
 		EnvironmentManager.assign_home()
 		home = EnvironmentManager.home_node
 	if is_instance_valid(home):

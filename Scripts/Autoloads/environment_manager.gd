@@ -1,5 +1,6 @@
 extends Node
 
+var world: World = null
 var house_nodes: Array[House] = []
 
 enum HouseColor {RED, BLACK, WHITE}
@@ -63,9 +64,13 @@ func add_street(street: Street) -> void:
 	street_nodes.append(street)
 
 func assign_home():
+	# check children of Houses node inside world for all houses
+	if house_nodes == null:
+		return
 	if home_node == null and !house_nodes.is_empty():
 		var chosen_home = house_nodes.pick_random()
-		set_home(chosen_home)
+		if chosen_home != null:
+			set_home(chosen_home)
 
 func get_candidates(hints: HomeHints) -> Array[House]:
 	var candidates: Array[House] = []
