@@ -17,14 +17,14 @@ func _ready() -> void:
 	match Events.ending:
 		1:
 			bg.hide()
-			animatedStalker1.show()
-			animatedStalker2.hide()
+			animatedStalker1.hide()
+			animatedStalker2.show()
 			UIBlock.position = gameOver1Pos
 			sub.text = subText1
 		2:
 			bg.texture = bg2
-			animatedStalker1.hide()
-			animatedStalker2.show()
+			animatedStalker1.show()
+			animatedStalker2.hide()
 			UIBlock.position = gameOver2Pos
 			sub.text = subText2
 		_:
