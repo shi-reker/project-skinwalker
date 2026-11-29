@@ -23,7 +23,7 @@ func _on_music_finished() -> void:
 	music_delay.start()
 
 func _on_music_delay_timeout() -> void:
-	SoundManager.start_menu_music()
+	SoundManager.play_menu_music()
 	
 func _on_play_pressed() -> void:
 	SoundManager.play_button_sfx()
