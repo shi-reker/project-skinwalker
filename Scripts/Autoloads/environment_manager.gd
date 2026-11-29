@@ -18,6 +18,15 @@ var street_nodes: Array[Street] = []
 var street_houses: Dictionary[Street, Array] = {} # street_node: [house_node1, house_node2]
 var search_route_locs: Array[Street] = []
 
+func begin_world(new_world: World) -> void:
+	world = new_world
+	house_nodes.clear()
+	color_houses.clear()
+	home_node = null
+	street_nodes.clear()
+	street_houses.clear()
+	search_route_locs.clear()
+
 func setup(_home: House, _search_route_locs: Array[Street]) -> void:
 	search_route_locs = _search_route_locs.duplicate()
 	if search_route_locs.is_empty():
@@ -65,9 +74,7 @@ func add_street(street: Street) -> void:
 
 func assign_home():
 	# check children of Houses node inside world for all houses
-	if house_nodes == null:
-		return
-	if home_node == null and !house_nodes.is_empty():
+	if not is_instance_valid(home_node) and not house_nodes.is_empty():
 		var chosen_home = house_nodes.pick_random()
 		if chosen_home != null:
 			set_home(chosen_home)
@@ -87,6 +94,9 @@ func get_candidates(hints: HomeHints) -> Array[House]:
 func get_candidates_pos() -> Array[Vector2]:
 	var locs: Array[Vector2] = []
 	for node in search_route_locs:
+		if not is_instance_valid(node):
+			push_warning("EnvironmentManager: Skipping an invalid search route location.")
+			continue
 		var loc: Vector2 = node.global_position
 		locs.append(loc)
 	DebugManager.add_debug(
