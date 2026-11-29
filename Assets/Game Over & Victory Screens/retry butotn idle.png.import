@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bod2giexije8p"
-path="res://.godot/imported/gameover2.png-6c662b37101053369d0cd06683d94ca3.ctex"
+uid="uid://cqxxo07x8ccaj"
+path="res://.godot/imported/retry butotn idle.png-4ff8994b0574df07e9ee881a5cb46c5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Game Over Screens/gameover2.png"
-dest_files=["res://.godot/imported/gameover2.png-6c662b37101053369d0cd06683d94ca3.ctex"]
+source_file="res://Assets/Game Over & Victory Screens/retry butotn idle.png"
+dest_files=["res://.godot/imported/retry butotn idle.png-4ff8994b0574df07e9ee881a5cb46c5b.ctex"]
 
 [params]
 

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://2xyiim153ei6"]
 
 [ext_resource type="Script" uid="uid://fvpt752bv6hw" path="res://Scripts/Menus/game_over.gd" id="1_j3ryr"]
-[ext_resource type="Texture2D" uid="uid://bod2giexije8p" path="res://Assets/Game Over Screens/gameover2.png" id="2_j3ryr"]
-[ext_resource type="Texture2D" uid="uid://ckqnnlk4twnhh" path="res://Assets/Game Over Screens/gameover1.png" id="2_rjluv"]
+[ext_resource type="Texture2D" uid="uid://bod2giexije8p" path="res://Assets/Game Over & Victory Screens/gameover2.png" id="2_j3ryr"]
+[ext_resource type="Texture2D" uid="uid://ckqnnlk4twnhh" path="res://Assets/Game Over & Victory Screens/gameover1.png" id="2_rjluv"]
 [ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="3_gjtdd"]
-[ext_resource type="Texture2D" uid="uid://bsx7why8dosmc" path="res://Assets/Game Over Screens/enemy-battle-Sheet.png" id="3_uylih"]
-[ext_resource type="Texture2D" uid="uid://bk7irat8ufdpb" path="res://Assets/Game Over Screens/enemy-battle-Sheet 1.png" id="4_3817r"]
-[ext_resource type="Texture2D" uid="uid://dqhpn5fx231ew" path="res://Assets/Game Over Screens/retry butotn.png" id="4_uylih"]
-[ext_resource type="Texture2D" uid="uid://xhae4mxbq5wg" path="res://Assets/Game Over Screens/to menu button.png" id="5_3817r"]
+[ext_resource type="Texture2D" uid="uid://bsx7why8dosmc" path="res://Assets/Game Over & Victory Screens/enemy-battle-Sheet.png" id="3_uylih"]
+[ext_resource type="Texture2D" uid="uid://bk7irat8ufdpb" path="res://Assets/Game Over & Victory Screens/enemy-battle-Sheet 1.png" id="4_3817r"]
+[ext_resource type="Texture2D" uid="uid://dqhpn5fx231ew" path="res://Assets/Game Over & Victory Screens/retry butotn.png" id="4_uylih"]
+[ext_resource type="Texture2D" uid="uid://xhae4mxbq5wg" path="res://Assets/Game Over & Victory Screens/to menu button.png" id="5_3817r"]
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="6_mitgx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gjtdd"]
@@ -146,10 +146,8 @@ font_size = 110
 font = ExtResource("3_gjtdd")
 font_size = 36
 
-[sub_resource type="SystemFont" id="SystemFont_c53bp"]
-
 [sub_resource type="LabelSettings" id="LabelSettings_53qbn"]
-font = SubResource("SystemFont_c53bp")
+font = ExtResource("3_gjtdd")
 font_size = 60
 
 [sub_resource type="Gradient" id="Gradient_rjluv"]
@@ -288,7 +286,6 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="DarkenFilter" type="TextureRect" parent="." unique_id=1311010723]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -297,7 +294,6 @@ grow_vertical = 2
 texture = SubResource("GradientTexture1D_53qbn")
 
 [node name="VHSShader" type="ColorRect" parent="." unique_id=2004100088]
-visible = false
 material = SubResource("ShaderMaterial_gs2es")
 anchors_preset = 15
 anchor_right = 1.0

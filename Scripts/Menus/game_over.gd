@@ -6,8 +6,8 @@ extends CanvasLayer
 @export var bg:TextureRect
 @export var sub:Label
 
-var bg1 := preload("res://Assets/Game Over Screens/gameover1.png")
-var bg2 := preload("res://Assets/Game Over Screens/gameover2.png")
+var bg1 := preload("res://Assets/Game Over & Victory Screens/gameover1.png")
+var bg2 := preload("res://Assets/Game Over & Victory Screens/gameover2.png")
 var gameOver1Pos:Vector2 = Vector2(96, 220)
 var gameOver2Pos:Vector2 = Vector2(934, 220)
 var subText1:String = "You've Been Caught by The Stalker"
