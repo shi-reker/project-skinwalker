@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ba2lwrnmyt63q"]
+
+[ext_resource type="Script" uid="uid://duonei1ky4rr8" path="res://Scripts/Menus/credits.gd" id="1_r18jl"]
+
+[node name="Credits" type="Control" unique_id=269687804]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r18jl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1506838744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1162222238]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 131.0
+offset_bottom = -151.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[center][font_size=40][b]CREDITS[/b][/font_size][/center]
+[center]========================================[/center]
+
+[center][font_size=28][b]MUSIC[/b][/font_size][/center]
+[center]\"Liminal Loop\" by Lux Aeterna[/center]
+[center]\"Broken\" & \"Coffee\" by 3nmusic[/center]
+[center]\"Mental Vortex\" & \"Time Whistle\" by Crow Shade[/center]
+
+[center]========================================[/center]
+
+[center][font_size=28][b]SOUND EFFECTS[/b][/font_size][/center]
+[center]\"Fire Crackling\" by Kingsrow[/center]
+[center]\"Vhs Hum Crunchy\" by florstristi[/center]
+[center]\"Creaky Wooden Door and Handle\" by terryhancock[/center]
+[center]\"Elecbuzz TV Static\" by omoga dime[/center]
+[center]\"vhs tape and machine rewind high speed\" by dudeawesome[/center]
+[center]\"tv static and glitch and power on\" by dudeawesome[/center]
+[center]\"Book Open\" by benjii1[/center]
+
+[center]========================================[/center]
+
+[center][font_size=28][b]TILEMAP ASSETS[/b][/font_size][/center]
+[center]\"LO_Bit City\" by Greywyrd[/center]
+[center]\"Pixel Houses\" by Fin_nio[/center]
+[center]\"Trick or Treat Town\", \"Cozy Town\" by Spaceyyy[/center]
+[center]\"Modern Interiors\" by LimeZu[/center]
+
+[center]========================================[/center]
+[center][font_size=24]Thank you for playing![/font_size][/center]"
+
+[node name="Kembali" type="Button" parent="." unique_id=47500009]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
