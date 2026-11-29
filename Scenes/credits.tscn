@@ -1,6 +1,52 @@
 [gd_scene format=3 uid="uid://ba2lwrnmyt63q"]
 
 [ext_resource type="Script" uid="uid://duonei1ky4rr8" path="res://Scripts/Menus/credits.gd" id="1_r18jl"]
+[ext_resource type="Texture2D" uid="uid://bi4j6qrcjnsa0" path="res://Assets/Game Over & Victory Screens/room_untuk_esa.png" id="2_1bamb"]
+[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="2_ccovl"]
+[ext_resource type="Texture2D" uid="uid://x6k1vlilqdxf" path="res://Assets/Main Menu Assets/Credits.png" id="3_1bamb"]
+[ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="5_xelri"]
+
+[sub_resource type="Gradient" id="Gradient_1bamb"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.36862746)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y8knx"]
+gradient = SubResource("Gradient_1bamb")
+
+[sub_resource type="Theme" id="Theme_pkeh2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_53qbn"]
+bg_color = Color(0.6, 0.6, 0.6, 0.019607844)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_esdrr"]
+bg_color = Color(0.6, 0.6, 0.6, 0.27450982)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c53bp"]
+bg_color = Color(0.6, 0.6, 0.6, 0.25490198)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uah1q"]
+shader = ExtResource("5_xelri")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.08800000418
+shader_parameter/scanlines_width = 0.0590000028025
+shader_parameter/grille_opacity = 0.046000002185
+shader_parameter/resolution = Vector2(1920, 1080)
+shader_parameter/pixelate = true
+shader_parameter/roll = false
+shader_parameter/roll_speed = 1.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 0.10000000149012
+shader_parameter/distort_intensity = 0.00400000019
+shader_parameter/noise_opacity = 0.794000037715
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.18000000855
+shader_parameter/aberration = 0.00900004792750008
+shader_parameter/brightness = 1.0
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.06800000323
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.2950000140125
 
 [node name="Credits" type="Control" unique_id=269687804]
 layout_mode = 3
@@ -11,24 +57,33 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r18jl")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1506838744]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1880596912]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+texture = ExtResource("2_1bamb")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=144169617]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 44.0
+offset_right = 1753.0
+offset_bottom = 1076.0
+texture = SubResource("GradientTexture1D_y8knx")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1162222238]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 131.0
-offset_bottom = -151.0
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 1916.0
+offset_bottom = 1076.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_vertical = 3
 bbcode_enabled = true
 text = "[center][font_size=40][b]CREDITS[/b][/font_size][/center]
 [center]========================================[/center]
@@ -60,7 +115,72 @@ text = "[center][font_size=40][b]CREDITS[/b][/font_size][/center]
 [center]========================================[/center]
 [center][font_size=24]Thank you for playing![/font_size][/center]"
 
-[node name="Kembali" type="Button" parent="." unique_id=47500009]
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=563529370]
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+draw_focus_border = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1543050054]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/VBoxContainer" unique_id=1428276561]
+layout_mode = 2
+theme_override_constants/margin_top = 89
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 89
+
+[node name="TextureRect" type="TextureRect" parent="ScrollContainer/VBoxContainer/MarginContainer" unique_id=1610183023]
+layout_mode = 2
+texture = ExtResource("3_1bamb")
+
+[node name="Back" type="Button" parent="." unique_id=47500009]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 1585.0
+offset_top = 42.0
+offset_right = 1752.0
+offset_bottom = 158.0
+theme = SubResource("Theme_pkeh2")
+theme_override_fonts/font = ExtResource("2_ccovl")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_53qbn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_esdrr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c53bp")
+text = "Close"
+
+[node name="ShaderCanvas" type="Control" parent="." unique_id=999862602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1585.0
+offset_top = 42.0
+offset_right = 1585.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VHSShader" type="ColorRect" parent="ShaderCanvas" unique_id=1831134705]
+material = SubResource("ShaderMaterial_uah1q")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1581.0
+offset_top = -47.0
+offset_right = -1581.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
