@@ -26,6 +26,9 @@ var _map_pointers: Array[Pointer] = []
 
 func setup(_world: World) -> void:
 	world = _world
+	options_button.pressed.connect(_on_options_pressed)
+	resume_button.pressed.connect(_on_resume_pressed)
+	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	
 
 
@@ -33,9 +36,6 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if world == null or not is_instance_valid(world.pause_menu):
 		return
-	options_button.pressed.connect(_on_options_pressed)
-	resume_button.pressed.connect(_on_resume_pressed)
-	main_menu_button.pressed.connect(_on_main_menu_pressed)
 
 
 func refresh_map() -> void:
