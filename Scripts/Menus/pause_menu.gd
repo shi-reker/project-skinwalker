@@ -1,3 +1,4 @@
+
 extends Control
 class_name PauseMenu
 
@@ -11,6 +12,12 @@ const MAIN_MENU_SCENE = "res://Scenes/main_menu.tscn"
 @onready var main_menu_button: Button = $PauseContent/MainMenuButton
 
 var will_queue_free: bool = true
+var world: World
+
+
+func setup(_world: World) -> void:
+	world = _world
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -23,10 +30,17 @@ func _ready() -> void:
 # Resume gameplay
 func _on_resume_pressed() -> void:
 	get_tree().paused = false
+
+	# Show HUD again.
+	if is_instance_valid(world):
+		world.hud.show()
+
 	resumed.emit()
+
 	if not will_queue_free:
 		hide()
 		return
+
 	queue_free()
 
 
