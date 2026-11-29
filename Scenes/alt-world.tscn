@@ -94,14 +94,17 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.0
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu", "foreground")]
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground", "quests_display", "debug_label", "pause_menu")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
 stalker = NodePath("Actors/Stalker")
 search_route_locs = [NodePath("Environment/Streets/North 1 St"), NodePath("Environment/Streets/North 2 St"), NodePath("Environment/Streets/Waterfront St2"), NodePath("Environment/Streets/Waterfront 1 2 St2"), NodePath("Environment/Streets/SouthsideRiver St"), NodePath("Environment/Streets/WestBridge St"), NodePath("Environment/Streets/Ghost St")]
 foreground = NodePath("Environment/Building-Layer3")
+quests_display = NodePath("Overlays/HUD/QuestsDisplay")
+debug_label = NodePath("Overlays/HUD/DebugLabel")
 active_debug_label = true
+pause_menu = NodePath("Overlays/PauseMenu")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=596834013]
 environment = SubResource("Environment_wj5hs")
@@ -1273,10 +1276,10 @@ grow_vertical = 2
 
 [node name="QuestsDisplay" parent="Overlays/HUD" unique_id=2563716 instance=ExtResource("39_la76y")]
 layout_mode = 1
-offset_left = -452.0
-offset_top = 40.0
-offset_right = -52.0
-offset_bottom = 440.0
+offset_left = -1910.0
+offset_top = -2.0
+offset_right = -1510.0
+offset_bottom = 398.0
 
 [node name="DialogueBox" parent="Overlays/HUD" unique_id=942182066 instance=ExtResource("29_jp7ex")]
 visible = false

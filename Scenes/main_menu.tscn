@@ -14,6 +14,8 @@
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="12_t1dhk"]
 [ext_resource type="Texture2D" uid="uid://bodonk4t0q133" path="res://Assets/Main Menu Assets/credits off.png" id="12_vtepg"]
 [ext_resource type="Texture2D" uid="uid://dc226bm24psop" path="res://Assets/Main Menu Assets/credits on.png" id="13_8dnnj"]
+[ext_resource type="Texture2D" uid="uid://cyxlhb2l02bta" path="res://Assets/Main Menu Assets/Gallery off.png" id="14_m3bi6"]
+[ext_resource type="Texture2D" uid="uid://dpygfp1dtnmh6" path="res://Assets/Main Menu Assets/Gallery on.png" id="15_wyh8j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t1dhk"]
 shader = ExtResource("12_t1dhk")
@@ -122,6 +124,16 @@ texture_normal = ExtResource("12_vtepg")
 texture_pressed = ExtResource("13_8dnnj")
 texture_hover = ExtResource("13_8dnnj")
 
+[node name="Gallery" type="TextureButton" parent="SubViewportContainer/SubViewport/Buttons" unique_id=1745223830]
+layout_mode = 0
+offset_left = 1445.0
+offset_top = 282.0
+offset_right = 1559.0
+offset_bottom = 420.0
+texture_normal = ExtResource("14_m3bi6")
+texture_pressed = ExtResource("15_wyh8j")
+texture_hover = ExtResource("15_wyh8j")
+
 [node name="MainMenuContent" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1253420565]
 layout_mode = 3
 anchors_preset = 0
@@ -162,4 +174,5 @@ one_shot = true
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Buttons/Exit" to="." method="_on_exit_mouse_entered"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Buttons/Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Buttons/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/Buttons/Gallery" to="." method="_on_gallery_pressed"]
 [connection signal="timeout" from="MusicDelay" to="." method="_on_music_delay_timeout"]

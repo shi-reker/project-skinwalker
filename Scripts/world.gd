@@ -18,7 +18,8 @@ var last_track := -1
 @export var debug_label: Label = null
 @export var active_debug_label: bool = false
 @export var pause_menu: PauseMenu = null
-
+@onready var overlays: Node = $Overlays
+@onready var hud: Control = $Overlays/HUD
 #Gameplay related variable
 @export_group("Spawn Layout")
 @export var player_spawn: Vector2 = Vector2(400, 300)
@@ -26,6 +27,11 @@ var last_track := -1
 @export var npc_spawn_offset: Vector2 = Vector2(48, 16)
 
 func _ready() -> void:
+	if pause_menu == null:
+		push_error("ADD PAUSE MENU SCENE AND SETUP INSIDE INSPECTOR")
+	else:
+		pause_menu.setup(self)
+		PauseManager.setup(self, pause_menu)
 	#Music related
 	play_next_gameplay_music()
 	SoundManager.play_ambience("vhs", -7)
