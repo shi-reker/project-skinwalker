@@ -54,6 +54,11 @@ var _cached_move_speed: float = 0.0
 # =========================================================
 
 func _ready() -> void:
+	target = null
+	last_known_position = Vector2.ZERO
+	has_last_known_position = false
+	is_player_detected = false
+
 	add_to_group("stalker")
 
 	_initialize_visuals()

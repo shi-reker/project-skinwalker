@@ -79,11 +79,16 @@ func get_candidates(hints: HomeHints) -> Array[House]:
 		candidates.append(house)
 	return candidates
 
-func get_candidates_pos(hints: HomeHints) -> Array[Vector2]:
-	var candidates_pos: Array[Vector2] = []
-	for house in get_candidates(hints):
-		candidates_pos.append(house.global_position)
-	return candidates_pos
+func get_candidates_pos() -> Array[Vector2]:
+	var locs: Array[Vector2] = []
+	for node in search_route_locs:
+		var loc: Vector2 = node.global_position
+		locs.append(loc)
+	DebugManager.add_debug(
+		"[EnvironmentManager] Search route locations: ",
+		str(locs)
+	)
+	return locs
 
 func reveal_hints(hints: HomeHints) -> HomeHints:
 	if not is_instance_valid(home_node):
