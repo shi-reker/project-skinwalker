@@ -5,6 +5,7 @@ class_name PlayerActor
 @onready var state_machine: PlayerStateMachine = $StateMachine
 @onready var interact_pop_up: Control = $InteractPopUp
 @export var animation: AnimationComponent
+@export var on_screen_detect: Area2D = null
 
 signal entered_home
 signal interaction_requested
@@ -13,6 +14,7 @@ var can_interact: bool = true
 var cur_interactables: Array[InteractableComponent] = []
 var holding_interact: bool = false
 var hold_target: InteractableComponent = null
+var is_interacting_with_house: bool = false
 
 var nearby_NPCs:Array[NPCActor] = []
 
@@ -51,25 +53,27 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := cur_interactables[0]
 	
 		if event.is_action_pressed("interact"):
-			var compOwner := target.owner
-			if compOwner is House:
-				if !compOwner.is_home and !nearby_NPCs.is_empty():
-					get_tree().quit()
-					#return
+			if not target.is_interactable:
+				return
+			check_nearby()
+			is_interacting_with_house = target.entity is House
 			
 			if target.weight == ItemManager.Weight.NONE:
 				target.interact.call()
+				is_interacting_with_house = false
 				get_viewport().set_input_as_handled()
 			else:
 				holding_interact = true
 				hold_target = target
 				target.begin_hold()
+				get_viewport().set_input_as_handled()
 		
 		elif event.is_action_released("interact"):
 			if holding_interact and hold_target:
 				hold_target.cancel_hold()
 			holding_interact = false
 			hold_target = null
+			is_interacting_with_house = false
 
 	# if event.is_action_pressed("ability"):
 	# 	_trigger_nearest_ability()
@@ -101,16 +105,34 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_detect_area_area_entered(area: Area2D) -> void:
 	if area is InteractableComponent:
+		if not area.interaction_ended.is_connected(_on_interaction_ended):
+			area.interaction_ended.connect(_on_interaction_ended)
 		set_interaction_available(true, area.global_position)
 		cur_interactables.push_back(area)
 
 func _on_detect_area_area_exited(area: Area2D) -> void:
 	if area is InteractableComponent:
+		if hold_target == area:
+			hold_target.cancel_hold()
 		cur_interactables.erase(area)
 		if cur_interactables.is_empty():
 			set_interaction_available(false)
 		else:
 			set_interaction_available(true, cur_interactables[0].global_position)
+
+func _on_interaction_ended() -> void:
+	holding_interact = false
+	hold_target = null
+	is_interacting_with_house = false
+
+func cancel_house_interaction() -> void:
+	if not is_interacting_with_house:
+		return
+	if hold_target != null and is_instance_valid(hold_target):
+		hold_target.cancel_hold()
+	holding_interact = false
+	hold_target = null
+	is_interacting_with_house = false
 
 func add_hint(hint: HintDefinition) -> void:
 	if hint != null and hint not in player_hints:
@@ -123,3 +145,15 @@ func _on_npc_detect_zone_entered(body: Node2D) -> void:
 func _on_npc_detect_zone_exited(body: Node2D) -> void:
 	if body is NPCActor and nearby_NPCs.has(body):
 		nearby_NPCs.erase(body)
+
+func check_nearby():
+	Events.reset_nearby_checks()
+	for body in on_screen_detect.get_overlapping_bodies():
+		if body is Camera:
+			print_debug("camera there")
+			DebugManager.add_debug("CAMERA IS NEAR")
+			Events.is_camera_nearby = true
+		if body is NPCActor:
+			print_debug("npc there")
+			DebugManager.add_debug("NPC IS NEAR")
+			Events.is_npc_nearby = true

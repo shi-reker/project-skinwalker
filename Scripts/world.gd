@@ -32,7 +32,7 @@ func _ready() -> void:
 	SoundManager.play_ambience("night", 1)
 	#Debugging
 	if active_debug_label == true:
-		print_debug(debug_label)
+		print_debug("connecting ",debug_label)
 		DebugManager.setup(debug_label)
 		DebugManager.add_debug("debug turned on")
 		
@@ -104,8 +104,10 @@ func on_player_captured() -> void:
 
 func _on_player_entered_home():
 	print("gone home!")
-	if stalker.is_player_detected:
-		stalker.detected_player_entered_home()
+	Events.resolve_house_entry(
+		true,
+		is_instance_valid(stalker) and stalker.is_player_detected
+	)
 
 func _on_player_captured():
 	print_debug("YOU LOSEEEEE")
