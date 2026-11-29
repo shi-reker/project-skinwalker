@@ -94,13 +94,15 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.326000015485
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground", "quests_display", "pause_menu")]
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground", "quests_display", "debug_label", "pause_menu")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
 stalker = NodePath("Actors/Stalker")
 foreground = NodePath("Environment/Building-Layer3")
 quests_display = NodePath("ShaderCanvas/HUD/QuestsDisplay")
+debug_label = NodePath("ShaderCanvas/HUD/DebugLabel")
+active_debug_label = true
 pause_menu = NodePath("CanvasLayer/PauseMenu")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=596834013]
