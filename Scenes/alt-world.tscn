@@ -25,7 +25,9 @@
 [ext_resource type="Script" uid="uid://bpsr3ni5x3orx" path="res://Scripts/Components/camera_system.gd" id="28_1j46v"]
 [ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="29_jp7ex"]
 [ext_resource type="PackedScene" uid="uid://bxsfjho2h3vhj" path="res://Scenes/Actors/stalker.tscn" id="30_fyxux"]
-[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="32_1eudv"]
+[ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="31_lkpmk"]
+[ext_resource type="PackedScene" uid="uid://drtlc4sdxqd3s" path="res://Scenes/Components/tutorial.tscn" id="32_1eudv"]
+[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="32_1eudv1"]
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="33_866uu"]
 [ext_resource type="PackedScene" uid="uid://dal3i3qvx2elt" path="res://Scenes/Environments/street.tscn" id="34_la76y"]
 [ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/pause_menu.tscn" id="39_amo57"]
@@ -71,6 +73,31 @@ agent_radius = 7.0
 font_size = 32
 
 [node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_68xk4"]
+shader = ExtResource("31_lkpmk")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.046000002185
+shader_parameter/scanlines_width = 0.030000001425
+shader_parameter/grille_opacity = 0.058000002755
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = false
+shader_parameter/roll = true
+shader_parameter/roll_speed = 1.5
+shader_parameter/roll_size = 1.9890000944775
+shader_parameter/roll_variation = 0.28100001008762
+shader_parameter/distort_intensity = 0.0230000010925
+shader_parameter/noise_opacity = 0.0
+shader_parameter/noise_speed = 0.0
+shader_parameter/static_noise_intensity = 0.0
+shader_parameter/aberration = 0.00900004792750008
+shader_parameter/brightness = 1.2
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.06800000323
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.0
+
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground", "quests_display", "debug_label", "pause_menu", "tutorial")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
@@ -81,6 +108,7 @@ quests_display = NodePath("Overlays/HUD/QuestsDisplay")
 debug_label = NodePath("Overlays/HUD/DebugLabel")
 active_debug_label = true
 pause_menu = NodePath("Overlays/PauseMenu")
+tutorial = NodePath("Overlays/Tutorial")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=596834013]
 environment = SubResource("Environment_wj5hs")
@@ -1289,7 +1317,7 @@ offset_top = -178.0
 offset_bottom = 0.0
 grow_vertical = 0
 
-[node name="TextNotif" parent="Overlays/HUD" unique_id=163530321 instance=ExtResource("32_1eudv")]
+[node name="TextNotif" parent="Overlays/HUD" unique_id=163530321 instance=ExtResource("32_1eudv1")]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.3
@@ -1302,7 +1330,17 @@ mode = 1
 [node name="PauseMenu" parent="Overlays" unique_id=627930756 instance=ExtResource("39_amo57")]
 visible = false
 
+[node name="Tutorial" parent="Overlays" unique_id=1747685319 instance=ExtResource("32_1eudv")]
+visible = false
+
 [node name="VHSShader" type="ColorRect" parent="Overlays" unique_id=722996177]
+material = SubResource("ShaderMaterial_68xk4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="WorldCollisions" type="StaticBody2D" parent="." unique_id=1194034302]
 visible = false

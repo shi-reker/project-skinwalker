@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://boeh3l5d4y1i2"]
+
+[ext_resource type="Script" uid="uid://25bkt6ep7ln8" path="res://Scripts/Components/footstep_component.gd" id="1_ckd7c"]
+
+[node name="FootstepComponent" type="Node2D" unique_id=528981324]
+script = ExtResource("1_ckd7c")

@@ -20,6 +20,8 @@ var last_track := -1
 @export var pause_menu: PauseMenu = null
 @onready var overlays: Node = $Overlays
 @onready var hud: Control = $Overlays/HUD
+@export var tutorial: Tutorial = null
+
 #Gameplay related variable
 @export_group("Spawn Layout")
 @export var player_spawn: Vector2 = Vector2(400, 300)
@@ -33,6 +35,12 @@ func _ready() -> void:
 		pause_menu.setup(self)
 		PauseManager.setup(self, pause_menu)
 	#Music related
+	# Tutorial setup
+	if tutorial:
+		tutorial.setup(self)
+	else:
+		push_error("TUTORIAL NOT FOUND")
+		
 	play_next_gameplay_music()
 	SoundManager.play_ambience("vhs", -7)
 	SoundManager.play_ambience("fire", -15)
@@ -76,6 +84,7 @@ func _ready() -> void:
 	NpcManager.setup(self)
 	ItemManager.setup(self)
 	QuestManager.setup(quests_display)
+	show_tutorial()
 
 func _process(_delta: float) -> void:
 	pass 
@@ -165,3 +174,17 @@ func game_over_tresspassed():
 	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 func game_won():
 	get_tree().change_scene_to_file("res://Scenes/victory.tscn")
+	
+func show_tutorial() -> void:
+	if tutorial == null:
+		return
+
+	tutorial.show()
+	hud.hide()
+	get_tree().paused = true
+
+func close_tutorial() -> void:
+	print("World: Closing Tutorial")
+
+	hud.show()
+	get_tree().paused = false
