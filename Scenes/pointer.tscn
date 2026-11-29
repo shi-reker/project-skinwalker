@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c6kdrhs4lbc7n"]
+
+[ext_resource type="Script" uid="uid://2el12ogoqclv" path="res://Scripts/Menus/pointer.gd" id="1_eoonh"]
+[ext_resource type="Texture2D" uid="uid://p0mxyv4o0nlf" path="res://Assets/UI/Map Legend Icons 2 by spoicat.itch.io/Map Legend Icons 2/Icons/Blank.png" id="2_hkr6o"]
+[ext_resource type="Texture2D" uid="uid://b2nem6yy15557" path="res://icon.svg" id="3_eoonh"]
+
+[node name="Pointer" type="Control" unique_id=845883254]
+custom_maximum_size = Vector2(1, 1)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_eoonh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2006073622]
+custom_minimum_size = Vector2(54, 54)
+custom_maximum_size = Vector2(54, 54)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -54.0
+offset_right = 27.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_hkr6o")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="TextureRect" unique_id=541126369]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 6
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/MarginContainer" unique_id=1777149645]
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_eoonh")

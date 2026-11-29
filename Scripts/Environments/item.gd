@@ -6,6 +6,12 @@ class_name Item
 @export var sprite: Sprite2D
 @export var interact_c: InteractableComponent
 
+func _enter_tree() -> void:
+	QuestManager.register_target_node(self)
+
+func _exit_tree() -> void:
+	QuestManager.unregister_target_node(self)
+
 func setup():
 	position = item_def.position
 	sprite.texture = item_def.texture

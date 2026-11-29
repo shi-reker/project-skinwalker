@@ -4,14 +4,7 @@ enum QuestId { NONE, MAYA_LOCKET, FIND_KEY, ESCORT_NPC, FIND_CLOTHES, FIND_PET }
 enum QuestObjectiveId { NONE, PICKUP, INTERACT, PICKUP_PET }
 enum QuestStatus { NOT_STARTED, ACTIVE, COMPLETED }
 
-var quest_resource: Dictionary[QuestId, QuestDefinition] = {
-	QuestId.NONE: preload("res://Resources/Quests/fetch_spare_key.tres"),
-	QuestId.MAYA_LOCKET: preload("res://Resources/Quests/fetch_spare_key.tres"),
-	QuestId.FIND_KEY: preload("res://Resources/Quests/fetch_spare_key.tres"),
-	QuestId.ESCORT_NPC: preload("res://Resources/Quests/fetch_spare_key.tres"),
-	QuestId.FIND_CLOTHES: preload("res://Resources/Quests/fetch_clothes.tres"),
-	QuestId.FIND_PET: preload("res://Resources/Quests/find_pet.tres")
-}
+var quest_resource: Dictionary[QuestId, QuestDefinition] = {}
 
 var quest_statuses: Dictionary[QuestId, QuestStatus] = {}
 var quest_progress: Dictionary[QuestId, int] = {}
@@ -19,11 +12,40 @@ var item_quests: Dictionary[ItemManager.ItemsId, QuestId] = {}
 var npc_quests: Dictionary[NpcManager.NpcId, QuestId] = {}
 var quest_display: QuestsDisplay
 
+var target_nodes: Array[Node2D] = []
+
 signal quest_status_changed(quest_id: QuestId, status: QuestStatus)
 
+func register_target_node(node: Node2D) -> void:
+	if not is_instance_valid(node) or node in target_nodes:
+		return
+	target_nodes.append(node)
+
+func unregister_target_node(node: Node2D) -> void:
+	target_nodes.erase(node)
+
 func setup(_quest_display: QuestsDisplay):
+	_load_default_quest_resources()
 	quest_display = _quest_display
 	setup_quests_display()
+
+func _load_default_quest_resources() -> void:
+	_load_default_quest(QuestId.NONE, "res://Resources/Quests/fetch_spare_key.tres")
+	_load_default_quest(QuestId.MAYA_LOCKET, "res://Resources/Quests/fetch_spare_key.tres")
+	_load_default_quest(QuestId.FIND_KEY, "res://Resources/Quests/fetch_spare_key.tres")
+	_load_default_quest(QuestId.ESCORT_NPC, "res://Resources/Quests/fetch_spare_key.tres")
+	_load_default_quest(QuestId.FIND_CLOTHES, "res://Resources/Quests/fetch_clothes.tres")
+	_load_default_quest(QuestId.FIND_PET, "res://Resources/Quests/find_pet.tres")
+
+func _load_default_quest(quest_id: QuestId, resource_path: String) -> void:
+	if quest_resource.has(quest_id):
+		return
+
+	var definition := load(resource_path) as QuestDefinition
+	if definition == null:
+		push_error("QuestManager: Failed to load quest definition: " + resource_path)
+		return
+	quest_resource[quest_id] = definition
 
 func offer_quest(definition: QuestDefinition) -> bool:
 	if definition == null or definition.id == QuestId.NONE:

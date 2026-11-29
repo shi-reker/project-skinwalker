@@ -45,10 +45,6 @@ func _on_exit_pressed() -> void:
 	SoundManager.quit_button_sfx()
 	get_tree().quit()
 
-func _on_credits_pressed() -> void:
-	SoundManager.general_button_sfx()
-	pass # Replace with function body.
-
 func _on_gallery_pressed() -> void:
 	SoundManager.general_button_sfx()
 	pass # Replace with function body.
