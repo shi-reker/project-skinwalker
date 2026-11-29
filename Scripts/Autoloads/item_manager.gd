@@ -3,11 +3,7 @@ extends Node
 enum ItemsId {NONE, KEY, HAIR_PRODUCT}
 enum Weight {NONE, LIGHT, MEDIUM, HEAVY}
 
-var item_resource: Dictionary[ItemsId, ItemDefinition] = {
-	#ItemsId.NONE: preload(), 
-	#ItemsId.KEY: preload()
-	ItemsId.HAIR_PRODUCT: preload("res://Resources/Quests/hair_product.tres")
-}
+var item_resource: Dictionary[ItemsId, ItemDefinition] = {}
 
 var item_quantities: Dictionary[ItemsId, int] = {}
 var item_scene: PackedScene = preload("res://Scenes/Components/quest_item.tscn")
@@ -18,6 +14,13 @@ var world: World
 
 func setup(_world: World):
 	world = _world
+	var hair_product := load(
+		"res://Resources/Quests/hair_product.tres"
+	) as ItemDefinition
+	if hair_product == null:
+		push_error("ItemManager: Failed to load hair product item definition.")
+		return
+	item_resource[ItemsId.HAIR_PRODUCT] = hair_product
 
 func spawn_item(item_id: ItemsId, quantity: int = 1):
 	var item_def: ItemDefinition = item_resource[item_id]

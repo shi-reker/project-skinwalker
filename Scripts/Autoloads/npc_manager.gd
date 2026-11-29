@@ -2,13 +2,12 @@ extends Node
 
 enum NpcId {NONE, NEIGHBOR, YAPPER, LOVER, IMPOSTOR, OJISAN}
 
-var npc_resource: Dictionary[NpcId, NPCDefinition] = {
-	NpcId.NONE: preload("res://Resources/NPCs/guy1.tres")
-}
+var npc_resource: Dictionary[NpcId, NPCDefinition] = {}
 
 var npc_statuses: Dictionary[NpcId, int] = {}
 
 var all_npcs: Array[NPCActor] = []
+var recruitable_npcs: Array[NPCActor] = []
 var recruited_npcs: Array[NPCActor] = []
 var _npc_by_id: Dictionary = {}
 
@@ -19,6 +18,11 @@ func _ready() -> void:
 
 func setup(_world: World):
 	world = _world
+	var default_npc := load("res://Resources/NPCs/guy1.tres") as NPCDefinition
+	if default_npc == null:
+		push_error("NPCManager: Failed to load default NPC definition.")
+		return
+	npc_resource[NpcId.NONE] = default_npc
 	
 	var npc_scene := load("res://Scenes/Actors/npc.tscn")
 	for npc in npc_statuses.keys():
@@ -32,25 +36,40 @@ func add_npc(npc: NpcId):
 	npc_statuses[npc] = 0
 	
 func register_npc(npc: NPCActor) -> void:
-	if npc == null or npc in all_npcs:
+	if not is_instance_valid(npc):
 		return
-	all_npcs.append(npc)
+
+	var is_new := npc not in all_npcs
+	if is_new:
+		all_npcs.append(npc)
+
+	if (
+		npc.npc_definition != null
+		and npc.npc_definition.ability != null
+		and npc not in recruitable_npcs
+		and npc not in recruited_npcs
+	):
+		recruitable_npcs.append(npc)
+
 	_npc_by_id[npc.name] = npc
 
-	print("[NPCManager] Registered: ", npc.name)
+	if is_new:
+		print("[NPCManager] Registered: ", npc.name)
 
 func unregister_npc(npc: NPCActor) -> void:
-	if npc == null:
+	if not is_instance_valid(npc):
 		return
 	all_npcs.erase(npc)
+	recruitable_npcs.erase(npc)
 	recruited_npcs.erase(npc)
 	_npc_by_id.erase(npc.name)
 
 	print("[NPCManager] Unregistered: ", npc.name)
 
 func _on_npc_recruited(npc: NPCActor) -> void:
-	if npc == null or npc in recruited_npcs:
+	if not is_instance_valid(npc) or npc in recruited_npcs:
 		return
+	recruitable_npcs.erase(npc)
 	recruited_npcs.append(npc)
 	npc.npc_definition.ability.activate(world)
 	print("[NPCManager] Recruited: ", npc.name, " (total: ", recruited_npcs.size(), ")")

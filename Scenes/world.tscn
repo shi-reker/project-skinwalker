@@ -106,9 +106,8 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 
-[node name="Stalker" parent="Actors" unique_id=1888125872 node_paths=PackedStringArray("target") instance=ExtResource("3_stalker")]
+[node name="Stalker" parent="Actors" unique_id=1888125872 instance=ExtResource("3_stalker")]
 position = Vector2(273, -78)
-target = NodePath("../Player")
 
 [node name="NPCs" type="Node2D" parent="." unique_id=185036846]
 

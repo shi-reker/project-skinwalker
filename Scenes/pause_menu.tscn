@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://davervbdpxjdy" path="res://Scripts/Menus/pause_menu.gd" id="1_k0w1u"]
 [ext_resource type="Theme" uid="uid://c3lmp4q05ajph" path="res://Assets/UI/pause_button_theme.tres" id="2_k0w1u"]
+[ext_resource type="Texture2D" uid="uid://gt4kee0tw7mf" path="res://Assets/Visuals/sprites/map.jpg" id="3_1och7"]
+[ext_resource type="PackedScene" uid="uid://c6kdrhs4lbc7n" path="res://Scenes/pointer.tscn" id="4_bpi0q"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k0w1u"]
 load_path = "res://.godot/imported/room background.png-34d4a6b0cd9cce154799e5b6a5eaf4f9.ctex"
@@ -13,7 +15,7 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.49125367, 0, 0, 0, 0)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wj5hs"]
 gradient = SubResource("Gradient_bpi0q")
 
-[node name="PauseMenu" type="Control" unique_id=627930756]
+[node name="PauseMenu" type="Control" unique_id=627930756 node_paths=PackedStringArray("map_control")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +23,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k0w1u")
+map_control = NodePath("HBoxContainer/Map/MapControl")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1982182866]
 visible = false
@@ -78,3 +81,35 @@ offset_bottom = 727.0
 theme = ExtResource("2_k0w1u")
 text = "Main Menu"
 flat = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1983016676]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9
+anchor_top = 0.5
+anchor_right = 0.9
+anchor_bottom = 0.5
+offset_left = -782.0
+offset_top = -380.0
+offset_bottom = 380.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Map" type="TextureRect" parent="HBoxContainer" unique_id=341106552]
+custom_minimum_size = Vector2(778, 760)
+layout_mode = 2
+texture = ExtResource("3_1och7")
+
+[node name="MapControl" type="Control" parent="HBoxContainer/Map" unique_id=239585576]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+
+[node name="HSplitContainer" type="HSplitContainer" parent="HBoxContainer" unique_id=1150936683]
+layout_mode = 2
+split_offsets = PackedInt32Array(24)
+split_offset = 24

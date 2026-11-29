@@ -13,6 +13,12 @@ var flee_destination: Vector2
 
 const PET_QUEST: QuestDefinition = preload("res://Resources/Quests/find_pet.tres")
 
+func _enter_tree() -> void:
+	QuestManager.register_target_node(self)
+
+func _exit_tree() -> void:
+	QuestManager.unregister_target_node(self)
+
 func _ready() -> void:
 	if interactable == null:
 		push_error("Pet is missing its InteractableComponent reference.")
