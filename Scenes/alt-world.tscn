@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://bxsfjho2h3vhj" path="res://Scenes/Actors/stalker.tscn" id="30_fyxux"]
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="31_lkpmk"]
 [ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="32_1eudv"]
+[ext_resource type="PackedScene" uid="uid://drtlc4sdxqd3s" path="res://Scenes/Components/tutorial.tscn" id="32_1eudv"]
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="33_866uu"]
 [ext_resource type="PackedScene" uid="uid://dal3i3qvx2elt" path="res://Scenes/Environments/street.tscn" id="34_la76y"]
 [ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/pause_menu.tscn" id="39_amo57"]
@@ -95,7 +96,7 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.0
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu")]
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu", "tutorial")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
@@ -106,6 +107,7 @@ quests_display = NodePath("Overlays/HUD/QuestsDisplay")
 debug_label = NodePath("Overlays/HUD/DebugLabel")
 active_debug_label = true
 pause_menu = NodePath("Overlays/PauseMenu")
+tutorial = NodePath("Overlays/Tutorial")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=596834013]
 environment = SubResource("Environment_wj5hs")
@@ -1325,6 +1327,9 @@ grow_vertical = 0
 mode = 1
 
 [node name="PauseMenu" parent="Overlays" unique_id=627930756 instance=ExtResource("39_amo57")]
+visible = false
+
+[node name="Tutorial" parent="Overlays" unique_id=1747685319 instance=ExtResource("32_1eudv")]
 visible = false
 
 [node name="VHSShader" type="ColorRect" parent="Overlays" unique_id=722996177]

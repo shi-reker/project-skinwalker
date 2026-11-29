@@ -1,0 +1,346 @@
+[gd_scene format=3 uid="uid://drtlc4sdxqd3s"]
+
+[ext_resource type="Texture2D" uid="uid://bk6iels6m27v" path="res://Assets/Main Menu Assets/book tutoral.png" id="1_13hxr"]
+[ext_resource type="Script" uid="uid://bi68mob8ekysx" path="res://Scripts/Components/tutorial.gd" id="1_73rtw"]
+[ext_resource type="Texture2D" uid="uid://huviyq48i3qx" path="res://Assets/Main Menu Assets/female-portrait.png" id="2_576vd"]
+[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="3_58s0k"]
+[ext_resource type="Texture2D" uid="uid://debuciexsa8t3" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 22.png" id="4_73rtw"]
+[ext_resource type="Texture2D" uid="uid://dikch05mb1lt1" path="res://Assets/Main Menu Assets/stalker portrait.png" id="4_cf3qk"]
+[ext_resource type="Texture2D" uid="uid://qkf7dcrbs7gc" path="res://Assets/UI/Keyboard/Keyboard Press/Letters/L. Key 22.png" id="5_cf3qk"]
+[ext_resource type="Texture2D" uid="uid://dnph2cc1m4fyd" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 1.png" id="6_r3i01"]
+[ext_resource type="Texture2D" uid="uid://txd1oerd2kyy" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 19.png" id="7_e57lw"]
+[ext_resource type="Texture2D" uid="uid://c64wcebo7jeey" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 4.png" id="8_gpol3"]
+[ext_resource type="Texture2D" uid="uid://ctiaextuy2ghd" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 5.png" id="9_kguoi"]
+[ext_resource type="Texture2D" uid="uid://bcjnfy427ts1s" path="res://Assets/UI/Keyboard/Keyboard Press/Letters/L. Key 5.png" id="10_lw3yk"]
+[ext_resource type="Texture2D" uid="uid://bsfxrh2n10vwo" path="res://Assets/UI/Keyboard/Keyboard/Key Commands/C. Key 4.png" id="11_n4ybt"]
+[ext_resource type="Texture2D" uid="uid://ct50j2ae6loe6" path="res://Assets/UI/Keyboard/Keyboard Press/Key Commands/C. Key 4.png" id="12_tcnp2"]
+[ext_resource type="Texture2D" uid="uid://uxsljgcdme6v" path="res://Assets/Visuals/sprites/NPCs/frames/lover frames.png" id="15_r3i01"]
+[ext_resource type="Texture2D" uid="uid://cgro7jysdqoan" path="res://Assets/Main Menu Assets/back button normal.png" id="16_r3i01"]
+[ext_resource type="Texture2D" uid="uid://tonbdjxnx57u" path="res://Assets/Main Menu Assets/back button hover.png" id="17_e57lw"]
+
+[sub_resource type="Theme" id="Theme_nvlkt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wj5hs"]
+font = ExtResource("3_58s0k")
+font_size = 26
+font_color = Color(0.040268797, 0.040268805, 0.040268797, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfogo"]
+atlas = ExtResource("4_73rtw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asbvj"]
+atlas = ExtResource("5_cf3qk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wj5hs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dfogo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asbvj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dv021"]
+atlas = ExtResource("6_r3i01")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7veuk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dv021")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwb03"]
+atlas = ExtResource("7_e57lw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nvlkt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwb03")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxtgg"]
+atlas = ExtResource("8_gpol3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w83s2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxtgg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v15ux"]
+atlas = ExtResource("9_kguoi")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvt1t"]
+atlas = ExtResource("10_lw3yk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w67a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v15ux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvt1t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qenuo"]
+atlas = ExtResource("11_n4ybt")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmde7"]
+atlas = ExtResource("12_tcnp2")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_80ujb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qenuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmde7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e57lw"]
+atlas = ExtResource("15_r3i01")
+region = Rect2(288, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpol3"]
+atlas = ExtResource("15_r3i01")
+region = Rect2(304, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kguoi"]
+atlas = ExtResource("15_r3i01")
+region = Rect2(320, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw3yk"]
+atlas = ExtResource("15_r3i01")
+region = Rect2(336, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4ybt"]
+atlas = ExtResource("15_r3i01")
+region = Rect2(352, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqk0q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e57lw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpol3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kguoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lw3yk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4ybt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Tutorial" type="Node2D" unique_id=1747685319]
+script = ExtResource("1_73rtw")
+
+[node name="Book" type="TextureRect" parent="." unique_id=1421356959]
+offset_left = 6.0
+offset_top = -3.0
+offset_right = 1926.0
+offset_bottom = 1077.0
+theme = SubResource("Theme_nvlkt")
+texture = ExtResource("1_13hxr")
+
+[node name="Player Portrait" type="TextureRect" parent="Book" unique_id=759901761]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 232.0
+offset_right = 501.0
+offset_bottom = 341.0
+texture = ExtResource("2_576vd")
+
+[node name="Stalker Portrait" type="TextureRect" parent="Book" unique_id=1809234337]
+layout_mode = 0
+offset_left = 1005.0
+offset_top = 234.0
+offset_right = 1114.0
+offset_bottom = 343.0
+texture = ExtResource("4_cf3qk")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1329984016]
+offset_left = 526.0
+offset_top = 153.0
+offset_right = 924.0
+offset_bottom = 423.0
+theme_override_constants/margin_left = 10
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1030270723]
+layout_mode = 2
+text = "You find yourself being followed by a terrifying creature as you make your way home late at night. Your only goal is to get home safely, but whatever you do, don't let it follow you home."
+label_settings = SubResource("LabelSettings_wj5hs")
+autowrap_mode = 2
+
+[node name="MarginContainer5" type="MarginContainer" parent="." unique_id=1759111018]
+offset_left = 1138.0
+offset_top = 173.0
+offset_right = 1536.0
+offset_bottom = 443.0
+theme_override_constants/margin_left = 10
+
+[node name="Label" type="Label" parent="MarginContainer5" unique_id=1812889607]
+layout_mode = 2
+text = "The creature is always watching you, silently following your every move. It may disappear from sight, but don't let your guard down. It could be closer than you think. Avoid getting too close, and whatever you do, don't let it catch you."
+label_settings = SubResource("LabelSettings_wj5hs")
+autowrap_mode = 2
+
+[node name="MarginContainer6" type="MarginContainer" parent="." unique_id=690721756]
+offset_left = 1140.0
+offset_top = 522.0
+offset_right = 1538.0
+offset_bottom = 792.0
+theme_override_constants/margin_left = 10
+
+[node name="Label" type="Label" parent="MarginContainer6" unique_id=712947119]
+layout_mode = 2
+text = "You're not the only one who can see it. Some people on the streets seem to know something about the creature. Try asking them for help, but be careful... you never know who you can trust."
+label_settings = SubResource("LabelSettings_wj5hs")
+autowrap_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=327659843]
+offset_left = 594.0
+offset_top = 455.0
+offset_right = 802.0
+offset_bottom = 538.0
+theme_override_constants/margin_left = 19
+
+[node name="Label" type="Label" parent="MarginContainer2" unique_id=1975269958]
+layout_mode = 2
+text = "Move Around"
+label_settings = SubResource("LabelSettings_wj5hs")
+autowrap_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=721630197]
+offset_left = 598.0
+offset_top = 616.0
+offset_right = 806.0
+offset_bottom = 699.0
+theme_override_constants/margin_left = 19
+
+[node name="Label" type="Label" parent="MarginContainer3" unique_id=213193703]
+layout_mode = 2
+text = "Interact / Talk"
+label_settings = SubResource("LabelSettings_wj5hs")
+autowrap_mode = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="." unique_id=1685237009]
+offset_left = 597.0
+offset_top = 766.0
+offset_right = 805.0
+offset_bottom = 849.0
+theme_override_constants/margin_left = 19
+
+[node name="Label" type="Label" parent="MarginContainer4" unique_id=395799609]
+layout_mode = 2
+text = "Sprint"
+label_settings = SubResource("LabelSettings_wj5hs")
+autowrap_mode = 2
+
+[node name="W Key" type="AnimatedSprite2D" parent="." unique_id=292330481]
+position = Vector2(490.00003, 468)
+scale = Vector2(2.7812495, 2.7812495)
+sprite_frames = SubResource("SpriteFrames_wj5hs")
+
+[node name="A Key" type="AnimatedSprite2D" parent="." unique_id=1546359883]
+position = Vector2(435, 521)
+scale = Vector2(2.781, 2.781)
+sprite_frames = SubResource("SpriteFrames_7veuk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=923703579]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=711275963]
+
+[node name="S Key" type="AnimatedSprite2D" parent="." unique_id=1341379209]
+position = Vector2(490, 521.00006)
+scale = Vector2(2.781, 2.781)
+sprite_frames = SubResource("SpriteFrames_nvlkt")
+
+[node name="D Key" type="AnimatedSprite2D" parent="." unique_id=1951797311]
+position = Vector2(545, 521)
+scale = Vector2(2.781, 2.781)
+sprite_frames = SubResource("SpriteFrames_w83s2")
+
+[node name="E Key" type="AnimatedSprite2D" parent="." unique_id=253279029]
+position = Vector2(489, 652)
+scale = Vector2(2.781, 2.781)
+sprite_frames = SubResource("SpriteFrames_8w67a")
+frame_progress = 0.9093911
+
+[node name="Shift Key" type="AnimatedSprite2D" parent="." unique_id=1311398947]
+position = Vector2(490, 801.99994)
+scale = Vector2(2.781, 2.781)
+sprite_frames = SubResource("SpriteFrames_80ujb")
+frame_progress = 0.09281466
+
+[node name="NPC Sprite" type="AnimatedSprite2D" parent="." unique_id=613023951]
+position = Vector2(1063, 630)
+scale = Vector2(4.562502, 4.562502)
+sprite_frames = SubResource("SpriteFrames_bqk0q")
+frame_progress = 0.06605008
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=1585751012]
+offset_left = 1375.0
+offset_top = 812.0
+offset_right = 1591.0
+offset_bottom = 944.0
+texture_normal = ExtResource("16_r3i01")
+texture_pressed = ExtResource("17_e57lw")
+texture_hover = ExtResource("17_e57lw")
+
+[node name="Button" type="Control" parent="." unique_id=799275564]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1066.0
+offset_top = 648.0
+offset_right = 1074.0
+offset_bottom = 656.0
+
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
