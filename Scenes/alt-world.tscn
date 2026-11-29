@@ -96,7 +96,7 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.0
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "pause_menu", "tutorial")]
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "pause_menu", "tutorial", "notif")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
@@ -106,6 +106,7 @@ foreground = NodePath("Environment/Building-Layer3")
 quests_display = NodePath("Overlays/HUD/QuestsDisplay")
 pause_menu = NodePath("Overlays/PauseMenu")
 tutorial = NodePath("Overlays/Tutorial")
+notif = NodePath("Overlays/HUD/TextNotif")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=596834013]
 environment = SubResource("Environment_wj5hs")

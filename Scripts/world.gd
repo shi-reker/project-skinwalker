@@ -21,7 +21,7 @@ var last_track := -1
 @onready var overlays: Node = $Overlays
 @onready var hud: Control = $Overlays/HUD
 @export var tutorial: Tutorial = null
-
+@export var notif: TextDisplay = null
 #Gameplay related variable
 @export_group("Spawn Layout")
 @export var player_spawn: Vector2 = Vector2(400, 300)
@@ -87,6 +87,9 @@ func _ready() -> void:
 	ItemManager.setup(self)
 	QuestManager.setup(quests_display)
 	show_tutorial()
+	
+	if notif!= null:
+		NotifManager.mssgDisplay.Spawn(NotifManager.whiteBG, "press escape to pause and open map...")
 
 func _process(_delta: float) -> void:
 	pass 
