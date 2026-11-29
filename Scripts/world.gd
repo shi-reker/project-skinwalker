@@ -28,6 +28,9 @@ var last_track := -1
 @export var stalker_spawn: Vector2 = Vector2(800, 500)
 @export var npc_spawn_offset: Vector2 = Vector2(48, 16)
 
+func _enter_tree() -> void:
+	EnvironmentManager.begin_world(self)
+
 func _ready() -> void:
 	if pause_menu == null:
 		push_error("ADD PAUSE MENU SCENE AND SETUP INSIDE INSPECTOR")
@@ -52,7 +55,6 @@ func _ready() -> void:
 		DebugManager.add_debug("debug turned on")
 		
 	if not is_instance_valid(home):
-		EnvironmentManager.world = self
 		EnvironmentManager.assign_home()
 		home = EnvironmentManager.home_node
 	if is_instance_valid(home):

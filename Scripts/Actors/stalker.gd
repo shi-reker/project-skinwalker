@@ -63,7 +63,7 @@ func _ready() -> void:
 
 	_initialize_visuals()
 	_initialize_movement()
-	_initialize_state_machine()
+	call_deferred("_initialize_state_machine")
 	_initialize_detection()
 	_connect_signals()
 

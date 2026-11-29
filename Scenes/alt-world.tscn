@@ -72,7 +72,6 @@ agent_radius = 7.0
 [sub_resource type="LabelSettings" id="LabelSettings_amo57"]
 font_size = 32
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu")]
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_68xk4"]
 shader = ExtResource("31_lkpmk")
 shader_parameter/overlay = true
@@ -97,7 +96,7 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.0
 
-[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "foreground", "quests_display", "debug_label", "pause_menu", "tutorial")]
+[node name="AltWorld" type="Node2D" unique_id=1438441940 node_paths=PackedStringArray("player", "stalker", "search_route_locs", "foreground", "quests_display", "debug_label", "pause_menu", "tutorial")]
 y_sort_enabled = true
 script = ExtResource("1_qbpqm")
 player = NodePath("Actors/Player")
