@@ -110,6 +110,13 @@ texture_normal = ExtResource("8_16hvj")
 texture_pressed = ExtResource("9_vr1f0")
 texture_hover = ExtResource("10_t1dhk")
 
+[node name="Credits" type="TextureButton" parent="SubViewportContainer/SubViewport/Buttons" unique_id=904509934]
+layout_mode = 0
+offset_left = 1131.37
+offset_top = 380.0
+offset_right = 1171.3706
+offset_bottom = 420.0
+
 [node name="MainMenuContent" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1253420565]
 layout_mode = 3
 anchors_preset = 0
@@ -149,4 +156,5 @@ one_shot = true
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Buttons/Options" to="." method="_on_options_pressed"]
 [connection signal="mouse_entered" from="SubViewportContainer/SubViewport/Buttons/Exit" to="." method="_on_exit_mouse_entered"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Buttons/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/Buttons/Credits" to="." method="_on_credits_pressed"]
 [connection signal="timeout" from="MusicDelay" to="." method="_on_music_delay_timeout"]

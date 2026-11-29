@@ -18,4 +18,5 @@ id = 2
 name = "hair product"
 texture = SubResource("GradientTexture2D_edq2i")
 position = Vector2(50, 50)
+weight = null
 metadata/_custom_type_script = "uid://5vb7khhfpc6b"
