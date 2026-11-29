@@ -154,10 +154,13 @@ func play_next_gameplay_music() -> void:
 	play_next_gameplay_music()
 
 func game_over_captured():
-	get_tree().change_scene_to_file("res://Scenes/game_over_captured.tscn")
+	Events.ending = 1
+	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 func game_over_exposed():
-	get_tree().change_scene_to_file("res://Scenes/game_over_exposed.tscn")
+	Events.ending = 2
+	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 func game_over_tresspassed():
-	get_tree().change_scene_to_file("res://Scenes/game_over_tresspassing.tscn")
+	Events.ending = 2
+	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 func game_won():
 	get_tree().change_scene_to_file("res://Scenes/victory.tscn")

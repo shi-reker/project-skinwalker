@@ -204,7 +204,6 @@ func _mark_house_interaction(player: PlayerActor) -> void:
 
 	_marked_house_position = player.global_position
 	_has_marked_house_position = true
-	player.cancel_house_interaction()
 
 func _player_not_found() -> void:
 	if stalker == null:
