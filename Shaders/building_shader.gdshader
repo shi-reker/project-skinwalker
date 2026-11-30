@@ -24,3 +24,21 @@ void fragment() {
 
     COLOR = color;
 }
+
+	//#building shader code it works but it does not look good
+//	put code below in world process func if you wanna apply it
+		//#if player == null or foreground == null:
+			//#return
+	//#
+		//#var screen_position = (
+			//#get_viewport().get_canvas_transform()
+			//#* player.global_position
+			//#)
+	//#
+		//#var material = foreground.material as ShaderMaterial
+	//#
+		//#if material:
+			//#material.set_shader_parameter(
+			//#"player_screen_position",
+			//#screen_position
+		//#)

@@ -3,7 +3,7 @@ extends Node
 var BGMPlayer: AudioStreamPlayer
 var UISoundPlayer: AudioStreamPlayer2D
 var UIHoverSoundPlayer: AudioStreamPlayer2D
-var gameplaySoundPlayer: AudioStreamPlayer2D
+var gameplaySoundPlayer: AudioStreamPlayer 
 
 #Main Menu
 var menuBGM := "res://Assets/Audio/Music/lux-aeterna-liminal-loop-617237.ogg"
@@ -40,20 +40,29 @@ var ambience_sounds := {
 	"fire": "res://Assets/Audio/Ambience/182368__kingsrow__fire-crackling-02.ogg",
 	"night": "res://Assets/Audio/Ambience/night ambience.ogg"
 }
-
+#Sfx
+var girl_scream := "res://Assets/Audio/Sound Effects/219861__pablocandel__girl-scream.mp3"
+var stalker_eating := "res://Assets/Audio/Sound Effects/stalker eating.wav"
 func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	BGMPlayer = AudioStreamPlayer.new()
 	UISoundPlayer = AudioStreamPlayer2D.new()
-	gameplaySoundPlayer = AudioStreamPlayer2D.new()
+	
 	UIHoverSoundPlayer = AudioStreamPlayer2D.new()
+	for audio_player in [
+	BGMPlayer,
+	UISoundPlayer,
+	UIHoverSoundPlayer
+	]:
+			audio_player.process_mode = Node.PROCESS_MODE_ALWAYS
+		
 	BGMPlayer.bus = "Music"
 	UISoundPlayer.bus = "UI"
 	UIHoverSoundPlayer.bus = "UI"
-	gameplaySoundPlayer.bus = "Gameplay"
+	
 	add_child(BGMPlayer)
 	add_child(UISoundPlayer)
 	add_child(UIHoverSoundPlayer)
-	add_child(gameplaySoundPlayer)
 	
 func play_music(path: String, volume: float = 0.0):
 	BGMPlayer.stop()
@@ -100,7 +109,15 @@ func _play_ui(path: String, volume: float = 0.0) -> void:
 	UISoundPlayer.stream = load(path)
 	UISoundPlayer.volume_db = volume
 	UISoundPlayer.play()
-
+	
+func _play_sfx(path: String, volume: float = 0.0) -> void:
+	gameplaySoundPlayer = AudioStreamPlayer.new()
+	gameplaySoundPlayer.bus = "Gameplay"
+	gameplaySoundPlayer.stream = load(path)
+	gameplaySoundPlayer.volume_db = volume
+	add_child(gameplaySoundPlayer)
+	gameplaySoundPlayer.play()
+	
 func play_button_sfx(): _play_ui(play_button, 7)
 func option_button_sfx(): _play_ui(option_button, 7)
 func quit_button_sfx(): _play_ui(quit_button, 7)

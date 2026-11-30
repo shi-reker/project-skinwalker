@@ -22,6 +22,8 @@ var last_track := -1
 @onready var hud: Control = $Overlays/HUD
 @export var tutorial: Tutorial = null
 @export var notif: TextDisplay = null
+@onready var environment: Node2D = $Environment
+
 #Gameplay related variable
 @export_group("Spawn Layout")
 @export var player_spawn: Vector2 = Vector2(400, 300)
@@ -32,22 +34,25 @@ func _enter_tree() -> void:
 	EnvironmentManager.begin_world(self)
 
 func _ready() -> void:
+	environment.material.set_shader_parameter("darkness", 0.0)
 	if pause_menu == null:
 		push_error("ADD PAUSE MENU SCENE AND SETUP INSIDE INSPECTOR")
 	else:
 		pause_menu.setup(self)
 		PauseManager.setup(self, pause_menu)
+	
 	#Music related
-	# Tutorial setup
+	play_next_gameplay_music()
+	SoundManager.play_ambience("vhs", -7)
+	SoundManager.play_ambience("fire", -15)
+	SoundManager.play_ambience("night", 1)
+	
+		# Tutorial setup
 	if tutorial:
 		tutorial.setup(self)
 	else:
 		push_error("TUTORIAL NOT FOUND")
 		
-	play_next_gameplay_music()
-	SoundManager.play_ambience("vhs", -7)
-	SoundManager.play_ambience("fire", -15)
-	SoundManager.play_ambience("night", 1)
 	#Debugging
 	if active_debug_label == true:
 		print_debug("connecting ",debug_label)
@@ -93,22 +98,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	pass 
-	#building shader code it works but it does not look good
-		#if player == null or foreground == null:
-			#return
-	#
-		#var screen_position = (
-			#get_viewport().get_canvas_transform()
-			#* player.global_position
-			#)
-	#
-		#var material = foreground.material as ShaderMaterial
-	#
-		#if material:
-			#material.set_shader_parameter(
-			#"player_screen_position",
-			#screen_position
-		#)
+
 		
 func _apply_spawn_layout() -> void:
 	if player:
@@ -156,13 +146,10 @@ func play_next_gameplay_music() -> void:
 
 	SoundManager.play_gameplay_track(random_index)
 
-	# Tunggu sampai lagu selesai.
 	await SoundManager.BGMPlayer.finished
 
-	# Tunggu 30 detik sebelum lagu berikutnya.
 	await get_tree().create_timer(90.0).timeout
 
-	# Pastikan scene masih aktif.
 	if not is_inside_tree():
 		return
 
@@ -170,6 +157,14 @@ func play_next_gameplay_music() -> void:
 
 func game_over_captured():
 	Events.ending = 1
+	hud.hide()
+	get_tree().paused = true
+	SoundManager._play_sfx(SoundManager.girl_scream, -5)
+	SoundManager._play_sfx(SoundManager.stalker_eating, -5)
+	environment.material.set_shader_parameter("darkness", 1.0)
+	player.blood_animation.play("default")
+	await get_tree().create_timer(3.0).timeout
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 func game_over_exposed():
 	Events.ending = 2

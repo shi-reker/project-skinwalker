@@ -3,9 +3,10 @@ class_name PlayerActor
 
 @onready var movement: MovementComponent = $Components/MovementComponent
 @onready var interact_pop_up: Control = $InteractPopUp
-@onready var stamBar:TextureProgressBar = $TextureProgressBar
+@onready var stamBar:TextureProgressBar = $StaminaBar
 @export var animation: AnimationComponent
 @export var on_screen_detect: Area2D = null
+@onready var blood_animation: AnimatedSprite2D = $Blood
 
 signal entered_home
 signal interaction_requested

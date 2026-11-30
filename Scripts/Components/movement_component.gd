@@ -27,6 +27,8 @@ var has_target_position: bool = false
 var _last_direction: Vector2 = Vector2.ZERO
 var _debug_elapsed: float = 0.0
 
+const IDLE_THRESHOLD: float = 5.0
+
 
 # =========================================================
 # Signals
@@ -68,17 +70,23 @@ func _ready() -> void:
 # Manual Movement
 # =========================================================
 
-func move_with_input(direction: Vector2, delta: float, sprint:bool) -> void:
+func move_with_input(
+	direction: Vector2,
+	delta: float,
+	sprint: bool
+) -> void:
 	if movement_definition == null:
 		return
-	
-	var spd
+
+	var speed: float
+
 	if sprint:
-		spd = movement_definition.run_speed
+		speed = movement_definition.run_speed
 	else:
-		spd = movement_definition.walk_speed
-	
-	move_in_direction(direction, delta, spd)
+		speed = movement_definition.walk_speed
+
+	move_in_direction(direction, delta, speed)
+
 
 func move_in_direction(
 	direction: Vector2,
@@ -215,7 +223,7 @@ func move_with_velocity(velocity: Vector2) -> void:
 	actor.velocity = velocity
 	actor.move_and_slide()
 
-	_emit_direction(velocity.normalized())
+	_emit_direction(actor.velocity.normalized())
 
 
 func _on_nav_agent_velocity_computed(safe_velocity: Vector2) -> void:
@@ -225,7 +233,7 @@ func _on_nav_agent_velocity_computed(safe_velocity: Vector2) -> void:
 	actor.velocity = safe_velocity
 	actor.move_and_slide()
 
-	_emit_direction(safe_velocity.normalized())
+	_emit_direction(actor.velocity.normalized())
 
 
 # =========================================================
@@ -256,7 +264,8 @@ func _apply_movement(
 
 	actor.move_and_slide()
 
-	_emit_direction(direction)
+	# Use actual velocity for animation direction.
+	_emit_direction(actor.velocity.normalized())
 
 
 # =========================================================
@@ -264,7 +273,11 @@ func _apply_movement(
 # =========================================================
 
 func _emit_direction(direction: Vector2) -> void:
-	if direction == _last_direction:
+	# Treat very slow movement as idle.
+	if actor != null and actor.velocity.length() < IDLE_THRESHOLD:
+		direction = Vector2.ZERO
+
+	if direction.is_equal_approx(_last_direction):
 		return
 
 	_last_direction = direction

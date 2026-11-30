@@ -9,6 +9,16 @@
 [ext_resource type="Texture2D" uid="uid://cq0lr67rmojyr" path="res://Assets/Visuals/icons/Stamina empty.png" id="6_tvyim"]
 [ext_resource type="Texture2D" uid="uid://cmqegbtocc1ef" path="res://Assets/Visuals/icons/Stamina fill.png" id="7_4sjoo"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="7_tvyim"]
+[ext_resource type="Texture2D" uid="uid://dwbpohcd6u185" path="res://Assets/VFX/Blood/B010.png" id="8_wswtc"]
+[ext_resource type="Texture2D" uid="uid://cl7fbxv8b1mn5" path="res://Assets/VFX/Blood/B009.png" id="9_1h0e7"]
+[ext_resource type="Texture2D" uid="uid://m8vq2linuny0" path="res://Assets/VFX/Blood/B008.png" id="10_j4j5f"]
+[ext_resource type="Texture2D" uid="uid://bfdlt2r8nfxid" path="res://Assets/VFX/Blood/B007.png" id="11_3a2fq"]
+[ext_resource type="Texture2D" uid="uid://dxlfvqs50tl8m" path="res://Assets/VFX/Blood/B006.png" id="12_eecv7"]
+[ext_resource type="Texture2D" uid="uid://dma75oeqyqf7r" path="res://Assets/VFX/Blood/B005.png" id="13_grr5g"]
+[ext_resource type="Texture2D" uid="uid://duqdyf7g33p3a" path="res://Assets/VFX/Blood/B004.png" id="14_u751f"]
+[ext_resource type="Texture2D" uid="uid://cf1avgvjf0ek1" path="res://Assets/VFX/Blood/B003.png" id="15_cc0yx"]
+[ext_resource type="Texture2D" uid="uid://b72elwsbsy7rl" path="res://Assets/VFX/Blood/B002.png" id="16_j4j5f"]
+[ext_resource type="Texture2D" uid="uid://fbnv7eflxp7d" path="res://Assets/VFX/Blood/B001.png" id="17_3a2fq"]
 
 [sub_resource type="Gradient" id="Gradient_sfcrp"]
 offsets = PackedFloat32Array(0.15465465, 0.34384385, 0.7012012)
@@ -210,6 +220,94 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjgj6"]
+atlas = ExtResource("8_wswtc")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78ipg"]
+atlas = ExtResource("9_1h0e7")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q22ad"]
+atlas = ExtResource("10_j4j5f")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svssn"]
+atlas = ExtResource("11_3a2fq")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv3v5"]
+atlas = ExtResource("12_eecv7")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b32pw"]
+atlas = ExtResource("13_grr5g")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l51xb"]
+atlas = ExtResource("14_u751f")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uywja"]
+atlas = ExtResource("15_cc0yx")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8gyh"]
+atlas = ExtResource("15_cc0yx")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbf3u"]
+atlas = ExtResource("16_j4j5f")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpdd7"]
+atlas = ExtResource("17_3a2fq")
+region = Rect2(0, 0, 64, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wj5hs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjgj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78ipg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q22ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svssn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tv3v5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b32pw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l51xb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uywja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8gyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbf3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpdd7")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 9.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hoiu"]
 size = Vector2(9, 6)
 
@@ -222,7 +320,7 @@ size = Vector2(380, 210)
 [node name="Player" type="CharacterBody2D" unique_id=473171831 node_paths=PackedStringArray("animation", "on_screen_detect")]
 y_sort_enabled = true
 script = ExtResource("1_player")
-animation = NodePath("AnimatedSprite2D2")
+animation = NodePath("PlayerSprites")
 on_screen_detect = NodePath("NPCDetectZone")
 
 [node name="Components" type="Node2D" parent="." unique_id=1924508425]
@@ -232,39 +330,36 @@ script = ExtResource("2_movement")
 movement_definition = ExtResource("5_movement_definition")
 actor = NodePath("../..")
 
-[node name="PlayerFootsteps" type="AudioStreamPlayer2D" parent="Components" unique_id=452144773]
+[node name="FootstepComponent" parent="Components" unique_id=528981324 node_paths=PackedStringArray("actor", "audio_player") instance=ExtResource("5_borc1")]
+actor = NodePath("../..")
+audio_player = NodePath("../../SoundFX/PlayerFootsteps")
+maximum_speed = 120.0
+
+[node name="SoundFX" type="Node2D" parent="." unique_id=1140817821]
+
+[node name="PlayerFootsteps" type="AudioStreamPlayer2D" parent="SoundFX" unique_id=452144773]
 stream = ExtResource("4_4sjoo")
 volume_db = -6.0
 autoplay = true
 max_distance = 1000.0
 bus = &"Gameplay"
 
-[node name="FootstepComponent" parent="Components" unique_id=528981324 node_paths=PackedStringArray("actor", "audio_player") instance=ExtResource("5_borc1")]
-actor = NodePath("../..")
-audio_player = NodePath("../PlayerFootsteps")
-maximum_speed = 120.0
+[node name="PlayerLights" type="Node2D" parent="." unique_id=170770478]
 
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1170548618]
+[node name="InnerLight" type="PointLight2D" parent="PlayerLights" unique_id=1170548618]
 color = Color(0, 0, 0, 1)
 energy = 8.11
 blend_mode = 1
 texture = SubResource("GradientTexture2D_wj5hs")
 texture_scale = 22.29
 
-[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=672561810]
+[node name="OuterLight" type="PointLight2D" parent="PlayerLights" unique_id=672561810]
 color = Color(0.22665021, 0.20519635, 2.4065375e-08, 1)
 energy = 5.33
 texture = SubResource("GradientTexture2D_wj5hs")
 texture_scale = 2.14
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1678289881]
-visible = false
-sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"down"
-frame_progress = 0.4194019
-script = ExtResource("7_tvyim")
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1361374319]
+[node name="PlayerSprites" type="AnimatedSprite2D" parent="." unique_id=1361374319]
 position = Vector2(0, -1)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
@@ -272,7 +367,17 @@ animation = &"up"
 frame_progress = 0.607308
 script = ExtResource("7_tvyim")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=402727607]
+[node name="Blood" type="AnimatedSprite2D" parent="." unique_id=545254327]
+process_mode = 3
+z_index = -1
+position = Vector2(5.9999995, 1.9999995)
+rotation = 0.39793506
+scale = Vector2(0.32779264, 0.32779264)
+sprite_frames = SubResource("SpriteFrames_wj5hs")
+frame = 11
+frame_progress = 1.0
+
+[node name="PlayerCollisions" type="CollisionShape2D" parent="." unique_id=402727607]
 position = Vector2(0.5, 5)
 shape = SubResource("RectangleShape2D_4hoiu")
 
@@ -315,7 +420,7 @@ grow_horizontal = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=598633618]
+[node name="StaminaBar" type="TextureProgressBar" parent="." unique_id=598633618]
 offset_left = 6.0
 offset_top = -10.0
 offset_right = 28.0

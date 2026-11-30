@@ -34,7 +34,7 @@ func _ready() -> void:
 		return
 
 	interactable.setup(self, "Pick up", ItemManager.Weight.HEAVY, _on_pickup_attempted)
-	movement.direction_changed.connect(animation._on_movement_direction_changed.bind(false, true))
+	movement.direction_changed.connect(animation._on_movement_direction_changed)
 	animation.play()
 	if QuestManager.is_pet_quest_completed():
 		interactable.is_interactable = false
