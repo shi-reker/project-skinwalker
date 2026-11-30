@@ -797,6 +797,7 @@ scale = Vector2(3.2714837, 3.2714837)
 frame_progress = 0.2780434
 
 [node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
+visible = false
 color = Color(0.21376091, 0.45668876, 0.70330316, 1)
 
 [node name="Actors" type="Node2D" parent="." unique_id=315016326]
@@ -821,7 +822,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 
 [node name="Stalker" parent="Actors" unique_id=1888125872 instance=ExtResource("30_fyxux")]
-position = Vector2(911, 492)
+position = Vector2(411, 108)
 
 [node name="NPCs" type="Node2D" parent="Actors" unique_id=1003355819]
 
@@ -1379,7 +1380,6 @@ polygon = PackedVector2Array(1862, 2218, 1862, 2203, 1941, 2203, 1941, 2219, 195
 position = Vector2(2278, 4047)
 sound_path = "uid://cb12xl48omuff"
 volume = -10.0
-player_group = &"player"
 show_hearing_range = false
 fade_in_duration = 2.0
 fade_out_duration = 4.0
@@ -1392,10 +1392,7 @@ range_color = Color(0.19253454, 0.871351, 0.3543357, 1)
 position = Vector2(1904, 2321)
 sound_path = "uid://dw885p743ye7e"
 volume = -14.0
-player_group = &"player"
 show_hearing_range = false
-fade_in_duration = 0.5
-fade_out_duration = 2.0
 range_shape = 1
 hearing_range = 173.0
 rectangle_size = Vector2(280, 350)
@@ -1404,10 +1401,7 @@ rectangle_size = Vector2(280, 350)
 position = Vector2(3869, 2490)
 sound_path = "uid://doq5ujfljxu64"
 volume = -5.0
-player_group = &"player"
 show_hearing_range = false
-fade_in_duration = 0.5
-fade_out_duration = 2.0
 range_shape = 1
 hearing_range = 77.0
 rectangle_size = Vector2(280, 100)
@@ -1416,10 +1410,7 @@ rectangle_size = Vector2(280, 100)
 position = Vector2(1993, 3171)
 sound_path = "uid://doq5ujfljxu64"
 volume = -5.0
-player_group = &"player"
 show_hearing_range = false
-fade_in_duration = 0.5
-fade_out_duration = 2.0
 range_shape = 1
 hearing_range = 77.0
 rectangle_size = Vector2(1200, 200)
@@ -1428,10 +1419,7 @@ rectangle_size = Vector2(1200, 200)
 position = Vector2(2292, 1572)
 sound_path = "uid://dw885p743ye7e"
 volume = -14.0
-player_group = &"player"
 show_hearing_range = false
-fade_in_duration = 0.5
-fade_out_duration = 2.0
 range_shape = 1
 hearing_range = 173.0
 rectangle_size = Vector2(4000, 250)
@@ -1440,10 +1428,7 @@ rectangle_size = Vector2(4000, 250)
 position = Vector2(4104, 2288)
 sound_path = "uid://dw885p743ye7e"
 volume = -14.0
-player_group = &"player"
 show_hearing_range = false
-fade_in_duration = 0.5
-fade_out_duration = 2.0
 range_shape = 1
 hearing_range = 173.0
 rectangle_size = Vector2(250, 4000)

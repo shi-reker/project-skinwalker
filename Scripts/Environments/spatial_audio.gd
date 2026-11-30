@@ -14,7 +14,7 @@ enum RangeShape {
 
 @export_group("Audio Settings")
 @export_file("*.wav", "*.ogg", "*.mp3") var sound_path: String = ""
-@export_range(-40.0, 10.0, 0.5) var volume: float = 0.0
+@export_range(-40.0, 50.0, 0.5) var volume: float = 0.0
 @export var loop: bool = true
 @export var audio_bus: StringName = &"Gameplay"
 

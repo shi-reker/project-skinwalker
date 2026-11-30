@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dj113agjo3mlq"
+path="res://.godot/imported/horror_01_stinger_impact_glitch_01.wav-fa46ef9976c3af2938e31d1ee86851ff.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Sound Effects/horror_01_stinger_impact_glitch_01.wav"
+dest_files=["res://.godot/imported/horror_01_stinger_impact_glitch_01.wav-fa46ef9976c3af2938e31d1ee86851ff.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

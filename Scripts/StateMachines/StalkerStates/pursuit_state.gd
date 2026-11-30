@@ -13,7 +13,6 @@ var stalker: StalkerActor
 
 var _debug_elapsed: float = 0.0
 
-
 # =========================================================
 # Target Information
 # =========================================================
@@ -37,10 +36,9 @@ var has_last_known_position: bool:
 
 func enter(previous_state: StringName) -> void:
 	_debug_elapsed = 0.0
-
 	if stalker == null:
 		return
-
+	stalker.play_pursuit_scream()
 	stalker.movement_component.clear_target()
 
 	print_debug("[PursuitState] Entered pursuit.")
@@ -179,3 +177,4 @@ func _update_debug(delta: float) -> void:
 			"[PursuitState] Following last-known position; distance=",
 			stalker.global_position.distance_to(stalker.last_known_position)
 		)
+		

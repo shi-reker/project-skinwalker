@@ -14,7 +14,8 @@ class_name StalkerActor
 @export var animation: AnimationComponent
 @export var sprite: Sprite2D
 @export var detection_component: DetectionComponent
-
+@onready var pursuit_scream: AudioStreamPlayer2D = $SoundFX/StalkerScream
+@onready var surveil_sound: AudioStreamPlayer2D = $SoundFX/StalkerSurveil
 @onready var state_machine: StalkerStateMachine = $StateMachine
 @export var capture_distance: float = 24.0
 
@@ -201,6 +202,14 @@ func check_capture_distance() -> void:
 
 	if distance <= capture_distance:
 		state_machine.change_state(state_machine.captureState)
+
+func play_pursuit_scream() -> void:
+	if pursuit_scream != null:
+		pursuit_scream.play()
+
+func play_surveil_sound() -> void:
+	if surveil_sound != null:
+		surveil_sound.play()
 		
 func _physics_process(_delta: float) -> void:
 	check_capture_distance()

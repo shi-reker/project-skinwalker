@@ -25,11 +25,17 @@ const SPRINTDURATION := 5.0
 const SPRINTRECHARGE := 3.0
 
 func _ready() -> void:
+	stamBar.value_changed.connect(_on_progress_changed)
+	_on_progress_changed(stamBar.value)
+
 	add_to_group("player")
 	interact_pop_up.hide()
 	movement.setup(self)
 	movement.direction_changed.connect(animation._on_movement_direction_changed)
 
+func _on_progress_changed(new_value: float) -> void:
+	stamBar.visible = new_value < stamBar.max_value
+	
 func _physics_process(delta: float) -> void:
 	var moveDir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var wants_sprint := Input.is_action_pressed("Sprint")

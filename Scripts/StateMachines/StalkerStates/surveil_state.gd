@@ -44,7 +44,7 @@ func enter(previous_state: StringName) -> void:
 		stalker.movement_component.clear_target()
 
 	print("[SurveilState] Entered")
-
+	stalker.play_surveil_sound()
 
 func exit(next_state: StringName) -> void:
 	if stalker == null:

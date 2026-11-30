@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d28v80ykaqg3l"
+path="res://.godot/imported/stalker footsteps.wav-76a5b930a9a540cc82b49fec4109b229.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Sound Effects/stalker footsteps.wav"
+dest_files=["res://.godot/imported/stalker footsteps.wav-76a5b930a9a540cc82b49fec4109b229.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

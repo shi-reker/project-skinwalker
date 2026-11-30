@@ -5,13 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://crshuc8x0viue" path="res://Scenes/Components/detection_component.tscn" id="3_ibjgy"]
 [ext_resource type="PackedScene" uid="uid://cpywotousrmdy" path="res://Scenes/Components/movement_component.tscn" id="3_x4g44"]
 [ext_resource type="Script" uid="uid://drowikn1xgjix" path="res://Scripts/StateMachines/stalker_state_machine.gd" id="4_state_machine"]
+[ext_resource type="AudioStream" uid="uid://d28v80ykaqg3l" path="res://Assets/Audio/Sound Effects/stalker footsteps.wav" id="5_mmacj"]
 [ext_resource type="Script" uid="uid://bcihkuoicmlyu" path="res://Scripts/StateMachines/StalkerStates/searching_state.gd" id="6_2h22a"]
+[ext_resource type="AudioStream" uid="uid://b8oxfkogvi227" path="res://Assets/Audio/Sound Effects/Stalker Growl.wav" id="7_6xrkp"]
 [ext_resource type="Script" uid="uid://d22s8i5t86f8n" path="res://Scripts/StateMachines/StalkerStates/pursuit_state.gd" id="7_i0hgd"]
+[ext_resource type="AudioStream" uid="uid://dj113agjo3mlq" path="res://Assets/Audio/Sound Effects/horror_01_stinger_impact_glitch_01.wav" id="8_x2i1k"]
 [ext_resource type="Script" uid="uid://dq3w1gx652edb" path="res://Scripts/StateMachines/StalkerStates/surveil_state.gd" id="9_hpxs0"]
+[ext_resource type="PackedScene" uid="uid://dlxxrbsonwotc" path="res://Scenes/Environments/SpatialAudio.tscn" id="9_ih6vs"]
 [ext_resource type="Script" uid="uid://bchtwcgyiq3hj" path="res://Scripts/StateMachines/StalkerStates/capture_state.gd" id="10_x4g44"]
 [ext_resource type="SpriteFrames" uid="uid://d3vpl5bjmcmis" path="res://Resources/Stalker/stalker_frames.tres" id="11_07o07"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="11_bj6gk"]
-[ext_resource type="AudioStream" uid="uid://cisr3vddc4bq7" path="res://Assets/Audio/Sound Effects/Heavy Footsteps in Hall by ArchDweller.mp3" id="11_ibjgy"]
 [ext_resource type="Shader" uid="uid://bt62xn8furj1v" path="res://Shaders/stalker_shader.gdshader" id="11_mmacj"]
 [ext_resource type="PackedScene" uid="uid://boeh3l5d4y1i2" path="res://Scenes/Components/footstep_component.tscn" id="14_mmacj"]
 
@@ -23,12 +26,11 @@ shader = ExtResource("11_mmacj")
 shader_parameter/contrast = 2.4710001173725
 shader_parameter/brightness = 0.25600005966000006
 
-[node name="Stalker" type="CharacterBody2D" unique_id=1888125872 node_paths=PackedStringArray("movement_component", "animation", "sprite", "detection_component")]
+[node name="Stalker" type="CharacterBody2D" unique_id=1888125872 node_paths=PackedStringArray("movement_component", "animation", "detection_component")]
 script = ExtResource("1_stalker")
 movement_component = NodePath("Components/MovementComponent")
 stalker_definition = ExtResource("2_ibjgy")
-animation = NodePath("AnimatedSprite2D")
-sprite = NodePath("Sprite2D")
+animation = NodePath("StalkerSprites")
 detection_component = NodePath("Components/DetectionComponent")
 
 [node name="Components" type="Node2D" parent="." unique_id=35921588]
@@ -39,17 +41,36 @@ actor = NodePath("../..")
 [node name="DetectionComponent" parent="Components" unique_id=1899678912 instance=ExtResource("3_ibjgy")]
 collision_mask = 5
 
-[node name="Footsteps" type="AudioStreamPlayer2D" parent="Components" unique_id=1673401701]
-stream = ExtResource("11_ibjgy")
-volume_db = -5.0
+[node name="FootstepComponent" parent="Components" unique_id=528981324 node_paths=PackedStringArray("actor", "audio_player") instance=ExtResource("14_mmacj")]
+actor = NodePath("../..")
+audio_player = NodePath("../../SoundFX/StalkerFootsteps")
+walk_interval = 0.65
+maximum_speed = 130.0
+
+[node name="SoundFX" type="Node2D" parent="." unique_id=1820623551]
+
+[node name="StalkerFootsteps" type="AudioStreamPlayer2D" parent="SoundFX" unique_id=1673401701]
+stream = ExtResource("5_mmacj")
+volume_db = -10.0
 autoplay = true
 max_distance = 1000.0
 bus = &"Gameplay"
 
-[node name="FootstepComponent" parent="Components" unique_id=528981324 node_paths=PackedStringArray("actor", "audio_player") instance=ExtResource("14_mmacj")]
-actor = NodePath("../..")
-audio_player = NodePath("../Footsteps")
-walk_interval = 0.65
+[node name="StalkerScream" type="AudioStreamPlayer2D" parent="SoundFX" unique_id=230038883]
+stream = ExtResource("7_6xrkp")
+bus = &"Gameplay"
+
+[node name="StalkerSurveil" type="AudioStreamPlayer2D" parent="SoundFX" unique_id=1125457430]
+stream = ExtResource("8_x2i1k")
+volume_db = 10.0
+pitch_scale = 0.78
+
+[node name="Heartbeat" parent="SoundFX" unique_id=1200157401 instance=ExtResource("9_ih6vs")]
+sound_path = "uid://djyq7ghv4csj"
+show_hearing_range = false
+fade_in_duration = 0.1
+hearing_range = 200.0
+range_color = Color(0.8636386, 0.7201196, 0, 0.3019608)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1892398123 node_paths=PackedStringArray("searchingState", "pursuitState", "surveilState", "captureState", "debug_label", "initial_state", "current_state", "available_states", "actor")]
 script = ExtResource("4_state_machine")
@@ -57,7 +78,7 @@ searchingState = NodePath("SearchState")
 pursuitState = NodePath("PursuitState")
 surveilState = NodePath("SurveilState")
 captureState = NodePath("CaptureState")
-debug_label = NodePath("../Label")
+debug_label = NodePath("../DebugLabel")
 initial_state = NodePath("SearchState")
 current_state = NodePath("SearchState")
 available_states = [NodePath("SearchState"), NodePath("PursuitState"), NodePath("SurveilState"), NodePath("CaptureState")]
@@ -85,10 +106,10 @@ capture_duration = null
 state_name = &"CaptureState"
 state_code = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1447720503]
+[node name="StalkerCollision" type="CollisionShape2D" parent="." unique_id=1447720503]
 shape = SubResource("CircleShape2D_ibjgy")
 
-[node name="Label" type="Label" parent="." unique_id=656796524]
+[node name="DebugLabel" type="Label" parent="." unique_id=656796524]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -99,7 +120,7 @@ offset_bottom = 23.0
 grow_horizontal = 2
 horizontal_alignment = 1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1170340803]
+[node name="StalkerSprites" type="AnimatedSprite2D" parent="." unique_id=1170340803]
 material = SubResource("ShaderMaterial_bj6gk")
 position = Vector2(2, -12)
 scale = Vector2(0.8951613, 0.89516145)
@@ -107,5 +128,3 @@ sprite_frames = ExtResource("11_07o07")
 animation = &"down"
 frame_progress = 0.6327936
 script = ExtResource("11_bj6gk")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=776928643]
