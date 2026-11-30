@@ -838,7 +838,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 
 [node name="Stalker" parent="Actors" unique_id=1888125872 instance=ExtResource("30_fyxux")]
-position = Vector2(416, 101)
+position = Vector2(967, 561)
 
 [node name="NPCs" type="Node2D" parent="Actors" unique_id=1003355819]
 
