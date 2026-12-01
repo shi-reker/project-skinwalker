@@ -32,7 +32,9 @@ func _ready() -> void:
 	add_to_group("player")
 	interact_pop_up.hide()
 	movement.setup(self)
-	movement.direction_changed.connect(animation._on_movement_direction_changed)
+	movement.direction_changed.connect(
+	animation._on_movement_direction_changed.bind(true, true)
+)
 
 func _on_progress_changed(new_value: float) -> void:
 	stamBar.visible = new_value < stamBar.max_value

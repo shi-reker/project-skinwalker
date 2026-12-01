@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://c1x5dk6jqle6b" path="res://Resources/Player/player_moveDef.tres" id="5_movement_definition"]
 [ext_resource type="Texture2D" uid="uid://bycg5gscpt0l1" path="res://Assets/Visuals/sprites/player/female-char-Sheet.png" id="6_b2ja5"]
 [ext_resource type="Texture2D" uid="uid://cq0lr67rmojyr" path="res://Assets/Visuals/icons/Stamina empty.png" id="6_tvyim"]
+[ext_resource type="Texture2D" uid="uid://rkvsxgxewktj" path="res://Assets/Visuals/sprites/player/player idle.png" id="7_3a2fq"]
 [ext_resource type="Texture2D" uid="uid://cmqegbtocc1ef" path="res://Assets/Visuals/icons/Stamina fill.png" id="7_4sjoo"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="7_tvyim"]
 [ext_resource type="Texture2D" uid="uid://dwbpohcd6u185" path="res://Assets/VFX/Blood/B010.png" id="8_wswtc"]
@@ -52,6 +53,22 @@ region = Rect2(16, 168, 16, 24)
 [sub_resource type="AtlasTexture" id="AtlasTexture_8j2b5"]
 atlas = ExtResource("6_b2ja5")
 region = Rect2(16, 192, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eqty"]
+atlas = ExtResource("7_3a2fq")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw2i4"]
+atlas = ExtResource("7_3a2fq")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a7lg"]
+atlas = ExtResource("7_3a2fq")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jf07e"]
+atlas = ExtResource("7_3a2fq")
+region = Rect2(0, 0, 16, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tbug6"]
 atlas = ExtResource("6_b2ja5")
@@ -149,6 +166,23 @@ animations = [{
 "loop": 1,
 "name": &"down",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eqty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw2i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a7lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jf07e")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -363,8 +397,8 @@ texture_scale = 2.14
 position = Vector2(0, -1)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"up"
-frame_progress = 0.607308
+animation = &"idle"
+frame_progress = 0.65842515
 script = ExtResource("7_tvyim")
 
 [node name="Blood" type="AnimatedSprite2D" parent="." unique_id=545254327]
