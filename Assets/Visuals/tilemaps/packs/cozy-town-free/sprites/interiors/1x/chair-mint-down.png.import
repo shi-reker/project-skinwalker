@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvabqm5aerlbt"
-path="res://.godot/imported/chair-mint-down.png-92173dccaa0c746491630b60501d4f0a.ctex"
+path="res://.godot/imported/chair-mint-down.png-9a59f8518df72e2931544b0bd956bbe3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/chair-mint-down.png"
-dest_files=["res://.godot/imported/chair-mint-down.png-92173dccaa0c746491630b60501d4f0a.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/chair-mint-down.png"
+dest_files=["res://.godot/imported/chair-mint-down.png-9a59f8518df72e2931544b0bd956bbe3.ctex"]
 
 [params]
 

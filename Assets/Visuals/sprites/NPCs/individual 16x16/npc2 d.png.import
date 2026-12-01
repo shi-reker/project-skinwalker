@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvvkl813wgk4h"
-path="res://.godot/imported/npc2 d.png-166cdbd15aa12749a26ac6a60803cec1.ctex"
+path="res://.godot/imported/npc2 d.png-48654b09bbd5662c93eb2722b5b5660a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/sprites/NPCs/individual 16x16/npc2 d.png"
-dest_files=["res://.godot/imported/npc2 d.png-166cdbd15aa12749a26ac6a60803cec1.ctex"]
+source_file="res://Assets/Visuals/Sprites/NPCs/individual 16x16/npc2 d.png"
+dest_files=["res://.godot/imported/npc2 d.png-48654b09bbd5662c93eb2722b5b5660a.ctex"]
 
 [params]
 

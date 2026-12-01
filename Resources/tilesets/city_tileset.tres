@@ -1,10 +1,10 @@
 [gd_resource type="TileSet" format=3 uid="uid://po7vtvye2px8"]
 
-[ext_resource type="Texture2D" uid="uid://bdufabb22nyd3" path="res://Assets/Visuals/tilemaps/Haunted Forset Tile Map.png" id="1_h8di2"]
-[ext_resource type="Texture2D" uid="uid://ktr6fllcvidg" path="res://Assets/Visuals/tilemaps/City tileset edited.png" id="1_pa1ib"]
-[ext_resource type="Texture2D" uid="uid://bppy34rbcbigv" path="res://Assets/Visuals/tilemaps/Cemetery Tile map.png" id="2_b661q"]
-[ext_resource type="Texture2D" uid="uid://daa2yqfwd20r6" path="res://Assets/Visuals/tilemaps/City Prop Tileset update 2.png" id="4_calrm"]
-[ext_resource type="Texture2D" uid="uid://bd3ry4k2lgq2u" path="res://Assets/Visuals/tilemaps/galletcity_tiles.png" id="5_r6eu6"]
+[ext_resource type="Texture2D" uid="uid://bdufabb22nyd3" path="res://Assets/Visuals/Tilemaps/Haunted Forset Tile Map.png" id="1_h8di2"]
+[ext_resource type="Texture2D" uid="uid://ktr6fllcvidg" path="res://Assets/Visuals/Tilemaps/City tileset edited.png" id="1_pa1ib"]
+[ext_resource type="Texture2D" uid="uid://bppy34rbcbigv" path="res://Assets/Visuals/Tilemaps/Cemetery Tile map.png" id="2_b661q"]
+[ext_resource type="Texture2D" uid="uid://daa2yqfwd20r6" path="res://Assets/Visuals/Tilemaps/City Prop Tileset update 2.png" id="4_calrm"]
+[ext_resource type="Texture2D" uid="uid://bd3ry4k2lgq2u" path="res://Assets/Visuals/Tilemaps/galletcity_tiles.png" id="5_r6eu6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xn2al"]
 texture = ExtResource("1_h8di2")

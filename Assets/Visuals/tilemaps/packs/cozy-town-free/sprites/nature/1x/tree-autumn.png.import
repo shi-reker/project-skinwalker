@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjqwamwwlineu"
-path="res://.godot/imported/tree-autumn.png-a1b0706f9eb6ac8d35133cdc63ae8a4d.ctex"
+path="res://.godot/imported/tree-autumn.png-8948ad4ce1e40e52f4b03542d7742099.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/nature/1x/tree-autumn.png"
-dest_files=["res://.godot/imported/tree-autumn.png-a1b0706f9eb6ac8d35133cdc63ae8a4d.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/nature/1x/tree-autumn.png"
+dest_files=["res://.godot/imported/tree-autumn.png-8948ad4ce1e40e52f4b03542d7742099.ctex"]
 
 [params]
 

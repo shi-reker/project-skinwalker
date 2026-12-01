@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buk8rjcec7rm6"]
 
 [ext_resource type="Script" uid="uid://cls6fn0664clb" path="res://Scripts/Environments/interest_point.gd" id="1_0ti0c"]
-[ext_resource type="Texture2D" uid="uid://cca6yrp7a0tsa" path="res://Assets/Visuals/icons/placeholder interest button.png" id="1_ud83b"]
+[ext_resource type="Texture2D" uid="uid://cca6yrp7a0tsa" path="res://Assets/Visuals/Icons/placeholder interest button.png" id="1_ud83b"]
 
 [node name="InterestPoint" type="TextureButton" unique_id=858540143 node_paths=PackedStringArray("grid")]
 anchors_preset = 8

@@ -5,10 +5,10 @@
 [ext_resource type="AudioStream" uid="uid://cvfa036rniamk" path="res://Assets/Audio/Sound Effects/footsteps.wav" id="4_4sjoo"]
 [ext_resource type="PackedScene" uid="uid://boeh3l5d4y1i2" path="res://Scenes/Components/footstep_component.tscn" id="5_borc1"]
 [ext_resource type="Resource" uid="uid://c1x5dk6jqle6b" path="res://Resources/Player/player_moveDef.tres" id="5_movement_definition"]
-[ext_resource type="Texture2D" uid="uid://bycg5gscpt0l1" path="res://Assets/Visuals/sprites/player/female-char-Sheet.png" id="6_b2ja5"]
-[ext_resource type="Texture2D" uid="uid://cq0lr67rmojyr" path="res://Assets/Visuals/icons/Stamina empty.png" id="6_tvyim"]
-[ext_resource type="Texture2D" uid="uid://rkvsxgxewktj" path="res://Assets/Visuals/sprites/player/player idle.png" id="7_3a2fq"]
-[ext_resource type="Texture2D" uid="uid://cmqegbtocc1ef" path="res://Assets/Visuals/icons/Stamina fill.png" id="7_4sjoo"]
+[ext_resource type="Texture2D" uid="uid://bycg5gscpt0l1" path="res://Assets/Visuals/Sprites/player/female-char-Sheet.png" id="6_b2ja5"]
+[ext_resource type="Texture2D" uid="uid://cq0lr67rmojyr" path="res://Assets/Visuals/Icons/Stamina empty.png" id="6_tvyim"]
+[ext_resource type="Texture2D" uid="uid://rkvsxgxewktj" path="res://Assets/Visuals/Sprites/player/player idle.png" id="7_3a2fq"]
+[ext_resource type="Texture2D" uid="uid://cmqegbtocc1ef" path="res://Assets/Visuals/Icons/Stamina fill.png" id="7_4sjoo"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="7_tvyim"]
 [ext_resource type="Texture2D" uid="uid://dwbpohcd6u185" path="res://Assets/VFX/Blood/B010.png" id="8_wswtc"]
 [ext_resource type="Texture2D" uid="uid://cl7fbxv8b1mn5" path="res://Assets/VFX/Blood/B009.png" id="9_1h0e7"]
@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://b72elwsbsy7rl" path="res://Assets/VFX/Blood/B002.png" id="16_j4j5f"]
 [ext_resource type="Texture2D" uid="uid://fbnv7eflxp7d" path="res://Assets/VFX/Blood/B001.png" id="17_3a2fq"]
 [ext_resource type="FontFile" uid="uid://dtyf883cvkg20" path="res://Fonts/HomeVideo-Regular.ttf" id="19_grr5g"]
-[ext_resource type="Texture2D" uid="uid://ctiaextuy2ghd" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 5.png" id="20_u751f"]
+[ext_resource type="Texture2D" uid="uid://ctiaextuy2ghd" path="res://Assets/UI/Keyboard Icon UI/Keyboard/Letters/L. Key 5.png" id="20_u751f"]
 
 [sub_resource type="Gradient" id="Gradient_sfcrp"]
 offsets = PackedFloat32Array(0.15465465, 0.34384385, 0.7012012)

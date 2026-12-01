@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gpp6xf8mg7u6"
-path="res://.godot/imported/enemy right.png-7defc6d56b1e8a5d548fecfeb54f7623.ctex"
+path="res://.godot/imported/enemy right.png-2b6688cc85bee7a140334d8b342c44cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/sprites/stalker/enemy right.png"
-dest_files=["res://.godot/imported/enemy right.png-7defc6d56b1e8a5d548fecfeb54f7623.ctex"]
+source_file="res://Assets/Visuals/Sprites/stalker/enemy right.png"
+dest_files=["res://.godot/imported/enemy right.png-2b6688cc85bee7a140334d8b342c44cd.ctex"]
 
 [params]
 

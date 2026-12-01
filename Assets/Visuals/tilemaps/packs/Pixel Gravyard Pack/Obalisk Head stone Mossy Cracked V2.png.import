@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4f7aprwrdw4r"
-path="res://.godot/imported/Obalisk Head stone Mossy Cracked V2.png-b62532d3d969a46586633c85255078d5.ctex"
+path="res://.godot/imported/Obalisk Head stone Mossy Cracked V2.png-c1c0d8b7fbdcf0379e801c0f279c45f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/Obalisk Head stone Mossy Cracked V2.png"
-dest_files=["res://.godot/imported/Obalisk Head stone Mossy Cracked V2.png-b62532d3d969a46586633c85255078d5.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/Obalisk Head stone Mossy Cracked V2.png"
+dest_files=["res://.godot/imported/Obalisk Head stone Mossy Cracked V2.png-c1c0d8b7fbdcf0379e801c0f279c45f7.ctex"]
 
 [params]
 

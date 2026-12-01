@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhiue55muoxme"
-path="res://.godot/imported/spr_front_fence_right_backcorner.png-418afa422ce3b01c34232e65b34589e0.ctex"
+path="res://.godot/imported/spr_front_fence_right_backcorner.png-a2874aaf3a1c59f68c728431b70f4df2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Fences/spr_front_fence_right_backcorner.png"
-dest_files=["res://.godot/imported/spr_front_fence_right_backcorner.png-418afa422ce3b01c34232e65b34589e0.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Fences/spr_front_fence_right_backcorner.png"
+dest_files=["res://.godot/imported/spr_front_fence_right_backcorner.png-a2874aaf3a1c59f68c728431b70f4df2.ctex"]
 
 [params]
 

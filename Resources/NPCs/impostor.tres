@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://c47jisbui7a6n" path="res://Resources/Quests/fetch_clothes.tres" id="3_bwqth"]
 [ext_resource type="SpriteFrames" uid="uid://bxlsdaa61yjda" path="res://Resources/NPCs/impostor_animations.tres" id="3_qmtbp"]
 [ext_resource type="Script" uid="uid://cp37fayu15pxh" path="res://Scripts/Resources/npc_definition.gd" id="4_bwqth"]
-[ext_resource type="Texture2D" uid="uid://bw73jdsy6imr3" path="res://Assets/Visuals/sprites/NPCs/npc1 r.png" id="7_3u862"]
+[ext_resource type="Texture2D" uid="uid://bw73jdsy6imr3" path="res://Assets/Visuals/Sprites/NPCs/individual 16x16/npc1 r.png" id="7_3u862"]
 
 [resource]
 script = ExtResource("4_bwqth")

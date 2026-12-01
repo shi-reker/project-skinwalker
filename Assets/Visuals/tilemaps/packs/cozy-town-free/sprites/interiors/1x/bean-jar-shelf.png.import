@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnl54ccwcingk"
-path="res://.godot/imported/bean-jar-shelf.png-aa5ee85c131fdf4ead7bcc37f1b10c5f.ctex"
+path="res://.godot/imported/bean-jar-shelf.png-eab141e03e4da98419bdc116da8a12ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/bean-jar-shelf.png"
-dest_files=["res://.godot/imported/bean-jar-shelf.png-aa5ee85c131fdf4ead7bcc37f1b10c5f.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/bean-jar-shelf.png"
+dest_files=["res://.godot/imported/bean-jar-shelf.png-eab141e03e4da98419bdc116da8a12ce.ctex"]
 
 [params]
 

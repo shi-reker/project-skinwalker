@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pio0siqbsagr"
-path="res://.godot/imported/Tall Grass.png-e0c574875abbd49789d2fa49d360ce1b.ctex"
+path="res://.godot/imported/Tall Grass.png-e1d24fd7d967081cd98136dd2e314930.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Haunted Forest Pack 2/Tall Grass.png"
-dest_files=["res://.godot/imported/Tall Grass.png-e0c574875abbd49789d2fa49d360ce1b.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Haunted Forest Pack 2/Tall Grass.png"
+dest_files=["res://.godot/imported/Tall Grass.png-e1d24fd7d967081cd98136dd2e314930.ctex"]
 
 [params]
 

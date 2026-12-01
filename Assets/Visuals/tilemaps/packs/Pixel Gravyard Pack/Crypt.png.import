@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8m23fllvi86d"
-path="res://.godot/imported/Crypt.png-2dcf6897b003c0ecbff56e158224ecc8.ctex"
+path="res://.godot/imported/Crypt.png-383d1956faea1c6482b4889b22d6c584.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/Crypt.png"
-dest_files=["res://.godot/imported/Crypt.png-2dcf6897b003c0ecbff56e158224ecc8.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/Crypt.png"
+dest_files=["res://.godot/imported/Crypt.png-383d1956faea1c6482b4889b22d6c584.ctex"]
 
 [params]
 

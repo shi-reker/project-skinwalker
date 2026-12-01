@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chiwy6sptcg3u"
-path="res://.godot/imported/bicycle-mint.png-775d614cf9a71b4040df5159ec29433d.ctex"
+path="res://.godot/imported/bicycle-mint.png-4bc6eeffe394161d6f8b4147f31d3c21.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/bicycle-mint.png"
-dest_files=["res://.godot/imported/bicycle-mint.png-775d614cf9a71b4040df5159ec29433d.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/bicycle-mint.png"
+dest_files=["res://.godot/imported/bicycle-mint.png-4bc6eeffe394161d6f8b4147f31d3c21.ctex"]
 
 [params]
 

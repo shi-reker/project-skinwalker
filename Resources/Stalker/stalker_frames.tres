@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://d3vpl5bjmcmis"]
 
-[ext_resource type="Texture2D" uid="uid://1v6b51t56rca" path="res://Assets/Visuals/sprites/stalker/enemy left.png" id="1_kyqnq"]
-[ext_resource type="Texture2D" uid="uid://gpp6xf8mg7u6" path="res://Assets/Visuals/sprites/stalker/enemy right.png" id="2_qc56u"]
-[ext_resource type="Texture2D" uid="uid://2gtkbmtwiger" path="res://Assets/Visuals/sprites/stalker/enemy up.png" id="3_ha5xw"]
+[ext_resource type="Texture2D" uid="uid://1v6b51t56rca" path="res://Assets/Visuals/Sprites/stalker/enemy left.png" id="1_kyqnq"]
+[ext_resource type="Texture2D" uid="uid://gpp6xf8mg7u6" path="res://Assets/Visuals/Sprites/stalker/enemy right.png" id="2_qc56u"]
+[ext_resource type="Texture2D" uid="uid://2gtkbmtwiger" path="res://Assets/Visuals/Sprites/stalker/enemy up.png" id="3_ha5xw"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bxu0v"]
 load_path = "res://.godot/imported/enemy down.png-2629414e3bf10be0914b8c414b652929.ctex"

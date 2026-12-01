@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ciy870s4k0khb"
-path="res://.godot/imported/tile_0176.png-5dbc8054173c57730e193375dd8effd9.ctex"
+path="res://.godot/imported/tile_0176.png-604a8db39d363ae0ac3ae25032e1b99c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/kenney_rpgUrbanKit/Tiles/tile_0176.png"
-dest_files=["res://.godot/imported/tile_0176.png-5dbc8054173c57730e193375dd8effd9.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/kenney_rpgUrbanKit/Tiles/tile_0176.png"
+dest_files=["res://.godot/imported/tile_0176.png-604a8db39d363ae0ac3ae25032e1b99c.ctex"]
 
 [params]
 

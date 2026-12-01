@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diw4fn86sdkrx"
-path="res://.godot/imported/06-conjurer.png-faaed3c7771abc0bb3b70f39da2a8782.ctex"
+path="res://.godot/imported/06-conjurer.png-008a1168e7be19866bd8481cc056056d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/06-conjurer.png"
-dest_files=["res://.godot/imported/06-conjurer.png-faaed3c7771abc0bb3b70f39da2a8782.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/06-conjurer.png"
+dest_files=["res://.godot/imported/06-conjurer.png-008a1168e7be19866bd8481cc056056d.ctex"]
 
 [params]
 

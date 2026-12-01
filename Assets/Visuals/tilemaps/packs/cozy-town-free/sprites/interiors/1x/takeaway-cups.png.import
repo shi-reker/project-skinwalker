@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1r63q3uyihac"
-path="res://.godot/imported/takeaway-cups.png-aa16e4efa888c5c024ccb9a4f0099335.ctex"
+path="res://.godot/imported/takeaway-cups.png-b70b3f773cda393a177566a80446fdf0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/takeaway-cups.png"
-dest_files=["res://.godot/imported/takeaway-cups.png-aa16e4efa888c5c024ccb9a4f0099335.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/takeaway-cups.png"
+dest_files=["res://.godot/imported/takeaway-cups.png-b70b3f773cda393a177566a80446fdf0.ctex"]
 
 [params]
 

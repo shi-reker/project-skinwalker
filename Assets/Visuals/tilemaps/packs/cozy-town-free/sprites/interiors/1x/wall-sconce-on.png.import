@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drkrn5pdih87d"
-path="res://.godot/imported/wall-sconce-on.png-dae693e494d5f1b00d64aa9e4c4494b3.ctex"
+path="res://.godot/imported/wall-sconce-on.png-c3eb9b6baf07e4be592b2b22b2bfe23b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/wall-sconce-on.png"
-dest_files=["res://.godot/imported/wall-sconce-on.png-dae693e494d5f1b00d64aa9e4c4494b3.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/wall-sconce-on.png"
+dest_files=["res://.godot/imported/wall-sconce-on.png-c3eb9b6baf07e4be592b2b22b2bfe23b.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3csavjx6nv0s"]
 
-[ext_resource type="Theme" uid="uid://c3lmp4q05ajph" path="res://Assets/UI/pause_button_theme.tres" id="1_sy58a"]
+[ext_resource type="Theme" uid="uid://c3lmp4q05ajph" path="res://Resources/pause_button_theme.tres" id="1_sy58a"]
 
 [node name="Control" type="Control" unique_id=1182573161]
 layout_mode = 3

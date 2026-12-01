@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://r5wbmyy8ge7p"
-path="res://.godot/imported/croissant-tray.png-20cadaa23ec7961ab947c2a8145b472a.ctex"
+path="res://.godot/imported/croissant-tray.png-72be3fa0ff383923f5f6dfd2a0cb8b9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/croissant-tray.png"
-dest_files=["res://.godot/imported/croissant-tray.png-20cadaa23ec7961ab947c2a8145b472a.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/croissant-tray.png"
+dest_files=["res://.godot/imported/croissant-tray.png-72be3fa0ff383923f5f6dfd2a0cb8b9b.ctex"]
 
 [params]
 

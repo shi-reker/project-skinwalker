@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://55naila3bg58"
-path="res://.godot/imported/gameboy_rpg_v01.png-8ad172d619e3fab53ff59e1ee2a70b04.ctex"
+path="res://.godot/imported/gameboy_rpg_v01.png-0814a5d3d3665bae3dede1e462ff483f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/gameboy_rpg_v01.png"
-dest_files=["res://.godot/imported/gameboy_rpg_v01.png-8ad172d619e3fab53ff59e1ee2a70b04.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/gameboy_rpg_v01.png"
+dest_files=["res://.godot/imported/gameboy_rpg_v01.png-0814a5d3d3665bae3dede1e462ff483f.ctex"]
 
 [params]
 

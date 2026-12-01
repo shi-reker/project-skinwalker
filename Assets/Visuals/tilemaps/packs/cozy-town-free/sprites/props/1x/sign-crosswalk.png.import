@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://weufsipgmvc6"
-path="res://.godot/imported/sign-crosswalk.png-cd687ba24887f4e883601b3f61e6e70b.ctex"
+path="res://.godot/imported/sign-crosswalk.png-373ac00c045c5fb563f463325842111f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/sign-crosswalk.png"
-dest_files=["res://.godot/imported/sign-crosswalk.png-cd687ba24887f4e883601b3f61e6e70b.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/sign-crosswalk.png"
+dest_files=["res://.godot/imported/sign-crosswalk.png-373ac00c045c5fb563f463325842111f.ctex"]
 
 [params]
 

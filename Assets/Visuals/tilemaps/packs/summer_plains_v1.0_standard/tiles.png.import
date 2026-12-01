@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2wivqhtjkgcb"
-path="res://.godot/imported/tiles.png-02203eb30f6cab5fbcd3bf90730a5e1f.ctex"
+path="res://.godot/imported/tiles.png-3ce781579d843201e878c82f7e45e32e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/summer_plains_v1.0_standard/tiles.png"
-dest_files=["res://.godot/imported/tiles.png-02203eb30f6cab5fbcd3bf90730a5e1f.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/summer_plains_v1.0_standard/tiles.png"
+dest_files=["res://.godot/imported/tiles.png-3ce781579d843201e878c82f7e45e32e.ctex"]
 
 [params]
 

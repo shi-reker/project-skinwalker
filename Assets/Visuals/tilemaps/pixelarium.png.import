@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5svf2q82yph8"
-path="res://.godot/imported/pixelarium.png-c21da79db5338f36dd198f6bbd43fb5f.ctex"
+path="res://.godot/imported/pixelarium.png-dd8b3a34979d5bbc1944152dcc16112a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/pixelarium.png"
-dest_files=["res://.godot/imported/pixelarium.png-c21da79db5338f36dd198f6bbd43fb5f.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/pixelarium.png"
+dest_files=["res://.godot/imported/pixelarium.png-dd8b3a34979d5bbc1944152dcc16112a.ctex"]
 
 [params]
 

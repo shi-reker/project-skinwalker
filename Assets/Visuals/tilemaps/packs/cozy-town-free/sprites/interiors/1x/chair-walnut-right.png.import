@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://didrgbouq78v3"
-path="res://.godot/imported/chair-walnut-right.png-c121554f2a6d18ec1338c0a53816d57e.ctex"
+path="res://.godot/imported/chair-walnut-right.png-5b4c5ee78e867a6e87c19686bea9b4b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/chair-walnut-right.png"
-dest_files=["res://.godot/imported/chair-walnut-right.png-c121554f2a6d18ec1338c0a53816d57e.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/chair-walnut-right.png"
+dest_files=["res://.godot/imported/chair-walnut-right.png-5b4c5ee78e867a6e87c19686bea9b4b7.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8ukru6brfgo7"
-path="res://.godot/imported/small_chest_opening.png-e9d0debe02866706765d71144d7854d5.ctex"
+path="res://.godot/imported/small_chest_opening.png-ccd81912d58e6f52df1c1d7e93990a67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Chest/small_chest_opening.png"
-dest_files=["res://.godot/imported/small_chest_opening.png-e9d0debe02866706765d71144d7854d5.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Chest/small_chest_opening.png"
+dest_files=["res://.godot/imported/small_chest_opening.png-ccd81912d58e6f52df1c1d7e93990a67.ctex"]
 
 [params]
 

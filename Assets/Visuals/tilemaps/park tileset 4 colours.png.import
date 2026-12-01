@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ycsx6qaxs4j6"
-path="res://.godot/imported/park tileset 4 colours.png-8716f794c2d4a6786a6b8c15c33d8037.ctex"
+path="res://.godot/imported/park tileset 4 colours.png-4f54f6c1dca0333a0a5bffee2105b682.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/park tileset 4 colours.png"
-dest_files=["res://.godot/imported/park tileset 4 colours.png-8716f794c2d4a6786a6b8c15c33d8037.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/park tileset 4 colours.png"
+dest_files=["res://.godot/imported/park tileset 4 colours.png-4f54f6c1dca0333a0a5bffee2105b682.ctex"]
 
 [params]
 

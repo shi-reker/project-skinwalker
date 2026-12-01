@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyw60moeropjo"
-path="res://.godot/imported/Spooky Tree.png-1a4c140054b1e2db5554e6c86b407534.ctex"
+path="res://.godot/imported/Spooky Tree.png-1d8ab0159b504e680d2a0b5d0422be59.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Haunted Forest Pack 2/Spooky Tree.png"
-dest_files=["res://.godot/imported/Spooky Tree.png-1a4c140054b1e2db5554e6c86b407534.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Haunted Forest Pack 2/Spooky Tree.png"
+dest_files=["res://.godot/imported/Spooky Tree.png-1d8ab0159b504e680d2a0b5d0422be59.ctex"]
 
 [params]
 

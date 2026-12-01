@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b212c2jn2gx32"
-path="res://.godot/imported/leaf-pile-orange.png-f812a7f9063666d32489f325458127a7.ctex"
+path="res://.godot/imported/leaf-pile-orange.png-28e68cd81e537dcab562d569bf2d32f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/leaf-pile-orange.png"
-dest_files=["res://.godot/imported/leaf-pile-orange.png-f812a7f9063666d32489f325458127a7.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/leaf-pile-orange.png"
+dest_files=["res://.godot/imported/leaf-pile-orange.png-28e68cd81e537dcab562d569bf2d32f7.ctex"]
 
 [params]
 

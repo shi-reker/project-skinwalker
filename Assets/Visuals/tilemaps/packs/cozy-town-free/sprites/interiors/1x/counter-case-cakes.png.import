@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmwaiuww6ffy8"
-path="res://.godot/imported/counter-case-cakes.png-83691e1822f2102b6398c51736e04f37.ctex"
+path="res://.godot/imported/counter-case-cakes.png-cf2e62a6deec1f9d1340e81cd2f8782e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/counter-case-cakes.png"
-dest_files=["res://.godot/imported/counter-case-cakes.png-83691e1822f2102b6398c51736e04f37.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/counter-case-cakes.png"
+dest_files=["res://.godot/imported/counter-case-cakes.png-cf2e62a6deec1f9d1340e81cd2f8782e.ctex"]
 
 [params]
 

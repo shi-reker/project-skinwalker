@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4c45akfkmg1j"
-path="res://.godot/imported/spr_front_fence_three-intersection.png-2e0fb15070c72b58cb9ac36bae57c76d.ctex"
+path="res://.godot/imported/spr_front_fence_three-intersection.png-940251a45da80563e1e4f3ec550424da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Fences/spr_front_fence_three-intersection.png"
-dest_files=["res://.godot/imported/spr_front_fence_three-intersection.png-2e0fb15070c72b58cb9ac36bae57c76d.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Fences/spr_front_fence_three-intersection.png"
+dest_files=["res://.godot/imported/spr_front_fence_three-intersection.png-940251a45da80563e1e4f3ec550424da.ctex"]
 
 [params]
 

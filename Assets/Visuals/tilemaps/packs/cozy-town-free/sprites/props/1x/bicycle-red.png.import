@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i60nypv4u62m"
-path="res://.godot/imported/bicycle-red.png-27ad22bc25e914ce3423d082681ad515.ctex"
+path="res://.godot/imported/bicycle-red.png-1b4d0d3613f3e3a34fb77d97ad551525.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/bicycle-red.png"
-dest_files=["res://.godot/imported/bicycle-red.png-27ad22bc25e914ce3423d082681ad515.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/bicycle-red.png"
+dest_files=["res://.godot/imported/bicycle-red.png-1b4d0d3613f3e3a34fb77d97ad551525.ctex"]
 
 [params]
 

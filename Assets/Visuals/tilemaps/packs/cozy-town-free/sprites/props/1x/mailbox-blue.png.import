@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dr52aq4gb3ked"
-path="res://.godot/imported/mailbox-blue.png-fb54ff92ef518d80c3ee0064112c28df.ctex"
+path="res://.godot/imported/mailbox-blue.png-9d71003baf3ac404a12ee39b4911a749.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/mailbox-blue.png"
-dest_files=["res://.godot/imported/mailbox-blue.png-fb54ff92ef518d80c3ee0064112c28df.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/mailbox-blue.png"
+dest_files=["res://.godot/imported/mailbox-blue.png-9d71003baf3ac404a12ee39b4911a749.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6qwepmplx347"
-path="res://.godot/imported/bunting-orange.png-77b0050112835e2da31c93d962c15d83.ctex"
+path="res://.godot/imported/bunting-orange.png-ab977be041511b9f5ddf7f8e1b796b72.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/bunting-orange.png"
-dest_files=["res://.godot/imported/bunting-orange.png-77b0050112835e2da31c93d962c15d83.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/bunting-orange.png"
+dest_files=["res://.godot/imported/bunting-orange.png-ab977be041511b9f5ddf7f8e1b796b72.ctex"]
 
 [params]
 

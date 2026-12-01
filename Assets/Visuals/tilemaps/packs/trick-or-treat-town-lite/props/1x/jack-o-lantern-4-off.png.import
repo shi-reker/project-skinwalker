@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqxiru4syahps"
-path="res://.godot/imported/jack-o-lantern-4-off.png-64405fb36557d7f374d8b5700f2661d5.ctex"
+path="res://.godot/imported/jack-o-lantern-4-off.png-a33a0cb89082c2b26f3bcc8f4a9bc42f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/jack-o-lantern-4-off.png"
-dest_files=["res://.godot/imported/jack-o-lantern-4-off.png-64405fb36557d7f374d8b5700f2661d5.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/jack-o-lantern-4-off.png"
+dest_files=["res://.godot/imported/jack-o-lantern-4-off.png-a33a0cb89082c2b26f3bcc8f4a9bc42f.ctex"]
 
 [params]
 

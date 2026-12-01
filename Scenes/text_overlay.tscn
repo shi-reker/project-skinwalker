@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpsgt3u853sxe"]
 
-[ext_resource type="Texture2D" uid="uid://bmd7arh4y4n7y" path="res://Assets/Visuals/text_overlay_bg.png" id="1_tgmy5"]
+[ext_resource type="Texture2D" uid="uid://bmd7arh4y4n7y" path="res://Assets/UI/text_overlay_bg.png" id="1_tgmy5"]
 [ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="2_d700l"]
 [ext_resource type="Script" uid="uid://cbpq83qv04tea" path="res://Scripts/Components/text_overlay.gd" id="2_jkjtw"]
 

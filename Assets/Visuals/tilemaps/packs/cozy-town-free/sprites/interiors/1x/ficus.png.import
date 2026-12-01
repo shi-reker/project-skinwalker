@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwdhimvysne5d"
-path="res://.godot/imported/ficus.png-82ee22ac17b87565a9beb3405055a9ce.ctex"
+path="res://.godot/imported/ficus.png-e0bf17687e4ce0328f924b5d180d9664.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/ficus.png"
-dest_files=["res://.godot/imported/ficus.png-82ee22ac17b87565a9beb3405055a9ce.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/ficus.png"
+dest_files=["res://.godot/imported/ficus.png-e0bf17687e4ce0328f924b5d180d9664.ctex"]
 
 [params]
 

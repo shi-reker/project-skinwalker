@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c71h4eciyaw3p"
-path="res://.godot/imported/spr_campfire_starting.png-bcf06de22bf28f743bea6a5b9eaa5f97.ctex"
+path="res://.godot/imported/spr_campfire_starting.png-df23f9a56ad7a287d191918c113e59fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Campfire/spr_campfire_starting.png"
-dest_files=["res://.godot/imported/spr_campfire_starting.png-bcf06de22bf28f743bea6a5b9eaa5f97.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Campfire/spr_campfire_starting.png"
+dest_files=["res://.godot/imported/spr_campfire_starting.png-df23f9a56ad7a287d191918c113e59fa.ctex"]
 
 [params]
 

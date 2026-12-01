@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5hu54v5a20sb"
-path="res://.godot/imported/lamppost-classic-off.png-807a08b625fa0b42973cfddc0d884575.ctex"
+path="res://.godot/imported/lamppost-classic-off.png-89e6e425ca807d1a3a0152911dd38e22.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/lamppost-classic-off.png"
-dest_files=["res://.godot/imported/lamppost-classic-off.png-807a08b625fa0b42973cfddc0d884575.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/lamppost-classic-off.png"
+dest_files=["res://.godot/imported/lamppost-classic-off.png-89e6e425ca807d1a3a0152911dd38e22.ctex"]
 
 [params]
 

@@ -13,7 +13,11 @@ config_version=5
 config/name="project skinwalker"
 run/main_scene="uid://cujnjxthnql4w"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://Assets/Visuals/Icons/icon.svg"
+
+[audio]
+
+buses/default_bus_layout="res://Resources/default_bus_layout.tres"
 
 [autoload]
 

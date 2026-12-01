@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djuud4si3coci"
-path="res://.godot/imported/04-scout.png-d9c1c6819db21f0c87c15d914f566e0b.ctex"
+path="res://.godot/imported/04-scout.png-db41b77e9f0007a8a6c721159aac0009.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/04-scout.png"
-dest_files=["res://.godot/imported/04-scout.png-d9c1c6819db21f0c87c15d914f566e0b.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/04-scout.png"
+dest_files=["res://.godot/imported/04-scout.png-db41b77e9f0007a8a6c721159aac0009.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://08r0wv5go0o6"
-path="res://.godot/imported/lantern-post-on.png-3f690a53ae3f2181130296605f6c1604.ctex"
+path="res://.godot/imported/lantern-post-on.png-ce56be8bc4b16648c545f90aaf33803c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/lantern-post-on.png"
-dest_files=["res://.godot/imported/lantern-post-on.png-3f690a53ae3f2181130296605f6c1604.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/lantern-post-on.png"
+dest_files=["res://.godot/imported/lantern-post-on.png-ce56be8bc4b16648c545f90aaf33803c.ctex"]
 
 [params]
 

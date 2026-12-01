@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwvptttqxrgxa"
-path="res://.godot/imported/spr_front_wave_animated.png-540b5a9d4379919653a9c736e3755287.ctex"
+path="res://.godot/imported/spr_front_wave_animated.png-c40e904b0bf6e5b259b908708bae72d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_front_wave_animated.png"
-dest_files=["res://.godot/imported/spr_front_wave_animated.png-540b5a9d4379919653a9c736e3755287.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_front_wave_animated.png"
+dest_files=["res://.godot/imported/spr_front_wave_animated.png-c40e904b0bf6e5b259b908708bae72d5.ctex"]
 
 [params]
 

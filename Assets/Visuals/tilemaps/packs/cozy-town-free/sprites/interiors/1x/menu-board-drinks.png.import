@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1wxdgk8n42ph"
-path="res://.godot/imported/menu-board-drinks.png-10561c1456596bb16f6e3b5732b049c7.ctex"
+path="res://.godot/imported/menu-board-drinks.png-2f1704588abac1a5cf42637195b6aacb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/menu-board-drinks.png"
-dest_files=["res://.godot/imported/menu-board-drinks.png-10561c1456596bb16f6e3b5732b049c7.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/menu-board-drinks.png"
+dest_files=["res://.godot/imported/menu-board-drinks.png-2f1704588abac1a5cf42637195b6aacb.ctex"]
 
 [params]
 

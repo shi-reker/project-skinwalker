@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq15isct5ib0s"
-path="res://.godot/imported/tombstone-1.png-58007eddb0cb46f3b20071b313a47f0c.ctex"
+path="res://.godot/imported/tombstone-1.png-75531cae65129a9c73c3aa49550a1a93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/2x/tombstone-1.png"
-dest_files=["res://.godot/imported/tombstone-1.png-58007eddb0cb46f3b20071b313a47f0c.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/2x/tombstone-1.png"
+dest_files=["res://.godot/imported/tombstone-1.png-75531cae65129a9c73c3aa49550a1a93.ctex"]
 
 [params]
 

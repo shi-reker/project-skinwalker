@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pwpah4udvd24"
-path="res://.godot/imported/spr_left_corner_wave_animated.png-05087863ac0b2187238d2c499ef1d05d.ctex"
+path="res://.godot/imported/spr_left_corner_wave_animated.png-86e6c7ddf4fcca72bb37abec1c9b86ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_left_corner_wave_animated.png"
-dest_files=["res://.godot/imported/spr_left_corner_wave_animated.png-05087863ac0b2187238d2c499ef1d05d.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_left_corner_wave_animated.png"
+dest_files=["res://.godot/imported/spr_left_corner_wave_animated.png-86e6c7ddf4fcca72bb37abec1c9b86ff.ctex"]
 
 [params]
 

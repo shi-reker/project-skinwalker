@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drg347vxy4skg"
-path="res://.godot/imported/cat-sleeping-orange.png-047c82bbea6af738d12a958d074a509b.ctex"
+path="res://.godot/imported/cat-sleeping-orange.png-c98c3b8ab85e9f5a5bfe0c45bf8df8d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/cat-sleeping-orange.png"
-dest_files=["res://.godot/imported/cat-sleeping-orange.png-047c82bbea6af738d12a958d074a509b.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/cat-sleeping-orange.png"
+dest_files=["res://.godot/imported/cat-sleeping-orange.png-c98c3b8ab85e9f5a5bfe0c45bf8df8d5.ctex"]
 
 [params]
 

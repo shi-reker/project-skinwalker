@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvek1oxdavmkl"
-path="res://.godot/imported/spr_right_side_wave_animated.png-862f042938da91afac5d85a77054eff1.ctex"
+path="res://.godot/imported/spr_right_side_wave_animated.png-d493f75db84f3e99cd4a76e431b53de3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_right_side_wave_animated.png"
-dest_files=["res://.godot/imported/spr_right_side_wave_animated.png-862f042938da91afac5d85a77054eff1.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_right_side_wave_animated.png"
+dest_files=["res://.godot/imported/spr_right_side_wave_animated.png-d493f75db84f3e99cd4a76e431b53de3.ctex"]
 
 [params]
 

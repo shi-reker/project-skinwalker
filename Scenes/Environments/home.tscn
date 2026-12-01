@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcsjye2v5i3h6"]
 
 [ext_resource type="Script" uid="uid://b6qalw6pvtp0n" path="res://Scripts/Environments/home.gd" id="1_7wl01"]
-[ext_resource type="Texture2D" uid="uid://bef4qqboc8nhp" path="res://Assets/temp_circle_sprite.tres" id="2_1ssxx"]
+[ext_resource type="Texture2D" uid="uid://bef4qqboc8nhp" path="res://Assets/UI/temp_circle_sprite.tres" id="2_1ssxx"]
 [ext_resource type="PackedScene" uid="uid://c82j75d07l2o5" path="res://Scenes/Components/interactable_component.tscn" id="3_1ssxx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]

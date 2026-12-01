@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cegog30blfs75"
-path="res://.godot/imported/Cross Headstone Mossy V2.png-757aa854b6c498bd026b906404fec492.ctex"
+path="res://.godot/imported/Cross Headstone Mossy V2.png-728f6783eecc52d19c23b37f33e311ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/Cross Headstone Mossy V2.png"
-dest_files=["res://.godot/imported/Cross Headstone Mossy V2.png-757aa854b6c498bd026b906404fec492.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/Cross Headstone Mossy V2.png"
+dest_files=["res://.godot/imported/Cross Headstone Mossy V2.png-728f6783eecc52d19c23b37f33e311ec.ctex"]
 
 [params]
 

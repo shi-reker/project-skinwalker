@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://domdq1g04oghj"
-path="res://.godot/imported/town-halloween-street-night-lite.png-7cce9fd5274937a2234083c623b44c3f.ctex"
+path="res://.godot/imported/town-halloween-street-night-lite.png-ec9bd4f7b4266457ad0038a67b6b023f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/tiles/1x/town-halloween-street-night-lite.png"
-dest_files=["res://.godot/imported/town-halloween-street-night-lite.png-7cce9fd5274937a2234083c623b44c3f.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/tiles/1x/town-halloween-street-night-lite.png"
+dest_files=["res://.godot/imported/town-halloween-street-night-lite.png-ec9bd4f7b4266457ad0038a67b6b023f.ctex"]
 
 [params]
 

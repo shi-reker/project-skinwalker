@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f2npl7ibgglp"
-path="res://.godot/imported/spr_wooden_bridge_vertical.png-d4b9bbfab88a0f741b8ea4d600ab7df5.ctex"
+path="res://.godot/imported/spr_wooden_bridge_vertical.png-9afe45692480536f61f8dce534def15c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Bridge/spr_wooden_bridge_vertical.png"
-dest_files=["res://.godot/imported/spr_wooden_bridge_vertical.png-d4b9bbfab88a0f741b8ea4d600ab7df5.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Bridge/spr_wooden_bridge_vertical.png"
+dest_files=["res://.godot/imported/spr_wooden_bridge_vertical.png-9afe45692480536f61f8dce534def15c.ctex"]
 
 [params]
 

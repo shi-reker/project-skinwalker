@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpdc5dmut5bg5"
-path="res://.godot/imported/bollard-iron.png-5e7a314881e407857e437f0cb4f03093.ctex"
+path="res://.godot/imported/bollard-iron.png-f0d46a96b44fa8ac580e36ebf68a0f9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/bollard-iron.png"
-dest_files=["res://.godot/imported/bollard-iron.png-5e7a314881e407857e437f0cb4f03093.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/bollard-iron.png"
+dest_files=["res://.godot/imported/bollard-iron.png-f0d46a96b44fa8ac580e36ebf68a0f9c.ctex"]
 
 [params]
 

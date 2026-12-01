@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csy1a5hxlpha4"
-path="res://.godot/imported/home by Flaticon.png-20e4075092b6f37ccce1eb5b0a057429.ctex"
+path="res://.godot/imported/home by Flaticon.png-a5c09e5226fe825d7978b01869c3f10a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/icons/home by Flaticon.png"
-dest_files=["res://.godot/imported/home by Flaticon.png-20e4075092b6f37ccce1eb5b0a057429.ctex"]
+source_file="res://Assets/Visuals/Icons/home by Flaticon.png"
+dest_files=["res://.godot/imported/home by Flaticon.png-a5c09e5226fe825d7978b01869c3f10a.ctex"]
 
 [params]
 

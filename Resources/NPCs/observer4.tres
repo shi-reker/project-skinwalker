@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5kiv4arqwtk5" path="res://Scripts/Resources/hint_definition.gd" id="1_u17j4"]
 [ext_resource type="Script" uid="uid://cp37fayu15pxh" path="res://Scripts/Resources/npc_definition.gd" id="2_x22b0"]
-[ext_resource type="Texture2D" uid="uid://yif3ijjwljvo" path="res://Assets/Visuals/sprites/NPCs/individual 16x16/npc8 d.png" id="3_u17j4"]
+[ext_resource type="Texture2D" uid="uid://yif3ijjwljvo" path="res://Assets/Visuals/Sprites/NPCs/individual 16x16/npc8 d.png" id="3_u17j4"]
 
 [resource]
 script = ExtResource("2_x22b0")

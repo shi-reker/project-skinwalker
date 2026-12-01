@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnvd60qthpf0"
-path="res://.godot/imported/pumpkin-porch-house-1.png-3ddf16860971b8beda8731a42e249ee8.ctex"
+path="res://.godot/imported/pumpkin-porch-house-1.png-78c87e39e07d729489d3e238d2eb7bd1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/buildings/1x/pumpkin-porch-house-1.png"
-dest_files=["res://.godot/imported/pumpkin-porch-house-1.png-3ddf16860971b8beda8731a42e249ee8.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/buildings/1x/pumpkin-porch-house-1.png"
+dest_files=["res://.godot/imported/pumpkin-porch-house-1.png-78c87e39e07d729489d3e238d2eb7bd1.ctex"]
 
 [params]
 

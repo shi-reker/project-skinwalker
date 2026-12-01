@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvwauo6crbuw3"
-path="res://.godot/imported/spiderweb.png-8c518746b65b2075742f4d2543d28cb4.ctex"
+path="res://.godot/imported/spiderweb.png-414a7cdc517656486dfa9f3de80867dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/spiderweb.png"
-dest_files=["res://.godot/imported/spiderweb.png-8c518746b65b2075742f4d2543d28cb4.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/spiderweb.png"
+dest_files=["res://.godot/imported/spiderweb.png-414a7cdc517656486dfa9f3de80867dd.ctex"]
 
 [params]
 

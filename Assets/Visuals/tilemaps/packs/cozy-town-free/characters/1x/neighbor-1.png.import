@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3rm8g4x4p6q0"
-path="res://.godot/imported/neighbor-1.png-a1d76ff8a4880f84c54d6d118d7d1099.ctex"
+path="res://.godot/imported/neighbor-1.png-6bec1e4a05d3f7d32ffa77f7a60a1d95.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/characters/1x/neighbor-1.png"
-dest_files=["res://.godot/imported/neighbor-1.png-a1d76ff8a4880f84c54d6d118d7d1099.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/characters/1x/neighbor-1.png"
+dest_files=["res://.godot/imported/neighbor-1.png-6bec1e4a05d3f7d32ffa77f7a60a1d95.ctex"]
 
 [params]
 

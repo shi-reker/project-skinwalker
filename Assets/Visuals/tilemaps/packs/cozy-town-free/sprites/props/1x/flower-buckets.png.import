@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqg3y2120gyhu"
-path="res://.godot/imported/flower-buckets.png-fd0ff7bd7ec2da4416d01052f78bc189.ctex"
+path="res://.godot/imported/flower-buckets.png-0ea4737c6eabbaf3b3ce9beb3e66d0f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/flower-buckets.png"
-dest_files=["res://.godot/imported/flower-buckets.png-fd0ff7bd7ec2da4416d01052f78bc189.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/flower-buckets.png"
+dest_files=["res://.godot/imported/flower-buckets.png-0ea4737c6eabbaf3b3ce9beb3e66d0f2.ctex"]
 
 [params]
 

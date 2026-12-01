@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://h1b2b7343cxn"
-path="res://.godot/imported/floor-lamp.png-a949214d39063d1aeb330ba233f24f39.ctex"
+path="res://.godot/imported/floor-lamp.png-c7f4d6512fb0cfa4210194c5c73d592b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/floor-lamp.png"
-dest_files=["res://.godot/imported/floor-lamp.png-a949214d39063d1aeb330ba233f24f39.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/floor-lamp.png"
+dest_files=["res://.godot/imported/floor-lamp.png-c7f4d6512fb0cfa4210194c5c73d592b.ctex"]
 
 [params]
 

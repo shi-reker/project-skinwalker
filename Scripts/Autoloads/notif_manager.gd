@@ -1,7 +1,7 @@
 extends Node
 
-var whiteBG := preload("res://Assets/Visuals/text_notif_w.png")
-var blackBG := preload("res://Assets/Visuals/text_notif_b.png")
+var whiteBG := preload("res://Assets/UI/text_notif_w.png")
+var blackBG := preload("res://Assets/UI/text_notif_b.png")
 
 var mssgDisplay: TextDisplay
 var _pending_white_messages: Array[String] = []

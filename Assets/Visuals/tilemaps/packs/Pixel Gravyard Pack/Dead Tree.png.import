@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0x84f5tefold"
-path="res://.godot/imported/Dead Tree.png-cdb90bc93a9a5e4aefd0ff469be801bc.ctex"
+path="res://.godot/imported/Dead Tree.png-6c56d4ae1872ac9840580c9176a3b077.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/Dead Tree.png"
-dest_files=["res://.godot/imported/Dead Tree.png-cdb90bc93a9a5e4aefd0ff469be801bc.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/Dead Tree.png"
+dest_files=["res://.godot/imported/Dead Tree.png-6c56d4ae1872ac9840580c9176a3b077.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwnbs0qguf5ob"
-path="res://.godot/imported/back-counter-sink.png-ef48bc9e16e78b56f93cb0687d3fb887.ctex"
+path="res://.godot/imported/back-counter-sink.png-89fe019dde1a1c1bf13f05baa3cd1083.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/back-counter-sink.png"
-dest_files=["res://.godot/imported/back-counter-sink.png-ef48bc9e16e78b56f93cb0687d3fb887.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/back-counter-sink.png"
+dest_files=["res://.godot/imported/back-counter-sink.png-89fe019dde1a1c1bf13f05baa3cd1083.ctex"]
 
 [params]
 

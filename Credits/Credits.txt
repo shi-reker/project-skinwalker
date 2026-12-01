@@ -1,26 +1,64 @@
+Keliling-Keliling
+Produced by Ambatucode
+
+
+
 Music :
-	"Liminal Loop" by Lux Aeterna
-	"Broken" & "Coffee" by 3nmusic
-	"Mental Vortex" & "Time Whistle" by Crow Shade
-	
+
+"Liminal Loop" by Lux Aeterna
+"Broken" & "Coffee" by 3nmusic
+"Mental Vortex" & "Time Whistle" by Crow Shade
+
+
 Sfx:
-	"Fire Crackling" Kingsrow
-	"Vhs Hum Crunchy" by florstristi
-	"Creaky Wooden Door and Handle" by terryhancock
-	"Elecbuzz TV Static" by omoga dime
-	"vhs tape and machine rewind high speed real sounds with tv static effects", 
-	"tv static and glitch and power on real audio sound effects" by dudeawesome
-	"Book Open" by benjii1
+
+"Fire Crackling" by Kingsrow
+"Vhs Hum Crunchy" by florstristi
+"Creaky Wooden Door and Handle" by terryhancock
+"Elecbuzz TV Static" by omoga dime
+"vhs tape and machine rewind high speed real sounds with tv static effects", 
+"tv static and glitch and power on real audio sound effects" by dudeawesome
+"Book Open" by benjii1
+“Horror SFX Volume 1” by ObsydianX
+“Girl Scream” by pablocandel
+“Heartbeat 60 bpm” by loudernoises
+“Monsters Eating” by audiopapkin
+“Big Monster Stomp” by yoyamen1212
+“Monster Growl Reverb” by calebmelcher
 	
-Tilemap Assets:
-	"LO_Bit City" by Greywyrd
-	"Pixel Houses" by Fin_nio
-	"Trick or Treat Town", "Cozy Town" by Spaceyyy
-	"Modern Interiors" by LimeZu
-	"Summer Plains 32x32" by schwarnhild
-	"Pixelarium - Grasslands 16x16" by LukeThePolice
-	"rpg Urban Kit" by kenney
-	"Cozy Town" by Spaceyyy
-	"16x16 RPG character" by route1rodent
-	"Weird Horror Asset Pack" by pixelpata
-	"Haunted Forest" by CaffeinatedCreature
+
+Assets:
+
+"LO_Bit City" by Greywyrd
+"Pixel Houses" by Fin_nio
+"Trick or Treat Town", "Cozy Town" by Spaceyyy
+"Modern Interiors" by LimeZu
+"Summer Plains 32x32" by schwarnhild
+"Pixelarium - Grasslands 16x16" by LukeThePolice
+"rpg Urban Kit" by kenney
+"Cozy Town" by Spaceyyy
+"16x16 RPG character" by route1rodent
+"Weird Horror Asset Pack" by pixelpata
+"Haunted Forest" by CaffeinatedCreature
+“Gothic Manor UI Kit” by Brunka Games
+“Horror UI Pack” by ToffeeCraft
+“Animated Caustic” by HeosPhorus
+“Basic Pixel Cursor” by Mov
+“Keyboard Pixel Art” by MegaCrash
+“horizontal bars” by catshaped.itch.io
+“Map Legend Icons 2” by spoicat.itch.io
+“home” by Flaticon
+“Cat” by Papoy Core
+“PSX UI” by rohhsa
+“Home Video Font” by GGBotNet
+“Handymandi Font” by NotokaPixel
+“Cat Pixel Asset” by PopShopPacks
+“Pixel Land Village” by Trislin
+
+Developers:
+
+SatuSatunyaKen
+OddDuckk
+Osiryha
+Ngakan Putu Bagus Ananta Wijaya
+NatNat

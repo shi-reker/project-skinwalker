@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyj8cxg61vgic"
-path="res://.godot/imported/counter-case-pastries.png-dc6684d8d442691d5630162adbb18300.ctex"
+path="res://.godot/imported/counter-case-pastries.png-7a31abba4aa5a21be18509af0d5b3852.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/counter-case-pastries.png"
-dest_files=["res://.godot/imported/counter-case-pastries.png-dc6684d8d442691d5630162adbb18300.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/counter-case-pastries.png"
+dest_files=["res://.godot/imported/counter-case-pastries.png-7a31abba4aa5a21be18509af0d5b3852.ctex"]
 
 [params]
 

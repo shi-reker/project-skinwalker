@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3lfdqe4iqxxr"
-path="res://.godot/imported/chest_opening_stretch_squash.png-3ca8dc851b9da34e1a7ef3acc46b1ed6.ctex"
+path="res://.godot/imported/chest_opening_stretch_squash.png-a2b0222845f6555e96a05c1776f76e98.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Chest/chest_opening_stretch_squash.png"
-dest_files=["res://.godot/imported/chest_opening_stretch_squash.png-3ca8dc851b9da34e1a7ef3acc46b1ed6.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Chest/chest_opening_stretch_squash.png"
+dest_files=["res://.godot/imported/chest_opening_stretch_squash.png-a2b0222845f6555e96a05c1776f76e98.ctex"]
 
 [params]
 

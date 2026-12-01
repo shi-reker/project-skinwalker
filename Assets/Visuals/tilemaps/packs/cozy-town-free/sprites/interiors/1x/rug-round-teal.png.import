@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1s1epu1sxme6"
-path="res://.godot/imported/rug-round-teal.png-b510052e7da01490168e5a60ddfb0ee8.ctex"
+path="res://.godot/imported/rug-round-teal.png-3aef397313c0659b6d43b008c65182a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/rug-round-teal.png"
-dest_files=["res://.godot/imported/rug-round-teal.png-b510052e7da01490168e5a60ddfb0ee8.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/rug-round-teal.png"
+dest_files=["res://.godot/imported/rug-round-teal.png-3aef397313c0659b6d43b008c65182a9.ctex"]
 
 [params]
 

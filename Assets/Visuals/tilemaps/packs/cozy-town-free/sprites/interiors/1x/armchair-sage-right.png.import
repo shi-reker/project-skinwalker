@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwnrteuu2r3fl"
-path="res://.godot/imported/armchair-sage-right.png-00917477d82dfdd9f0c84df0c5635c8f.ctex"
+path="res://.godot/imported/armchair-sage-right.png-c30dc2ec52fcd9bad3efaf1cbc22a07b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/armchair-sage-right.png"
-dest_files=["res://.godot/imported/armchair-sage-right.png-00917477d82dfdd9f0c84df0c5635c8f.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/armchair-sage-right.png"
+dest_files=["res://.godot/imported/armchair-sage-right.png-c30dc2ec52fcd9bad3efaf1cbc22a07b.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gy5jr322hppa"
-path="res://.godot/imported/terrace-chair-right.png-cf1d052352a1b6f1bcc580e29277a7f7.ctex"
+path="res://.godot/imported/terrace-chair-right.png-b13f2958d23d3437359c2003a7f42271.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/terrace-chair-right.png"
-dest_files=["res://.godot/imported/terrace-chair-right.png-cf1d052352a1b6f1bcc580e29277a7f7.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/terrace-chair-right.png"
+dest_files=["res://.godot/imported/terrace-chair-right.png-b13f2958d23d3437359c2003a7f42271.ctex"]
 
 [params]
 

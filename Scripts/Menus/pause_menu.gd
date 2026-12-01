@@ -11,7 +11,7 @@ const MAP_WORLD_TOP_LEFT := Vector2(296.0, 434.0)
 const MAP_WORLD_SIZE := Vector2(4235.0, 4177.0)
 const MAP_DISPLAY_SIZE := Vector2(778.0, 760.0)
 const HOME_ICON_TEXTURE: Texture2D = preload("res://Assets/Visuals/icons/home by Flaticon.png")
-const PLAYER_ICON: Texture2D = preload("res://Assets/Visuals/WeirdHorroAssets/Assets/Portraits/female-portrait.png")
+const PLAYER_ICON: Texture2D = preload("res://Assets/Visuals/Tilemaps/WeirdHorroAssets/Assets/Portraits/female-portrait.png")
 # "Assets/Visuals/WeirdHorroAssets/Assets/Portraits/female-portrait.png")
 @export var resume_button: Button
 @onready var options_button: Button = $PauseContent/OptionsButton

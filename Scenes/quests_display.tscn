@@ -58,7 +58,7 @@ theme_override_constants/margin_bottom = 6
 
 [node name="Label" type="Label" parent="MarginContainer2/MarginContainer" unique_id=285861960]
 layout_mode = 2
-text = "QUESTS"
+text = "TASKS"
 label_settings = SubResource("LabelSettings_wj5hs")
 horizontal_alignment = 1
 

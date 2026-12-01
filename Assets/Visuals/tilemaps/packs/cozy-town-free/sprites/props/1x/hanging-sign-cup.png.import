@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsajrv7krlclp"
-path="res://.godot/imported/hanging-sign-cup.png-cdd764a7474b8f98b6fbfcc549917581.ctex"
+path="res://.godot/imported/hanging-sign-cup.png-f1f224f1d86465d9889128b14e0da510.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/hanging-sign-cup.png"
-dest_files=["res://.godot/imported/hanging-sign-cup.png-cdd764a7474b8f98b6fbfcc549917581.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/hanging-sign-cup.png"
+dest_files=["res://.godot/imported/hanging-sign-cup.png-f1f224f1d86465d9889128b14e0da510.ctex"]
 
 [params]
 

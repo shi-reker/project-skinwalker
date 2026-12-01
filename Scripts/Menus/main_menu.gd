@@ -9,6 +9,7 @@ extends Control
 @onready var vhs_ambiance: AudioStreamPlayer = $VhsAmbiance
 
 var settings_scene = preload("res://Scenes/Components/Pause Component/options.tscn")
+var credits_scene = preload("res://Scenes/credits.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,7 +44,10 @@ func _on_exit_pressed() -> void:
 
 func _on_credits_pressed() -> void:
 	SoundManager.general_button_sfx()
-	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
+	var credits = credits_scene.instantiate()
+	add_child(credits)
+	var shader_index = get_node("ShaderCanvas").get_index()
+	move_child(credits, shader_index)
 
 func _on_gallery_pressed() -> void:
 	SoundManager.general_button_sfx()

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://daa2yqfwd20r6"
-path="res://.godot/imported/City Prop Tileset update 2.png-1cd839f4d366d22aeb0a031423230082.ctex"
+path="res://.godot/imported/City Prop Tileset update 2.png-d16382fb7830e4faf59d23bba0976338.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/City Prop Tileset update 2.png"
-dest_files=["res://.godot/imported/City Prop Tileset update 2.png-1cd839f4d366d22aeb0a031423230082.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/City Prop Tileset update 2.png"
+dest_files=["res://.godot/imported/City Prop Tileset update 2.png-d16382fb7830e4faf59d23bba0976338.ctex"]
 
 [params]
 

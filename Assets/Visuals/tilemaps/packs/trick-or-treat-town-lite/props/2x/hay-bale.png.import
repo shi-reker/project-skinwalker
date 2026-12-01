@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwsueuu4qw3yi"
-path="res://.godot/imported/hay-bale.png-631911649a92bb44d365a87c10aff682.ctex"
+path="res://.godot/imported/hay-bale.png-30bef3d6570b8fd7a08c56bccc0ee9d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/2x/hay-bale.png"
-dest_files=["res://.godot/imported/hay-bale.png-631911649a92bb44d365a87c10aff682.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/2x/hay-bale.png"
+dest_files=["res://.godot/imported/hay-bale.png-30bef3d6570b8fd7a08c56bccc0ee9d8.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf7wie5m3niol"
-path="res://.godot/imported/spr_tree2.png-202a0310cc32f71fa2b0df401c5b8397.ctex"
+path="res://.godot/imported/spr_tree2.png-409399b16fc36780e2839ca87b37ed00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Vegetation/spr_tree2.png"
-dest_files=["res://.godot/imported/spr_tree2.png-202a0310cc32f71fa2b0df401c5b8397.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Vegetation/spr_tree2.png"
+dest_files=["res://.godot/imported/spr_tree2.png-409399b16fc36780e2839ca87b37ed00.ctex"]
 
 [params]
 

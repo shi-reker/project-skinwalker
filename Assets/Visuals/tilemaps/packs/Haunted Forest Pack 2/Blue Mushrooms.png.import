@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs3nbxtudw2q"
-path="res://.godot/imported/Blue Mushrooms.png-65352d5378f7264a9885a8e5fef09a9b.ctex"
+path="res://.godot/imported/Blue Mushrooms.png-f13823acadad1da6a32459b0c01b3915.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Haunted Forest Pack 2/Blue Mushrooms.png"
-dest_files=["res://.godot/imported/Blue Mushrooms.png-65352d5378f7264a9885a8e5fef09a9b.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Haunted Forest Pack 2/Blue Mushrooms.png"
+dest_files=["res://.godot/imported/Blue Mushrooms.png-f13823acadad1da6a32459b0c01b3915.ctex"]
 
 [params]
 

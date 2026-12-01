@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr637hscgoufe"
-path="res://.godot/imported/picture-cup.png-6401450f51c9982b19b4249f2f3faba2.ctex"
+path="res://.godot/imported/picture-cup.png-30191db406961d60d09709846aa8fc8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/picture-cup.png"
-dest_files=["res://.godot/imported/picture-cup.png-6401450f51c9982b19b4249f2f3faba2.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/picture-cup.png"
+dest_files=["res://.godot/imported/picture-cup.png-30191db406961d60d09709846aa8fc8f.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqwetjdjqibdv"
-path="res://.godot/imported/New Fence.png-2e542fcb4b7c0438d3547f80eb8f73a0.ctex"
+path="res://.godot/imported/New Fence.png-303fb262ba7803cc7c9d6123a850ed59.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/New Fence.png"
-dest_files=["res://.godot/imported/New Fence.png-2e542fcb4b7c0438d3547f80eb8f73a0.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/New Fence.png"
+dest_files=["res://.godot/imported/New Fence.png-303fb262ba7803cc7c9d6123a850ed59.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cn2a02on2ceme"]
 
-[ext_resource type="Texture2D" uid="uid://vel0elk7vb18" path="res://Assets/Visuals/icons/placeholder event button.png" id="1_6201r"]
+[ext_resource type="Texture2D" uid="uid://vel0elk7vb18" path="res://Assets/Visuals/Icons/placeholder event button.png" id="1_6201r"]
 [ext_resource type="Script" uid="uid://c56yfsjqfbupl" path="res://Scripts/Environments/event_button.gd" id="1_ygqqn"]
 [ext_resource type="Resource" uid="uid://nl0y62c0b23m" path="res://Resources/Events/placeholder_event.tres" id="3_j0h80"]
 

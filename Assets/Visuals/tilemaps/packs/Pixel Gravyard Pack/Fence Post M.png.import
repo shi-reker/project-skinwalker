@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bniwuqw5knibw"
-path="res://.godot/imported/Fence Post M.png-fc6ac83b453c1769c3c197ae7ed40fc5.ctex"
+path="res://.godot/imported/Fence Post M.png-9f593b138b6e51fcbf4b93f238eeab33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/Fence Post M.png"
-dest_files=["res://.godot/imported/Fence Post M.png-fc6ac83b453c1769c3c197ae7ed40fc5.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/Fence Post M.png"
+dest_files=["res://.godot/imported/Fence Post M.png-9f593b138b6e51fcbf4b93f238eeab33.ctex"]
 
 [params]
 

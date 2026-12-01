@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj2ujm38a6fx8"
-path="res://.godot/imported/trash-bin-wood.png-6ebb50522a8d2985d0430c43a01eb0f4.ctex"
+path="res://.godot/imported/trash-bin-wood.png-a5a2c7f3e68d9e748640731ba0f3f1df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/trash-bin-wood.png"
-dest_files=["res://.godot/imported/trash-bin-wood.png-6ebb50522a8d2985d0430c43a01eb0f4.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/trash-bin-wood.png"
+dest_files=["res://.godot/imported/trash-bin-wood.png-a5a2c7f3e68d9e748640731ba0f3f1df.ctex"]
 
 [params]
 

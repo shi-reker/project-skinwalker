@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bw4d2cfovjw8v"
-path="res://.godot/imported/03-soldier.png-7fdf4db909a43526c96f4215513b6e17.ctex"
+path="res://.godot/imported/03-soldier.png-1a5944f0b9e27b7cf2249529a332b57b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/03-soldier.png"
-dest_files=["res://.godot/imported/03-soldier.png-7fdf4db909a43526c96f4215513b6e17.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/03-soldier.png"
+dest_files=["res://.godot/imported/03-soldier.png-1a5944f0b9e27b7cf2249529a332b57b.ctex"]
 
 [params]
 

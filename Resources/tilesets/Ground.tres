@@ -1,14 +1,14 @@
 [gd_resource type="TileSet" format=3 uid="uid://6bo850bpk0gs"]
 
-[ext_resource type="Texture2D" uid="uid://ktr6fllcvidg" path="res://Assets/Visuals/tilemaps/City tileset edited.png" id="1_fku4g"]
-[ext_resource type="Texture2D" uid="uid://daa2yqfwd20r6" path="res://Assets/Visuals/tilemaps/City Prop Tileset update 2.png" id="2_3hkhk"]
-[ext_resource type="Texture2D" uid="uid://b0o8bp378ww4n" path="res://Assets/Visuals/tilemaps/packs/kenney_rpgUrbanKit/Tilemap/tilemap_packed.png" id="3_2gli3"]
-[ext_resource type="Texture2D" uid="uid://c0jfov6c3iy7b" path="res://Assets/Visuals/tilemaps/CP_V1.0.4.png" id="4_ejbep"]
-[ext_resource type="Texture2D" uid="uid://bdswiqlqg0bfg" path="res://Assets/Visuals/tilemaps/Freedecorations.png" id="5_ln770"]
-[ext_resource type="Texture2D" uid="uid://d005jsa6fka3p" path="res://Assets/Visuals/tilemaps/packs/cozy-town-free/tiles/1x/town-ground.png" id="6_buwcv"]
-[ext_resource type="Texture2D" uid="uid://b4linhx70v0kp" path="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/nature/1x/bush.png" id="7_64l4o"]
-[ext_resource type="Texture2D" uid="uid://b6g33t3pl2tkq" path="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/nature/1x/wildflowers.png" id="8_12wu2"]
-[ext_resource type="Texture2D" uid="uid://bppy34rbcbigv" path="res://Assets/Visuals/tilemaps/Cemetery Tile map.png" id="9_g20cv"]
+[ext_resource type="Texture2D" uid="uid://ktr6fllcvidg" path="res://Assets/Visuals/Tilemaps/City tileset edited.png" id="1_fku4g"]
+[ext_resource type="Texture2D" uid="uid://daa2yqfwd20r6" path="res://Assets/Visuals/Tilemaps/City Prop Tileset update 2.png" id="2_3hkhk"]
+[ext_resource type="Texture2D" uid="uid://b0o8bp378ww4n" path="res://Assets/Visuals/Tilemaps/packs/kenney_rpgUrbanKit/Tilemap/tilemap_packed.png" id="3_2gli3"]
+[ext_resource type="Texture2D" uid="uid://c0jfov6c3iy7b" path="res://Assets/Visuals/Tilemaps/CP_V1.0.4.png" id="4_ejbep"]
+[ext_resource type="Texture2D" uid="uid://bdswiqlqg0bfg" path="res://Assets/Visuals/Tilemaps/Freedecorations.png" id="5_ln770"]
+[ext_resource type="Texture2D" uid="uid://d005jsa6fka3p" path="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/tiles/1x/town-ground.png" id="6_buwcv"]
+[ext_resource type="Texture2D" uid="uid://b4linhx70v0kp" path="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/nature/1x/bush.png" id="7_64l4o"]
+[ext_resource type="Texture2D" uid="uid://b6g33t3pl2tkq" path="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/nature/1x/wildflowers.png" id="8_12wu2"]
+[ext_resource type="Texture2D" uid="uid://bppy34rbcbigv" path="res://Assets/Visuals/Tilemaps/Cemetery Tile map.png" id="9_g20cv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8tep7"]
 texture = ExtResource("1_fku4g")

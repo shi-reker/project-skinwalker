@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6wsou8ornrgo"
-path="res://.godot/imported/scarecrow.png-f82d0a560006b3674dc92d0f18f695fd.ctex"
+path="res://.godot/imported/scarecrow.png-63ff1cbf3cc445c4dc0d55a09db9b6b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/2x/scarecrow.png"
-dest_files=["res://.godot/imported/scarecrow.png-f82d0a560006b3674dc92d0f18f695fd.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/2x/scarecrow.png"
+dest_files=["res://.godot/imported/scarecrow.png-63ff1cbf3cc445c4dc0d55a09db9b6b6.ctex"]
 
 [params]
 

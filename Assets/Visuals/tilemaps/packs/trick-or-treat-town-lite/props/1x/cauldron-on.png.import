@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmu5wr73am57u"
-path="res://.godot/imported/cauldron-on.png-ecefe70d02cd81b6ac2d7c6c39717cc2.ctex"
+path="res://.godot/imported/cauldron-on.png-fe38d295864ade177f12133dac4500be.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/cauldron-on.png"
-dest_files=["res://.godot/imported/cauldron-on.png-ecefe70d02cd81b6ac2d7c6c39717cc2.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/cauldron-on.png"
+dest_files=["res://.godot/imported/cauldron-on.png-fe38d295864ade177f12133dac4500be.ctex"]
 
 [params]
 

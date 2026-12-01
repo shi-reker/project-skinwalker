@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cniuuuc6pm25x"
-path="res://.godot/imported/coffee-table.png-1fc6c28f12d62e4481e14ebf2205255e.ctex"
+path="res://.godot/imported/coffee-table.png-fd0cbd12c04d54ea5066b3a4feb5fdbb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/coffee-table.png"
-dest_files=["res://.godot/imported/coffee-table.png-1fc6c28f12d62e4481e14ebf2205255e.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/coffee-table.png"
+dest_files=["res://.godot/imported/coffee-table.png-fd0cbd12c04d54ea5066b3a4feb5fdbb.ctex"]
 
 [params]
 

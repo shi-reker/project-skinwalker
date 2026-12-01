@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cp3xw6evfp2bt" path="res://Scenes/Environments/pet.gd" id="1_tty3n"]
 [ext_resource type="Script" uid="uid://drtrxby0qypyv" path="res://Scripts/Resources/movement_definition.gd" id="2_5i7fv"]
-[ext_resource type="Texture2D" uid="uid://c2w8ta51b8sua" path="res://Assets/Visuals/sprites/NPCs/Cat by Papoy Core/CAT 2.png" id="2_hyhgn"]
 [ext_resource type="Script" uid="uid://rs6wieni7cgk" path="res://Scripts/Components/animation_component.gd" id="3_5i7fv"]
-[ext_resource type="Texture2D" uid="uid://bw1kojse41h6d" path="res://Assets/Visuals/sprites/NPCs/new cat/tiny cat_spritesheet_creme 00.png" id="3_ihll7"]
+[ext_resource type="Texture2D" uid="uid://bw1kojse41h6d" path="res://Assets/Visuals/Sprites/NPCs/Cat/tiny cat_spritesheet_creme 00.png" id="3_ihll7"]
 [ext_resource type="PackedScene" uid="uid://cpywotousrmdy" path="res://Scenes/Components/movement_component.tscn" id="4_ihll7"]
 [ext_resource type="PackedScene" uid="uid://c82j75d07l2o5" path="res://Scenes/Components/interactable_component.tscn" id="5_jqplc"]
 [ext_resource type="Script" uid="uid://brqbs6tvkh17f" path="res://Scripts/Components/follow_component.gd" id="6_follow"]
@@ -65,60 +64,63 @@ region = Rect2(16, 96, 16, 16)
 atlas = ExtResource("3_ihll7")
 region = Rect2(0, 96, 16, 16)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5i7fv"]
+load_path = "res://.godot/imported/CAT 2.png-d7197366c2c45701a0be9beca52d142c.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_lm111"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(0, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2aawu"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(32, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4u3vr"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(64, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8mc2l"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(96, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dt7ax"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(128, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_suflj"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(160, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ggiv8"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(192, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_is8cx"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(224, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5i7fv"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(256, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ihll7"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(288, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jqplc"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(320, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uyrmg"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(352, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jfwxj"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(384, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ex0u0"]
-atlas = ExtResource("2_hyhgn")
+atlas = SubResource("CompressedTexture2D_5i7fv")
 region = Rect2(416, 0, 32, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7rx8b"]

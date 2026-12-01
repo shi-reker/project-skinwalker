@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e543ejqew0ls"
-path="res://.godot/imported/pixel graveyard.png-3ea158405e4974d1d39c4bb91cee6db2.ctex"
+path="res://.godot/imported/pixel graveyard.png-f9c05e2d069ae240e97ed0874906492e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/pixel graveyard.png"
-dest_files=["res://.godot/imported/pixel graveyard.png-3ea158405e4974d1d39c4bb91cee6db2.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/pixel graveyard.png"
+dest_files=["res://.godot/imported/pixel graveyard.png-f9c05e2d069ae240e97ed0874906492e.ctex"]
 
 [params]
 

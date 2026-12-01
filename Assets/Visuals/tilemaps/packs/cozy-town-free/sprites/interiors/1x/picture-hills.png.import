@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t2dcyyl1ybie"
-path="res://.godot/imported/picture-hills.png-96c4ed2dafe37253c7c42f1083d146c4.ctex"
+path="res://.godot/imported/picture-hills.png-688ebdb58ee94f2c0a9fa14b65d6cecc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/interiors/1x/picture-hills.png"
-dest_files=["res://.godot/imported/picture-hills.png-96c4ed2dafe37253c7c42f1083d146c4.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/interiors/1x/picture-hills.png"
+dest_files=["res://.godot/imported/picture-hills.png-688ebdb58ee94f2c0a9fa14b65d6cecc.ctex"]
 
 [params]
 

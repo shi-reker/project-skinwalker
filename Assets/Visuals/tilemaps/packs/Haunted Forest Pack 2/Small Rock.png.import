@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://87wtp8ewyrxw"
-path="res://.godot/imported/Small Rock.png-57a4bd2cabe4d024359230266d7d73ec.ctex"
+path="res://.godot/imported/Small Rock.png-0084ee9bb02e836cca0613b89a0e81b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Haunted Forest Pack 2/Small Rock.png"
-dest_files=["res://.godot/imported/Small Rock.png-57a4bd2cabe4d024359230266d7d73ec.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Haunted Forest Pack 2/Small Rock.png"
+dest_files=["res://.godot/imported/Small Rock.png-0084ee9bb02e836cca0613b89a0e81b4.ctex"]
 
 [params]
 

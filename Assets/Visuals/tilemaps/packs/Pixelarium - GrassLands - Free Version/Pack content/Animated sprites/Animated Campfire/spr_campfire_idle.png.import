@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s47deb8deow2"
-path="res://.godot/imported/spr_campfire_idle.png-5956f6e2306bf0c64a1a9c81b5f580ff.ctex"
+path="res://.godot/imported/spr_campfire_idle.png-85572cb37c0b29c6b79b8df18703e27a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Campfire/spr_campfire_idle.png"
-dest_files=["res://.godot/imported/spr_campfire_idle.png-5956f6e2306bf0c64a1a9c81b5f580ff.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Campfire/spr_campfire_idle.png"
+dest_files=["res://.godot/imported/spr_campfire_idle.png-85572cb37c0b29c6b79b8df18703e27a.ctex"]
 
 [params]
 

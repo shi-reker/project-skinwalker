@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2el12ogoqclv" path="res://Scripts/Menus/pointer.gd" id="1_eoonh"]
 [ext_resource type="Texture2D" uid="uid://p0mxyv4o0nlf" path="res://Assets/UI/Map Legend Icons 2 by spoicat.itch.io/Map Legend Icons 2/Icons/Blank.png" id="2_hkr6o"]
-[ext_resource type="Texture2D" uid="uid://b2nem6yy15557" path="res://icon.svg" id="3_eoonh"]
+[ext_resource type="Texture2D" uid="uid://b2nem6yy15557" path="res://Assets/Visuals/Icons/icon.svg" id="3_eoonh"]
 
 [node name="Pointer" type="Control" unique_id=845883254 node_paths=PackedStringArray("pointerTex")]
 custom_maximum_size = Vector2(1, 1)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yxwfl7moyfak"
-path="res://.godot/imported/spr_crate1.png-2943c10327b2e422b332da29254d398a.ctex"
+path="res://.godot/imported/spr_crate1.png-700dc379e57e0094ada24f48288f7646.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Barrels and crates/spr_crate1.png"
-dest_files=["res://.godot/imported/spr_crate1.png-2943c10327b2e422b332da29254d398a.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Sprites/Objects and buildings/Barrels and crates/spr_crate1.png"
+dest_files=["res://.godot/imported/spr_crate1.png-700dc379e57e0094ada24f48288f7646.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdrfuku3g7adl"
-path="res://.godot/imported/spr_ocean_wave_side_left_intersection.png-8ed016645cefa295c5100817ec1e314a.ctex"
+path="res://.godot/imported/spr_ocean_wave_side_left_intersection.png-ab2695d6baed4181a2174717466dd1a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Ocean Water TIle/spr_ocean_wave_side_left_intersection.png"
-dest_files=["res://.godot/imported/spr_ocean_wave_side_left_intersection.png-8ed016645cefa295c5100817ec1e314a.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Ocean Water TIle/spr_ocean_wave_side_left_intersection.png"
+dest_files=["res://.godot/imported/spr_ocean_wave_side_left_intersection.png-ab2695d6baed4181a2174717466dd1a8.ctex"]
 
 [params]
 

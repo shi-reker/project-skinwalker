@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://dn68nr4l5c0e2" path="res://Resources/NPCs/innocent_idiot_movement.tres" id="2_a8u7n"]
 [ext_resource type="SpriteFrames" uid="uid://cie5d4fcyedi8" path="res://Resources/NPCs/innocent_idiot_animations.tres" id="3_6y6rg"]
 [ext_resource type="Script" uid="uid://cp37fayu15pxh" path="res://Scripts/Resources/npc_definition.gd" id="3_a8u7n"]
-[ext_resource type="Texture2D" uid="uid://dbbfvbsql3s6q" path="res://Assets/Visuals/sprites/NPCs/npc4 d.png" id="6_a8u7n"]
+[ext_resource type="Texture2D" uid="uid://dbbfvbsql3s6q" path="res://Assets/Visuals/Sprites/NPCs/individual 16x16/npc4 d.png" id="6_a8u7n"]
 
 [resource]
 script = ExtResource("3_a8u7n")

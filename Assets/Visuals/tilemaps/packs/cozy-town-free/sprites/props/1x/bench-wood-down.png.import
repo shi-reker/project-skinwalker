@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6hbpytf88ejx"
-path="res://.godot/imported/bench-wood-down.png-ad8765592dff175872c6d47b34b9acef.ctex"
+path="res://.godot/imported/bench-wood-down.png-f343f8679ab84f6400e843cc356065db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/bench-wood-down.png"
-dest_files=["res://.godot/imported/bench-wood-down.png-ad8765592dff175872c6d47b34b9acef.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/bench-wood-down.png"
+dest_files=["res://.godot/imported/bench-wood-down.png-f343f8679ab84f6400e843cc356065db.ctex"]
 
 [params]
 

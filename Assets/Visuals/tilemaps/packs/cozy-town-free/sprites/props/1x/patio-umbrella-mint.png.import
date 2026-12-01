@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcovu40abidny"
-path="res://.godot/imported/patio-umbrella-mint.png-ed910167c9a3bbabe5c0ba37450a3d57.ctex"
+path="res://.godot/imported/patio-umbrella-mint.png-a1d1abf583c68a88005558a072adaccc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/props/1x/patio-umbrella-mint.png"
-dest_files=["res://.godot/imported/patio-umbrella-mint.png-ed910167c9a3bbabe5c0ba37450a3d57.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/props/1x/patio-umbrella-mint.png"
+dest_files=["res://.godot/imported/patio-umbrella-mint.png-a1d1abf583c68a88005558a072adaccc.ctex"]
 
 [params]
 

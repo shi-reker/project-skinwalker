@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6g33t3pl2tkq"
-path="res://.godot/imported/wildflowers.png-329ad3af3049665a81be5bc53b1e3b35.ctex"
+path="res://.godot/imported/wildflowers.png-7b3ac0792db2ea98a608ad1f9118569f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/nature/1x/wildflowers.png"
-dest_files=["res://.godot/imported/wildflowers.png-329ad3af3049665a81be5bc53b1e3b35.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/nature/1x/wildflowers.png"
+dest_files=["res://.godot/imported/wildflowers.png-7b3ac0792db2ea98a608ad1f9118569f.ctex"]
 
 [params]
 

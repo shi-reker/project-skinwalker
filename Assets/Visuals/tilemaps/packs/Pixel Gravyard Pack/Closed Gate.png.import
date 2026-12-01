@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ude0nb7kokb2"
-path="res://.godot/imported/Closed Gate.png-0cb424fd3fa1d04bf05cf86e5b33dd40.ctex"
+path="res://.godot/imported/Closed Gate.png-bb8b4a57c7e0670290026182ab1fb395.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/Pixel Gravyard Pack/Closed Gate.png"
-dest_files=["res://.godot/imported/Closed Gate.png-0cb424fd3fa1d04bf05cf86e5b33dd40.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/Pixel Gravyard Pack/Closed Gate.png"
+dest_files=["res://.godot/imported/Closed Gate.png-bb8b4a57c7e0670290026182ab1fb395.ctex"]
 
 [params]
 

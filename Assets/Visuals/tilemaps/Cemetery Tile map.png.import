@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bppy34rbcbigv"
-path="res://.godot/imported/Cemetery Tile map.png-d09abd0f72ea58801f3f5363c5338b4a.ctex"
+path="res://.godot/imported/Cemetery Tile map.png-8a571b26eef19c98569ad16c56b532d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/Cemetery Tile map.png"
-dest_files=["res://.godot/imported/Cemetery Tile map.png-d09abd0f72ea58801f3f5363c5338b4a.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/Cemetery Tile map.png"
+dest_files=["res://.godot/imported/Cemetery Tile map.png-8a571b26eef19c98569ad16c56b532d7.ctex"]
 
 [params]
 

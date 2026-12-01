@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7hdfjf5spyci"
-path="res://.godot/imported/00-guide.png-e7f3ded0c43ee049c978bdab0782adbf.ctex"
+path="res://.godot/imported/00-guide.png-463d93b2adfef87c7c37fd7de94fa2d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/00-guide.png"
-dest_files=["res://.godot/imported/00-guide.png-e7f3ded0c43ee049c978bdab0782adbf.ctex"]
+source_file="res://Assets/Visuals/Tilemaps/packs/16x16-RPG-characters/16x16-RPG-characters/sprites/old-style/00-guide.png"
+dest_files=["res://.godot/imported/00-guide.png-463d93b2adfef87c7c37fd7de94fa2d6.ctex"]
 
 [params]
 
