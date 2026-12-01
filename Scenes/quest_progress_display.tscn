@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://cvjr1x5o0ugln" path="res://Scripts/Menus/quest_progress_display.gd" id="1_410n8"]
 [ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="2_wljny"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ea50s"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 7
+border_width_right = 7
+
 [sub_resource type="LabelSettings" id="LabelSettings_1eudv"]
 font = ExtResource("2_wljny")
 font_size = 22
@@ -11,16 +16,51 @@ font_size = 22
 font = ExtResource("2_wljny")
 font_size = 22
 
-[node name="Quest" type="HFlowContainer" unique_id=826780464 node_paths=PackedStringArray("quest_details", "quest_progress")]
-anchors_preset = -1
+[node name="Quest" type="Control" unique_id=1142364576 node_paths=PackedStringArray("quest_details", "quest_progress")]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1520.0
+offset_bottom = -1030.0
 grow_horizontal = 2
-size_flags_vertical = 8
+grow_vertical = 2
+size_flags_horizontal = 3
 script = ExtResource("1_410n8")
-quest_details = NodePath("Label")
-quest_progress = NodePath("Label2")
+quest_details = NodePath("MarginContainer/HBoxContainer/MarginContainer/Label")
+quest_progress = NodePath("MarginContainer/HBoxContainer/MarginContainer2/Label2")
 
-[node name="Label" type="Label" parent="." unique_id=1562885061]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1970112131]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1468662116]
+custom_minimum_size = Vector2(0, 5)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ea50s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1408869031]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=335406794]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 13
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=1562885061]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -28,7 +68,12 @@ text = "complete this quest!"
 label_settings = SubResource("LabelSettings_1eudv")
 autowrap_mode = 2
 
-[node name="Label2" type="Label" parent="." unique_id=1113751695]
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=243954894]
+layout_mode = 2
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 13
+
+[node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer2" unique_id=1113751695]
 layout_mode = 2
 text = "0/1"
 label_settings = SubResource("LabelSettings_0v6s5")

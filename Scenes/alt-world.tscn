@@ -1295,10 +1295,10 @@ grow_vertical = 2
 
 [node name="QuestsDisplay" parent="Overlays/HUD" unique_id=2563716 instance=ExtResource("39_la76y")]
 layout_mode = 1
-offset_left = -1910.0
-offset_top = -2.0
-offset_right = -1510.0
-offset_bottom = 398.0
+offset_left = -1869.0
+offset_top = 23.0
+offset_right = -1469.0
+offset_bottom = 423.0
 
 [node name="DialogueBox" parent="Overlays/HUD" unique_id=942182066 instance=ExtResource("29_jp7ex")]
 visible = false
