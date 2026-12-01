@@ -7,35 +7,43 @@ uniform vec2 hole_position = vec2(0.5, 0.5);
 uniform float hole_radius = 150.0;
 uniform float edge_softness = 40.0;
 
-// Brightness compensation
 uniform float brightness_boost : hint_range(0.0, 5.0) = 1.5;
 
 void fragment() {
     vec4 tex = texture(TEXTURE, UV);
 
-    vec2 screen_size = 1.0 / SCREEN_PIXEL_SIZE;
-    float dist = distance(
-        (SCREEN_UV - hole_position) * screen_size,
-        vec2(0.0)
-    );
+    if (darkness <= 0.0) {
+        COLOR = tex;
+    } else {
+        vec2 screen_size = 1.0 / SCREEN_PIXEL_SIZE;
 
-    float mask = smoothstep(
-        hole_radius - edge_softness,
-        hole_radius,
-        dist
-    );
+        float dist = distance(
+            (SCREEN_UV - hole_position) * screen_size,
+            vec2(0.0)
+        );
 
-    float final_darkness = darkness * mask;
+        float mask = smoothstep(
+            hole_radius - edge_softness,
+            hole_radius,
+            dist
+        );
 
-    vec3 final_color = mix(
-        tex.rgb,
-        darkness_color.rgb,
-        final_darkness
-    );
+        float final_darkness = darkness * mask;
 
-    // Compensate for the dark WorldEnvironment adjustments.
-    final_color *= brightness_boost;
-    final_color = clamp(final_color, vec3(0.0), vec3(1.0));
+        vec3 darkened_color = mix(
+            tex.rgb,
+            darkness_color.rgb,
+            final_darkness
+        );
 
-    COLOR = vec4(final_color, tex.a);
+        vec3 compensated_color = darkened_color * brightness_boost;
+
+        vec3 final_color = mix(
+            tex.rgb,
+            compensated_color,
+            final_darkness
+        );
+
+        COLOR = vec4(clamp(final_color, 0.0, 1.0), tex.a);
+    }
 }
