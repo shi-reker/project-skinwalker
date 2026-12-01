@@ -2,24 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bg8n3qmuodx6e" path="res://Scripts/Components/dialogue_box.gd" id="1_10vpv"]
 [ext_resource type="Texture2D" uid="uid://db2yhk6hlwwci" path="res://Assets/Visuals/placeholder dialogue box.png" id="1_c26mk"]
-[ext_resource type="Texture2D" uid="uid://d2flcaaeyhw2j" path="res://Assets/Visuals/placeholder speaker box.png" id="3_ixl7y"]
+[ext_resource type="StyleBox" uid="uid://c3xag61ha6c0" path="res://Resources/Dialogues/dialogue_box.tres" id="2_c26mk"]
+[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="3_e04lf"]
 [ext_resource type="Script" uid="uid://chaqxec2doc0p" path="res://Scripts/Components/dialogue_choice.gd" id="4_ixl7y"]
 
-[sub_resource type="SystemFont" id="SystemFont_7fydb"]
-subpixel_positioning = 0
-
-[sub_resource type="LabelSettings" id="LabelSettings_5f28e"]
-font = SubResource("SystemFont_7fydb")
-font_size = 38
-
-[sub_resource type="SystemFont" id="SystemFont_ybkmv"]
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_frki8"]
-font = SubResource("SystemFont_ybkmv")
-font_size = 36
+font = ExtResource("3_e04lf")
+font_size = 60
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_wj5hs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5f28e"]
+font = ExtResource("3_e04lf")
+font_size = 50
 
 [sub_resource type="SystemFont" id="SystemFont_spbju"]
 subpixel_positioning = 0
@@ -40,45 +37,65 @@ texture_normal = ExtResource("1_c26mk")
 texture_pressed = ExtResource("1_c26mk")
 texture_hover = ExtResource("1_c26mk")
 script = ExtResource("1_10vpv")
-speakerBox = NodePath("Speaker")
-speakerText = NodePath("Speaker/SpeakerLabel")
-text = NodePath("DialogueText")
+speakerBox = NodePath("SpeakerContainer")
+speakerText = NodePath("SpeakerContainer/MarginContainer/SpeakerLabel")
+text = NodePath("DialogueContainer/MarginContainer/DialogueText")
 c1 = NodePath("Choices/Choice1")
 c2 = NodePath("Choices/Choice2")
 c3 = NodePath("Choices/Choice3")
 c4 = NodePath("Choices/Choice4")
 
-[node name="Speaker" type="TextureRect" parent="." unique_id=313994559]
-visible = false
-layout_mode = 1
-offset_left = 53.0
-offset_top = -56.0
-offset_right = 469.0
-offset_bottom = 24.0
-offset_transform_position = Vector2(32, -34)
-texture = ExtResource("3_ixl7y")
-
-[node name="SpeakerLabel" type="Label" parent="Speaker" unique_id=1354930923]
-custom_maximum_size = Vector2(391, 54)
+[node name="DialogueContainer" type="MarginContainer" parent="." unique_id=2035431577]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-label_settings = SubResource("LabelSettings_5f28e")
-vertical_alignment = 1
 
-[node name="DialogueText" type="Label" parent="." unique_id=1574403242]
+[node name="Panel" type="Panel" parent="DialogueContainer" unique_id=126773779]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_c26mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueContainer" unique_id=880855223]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 78
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="DialogueText" type="Label" parent="DialogueContainer/MarginContainer" unique_id=1574403242]
 custom_maximum_size = Vector2(1680, 230)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
+size_flags_vertical = 1
 label_settings = SubResource("LabelSettings_frki8")
 autowrap_mode = 3
+
+[node name="SpeakerContainer" type="MarginContainer" parent="." unique_id=1257383552]
+visible = false
+layout_mode = 0
+offset_left = 71.0
+offset_top = -45.0
+offset_right = 488.0
+offset_bottom = 44.0
+
+[node name="Panel" type="Panel" parent="SpeakerContainer" unique_id=2120711410]
+layout_mode = 2
+theme = SubResource("Theme_wj5hs")
+theme_override_styles/panel = ExtResource("2_c26mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="SpeakerContainer" unique_id=1432131323]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 15
+
+[node name="SpeakerLabel" type="Label" parent="SpeakerContainer/MarginContainer" unique_id=1354930923]
+custom_maximum_size = Vector2(391, 54)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_5f28e")
+vertical_alignment = 1
 
 [node name="Choices" type="VBoxContainer" parent="." unique_id=2143556930]
 layout_mode = 1
@@ -88,30 +105,42 @@ anchor_top = -0.1
 anchor_right = 0.98
 anchor_bottom = -0.1
 offset_left = -250.0
-offset_top = -204.0
+offset_top = -416.2
+offset_bottom = -41.199997
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 10
+theme_override_constants/separation = 105
 alignment = 2
 
 [node name="Choice1" type="TextureButton" parent="Choices" unique_id=964767401 node_paths=PackedStringArray("text")]
 visible = false
 layout_mode = 2
 offset_transform_position = Vector2(32, -34)
-texture_normal = ExtResource("3_ixl7y")
-texture_pressed = ExtResource("3_ixl7y")
-texture_hover = ExtResource("3_ixl7y")
 script = ExtResource("4_ixl7y")
-text = NodePath("ChoiceText")
+text = NodePath("MarginContainer/MarginContainer/ChoiceText")
 
-[node name="ChoiceText" type="Label" parent="Choices/Choice1" unique_id=668204566]
-custom_maximum_size = Vector2(391, 54)
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice1" unique_id=1259068325]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Choices/Choice1/MarginContainer" unique_id=1561943358]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_c26mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice1/MarginContainer" unique_id=807863776]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="ChoiceText" type="Label" parent="Choices/Choice1/MarginContainer/MarginContainer" unique_id=668204566]
+custom_maximum_size = Vector2(391, 54)
+layout_mode = 2
 label_settings = SubResource("LabelSettings_yfaqm")
 vertical_alignment = 1
 
@@ -119,20 +148,31 @@ vertical_alignment = 1
 visible = false
 layout_mode = 2
 offset_transform_position = Vector2(32, -34)
-texture_normal = ExtResource("3_ixl7y")
-texture_pressed = ExtResource("3_ixl7y")
-texture_hover = ExtResource("3_ixl7y")
 script = ExtResource("4_ixl7y")
-text = NodePath("ChoiceText")
+text = NodePath("MarginContainer/MarginContainer/ChoiceText")
 
-[node name="ChoiceText" type="Label" parent="Choices/Choice2" unique_id=737874858]
-custom_maximum_size = Vector2(391, 54)
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice2" unique_id=1602740241]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Choices/Choice2/MarginContainer" unique_id=1524267138]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_c26mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice2/MarginContainer" unique_id=1595673406]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="ChoiceText" type="Label" parent="Choices/Choice2/MarginContainer/MarginContainer" unique_id=824833709]
+custom_maximum_size = Vector2(391, 54)
+layout_mode = 2
 label_settings = SubResource("LabelSettings_yfaqm")
 vertical_alignment = 1
 
@@ -140,20 +180,31 @@ vertical_alignment = 1
 visible = false
 layout_mode = 2
 offset_transform_position = Vector2(32, -34)
-texture_normal = ExtResource("3_ixl7y")
-texture_pressed = ExtResource("3_ixl7y")
-texture_hover = ExtResource("3_ixl7y")
 script = ExtResource("4_ixl7y")
-text = NodePath("ChoiceText")
+text = NodePath("MarginContainer/MarginContainer/ChoiceText")
 
-[node name="ChoiceText" type="Label" parent="Choices/Choice3" unique_id=470461363]
-custom_maximum_size = Vector2(391, 54)
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice3" unique_id=742776557]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Choices/Choice3/MarginContainer" unique_id=1027578674]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_c26mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice3/MarginContainer" unique_id=1406980918]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="ChoiceText" type="Label" parent="Choices/Choice3/MarginContainer/MarginContainer" unique_id=615684593]
+custom_maximum_size = Vector2(391, 54)
+layout_mode = 2
 label_settings = SubResource("LabelSettings_yfaqm")
 vertical_alignment = 1
 
@@ -161,20 +212,31 @@ vertical_alignment = 1
 visible = false
 layout_mode = 2
 offset_transform_position = Vector2(32, -34)
-texture_normal = ExtResource("3_ixl7y")
-texture_pressed = ExtResource("3_ixl7y")
-texture_hover = ExtResource("3_ixl7y")
 script = ExtResource("4_ixl7y")
-text = NodePath("ChoiceText")
+text = NodePath("MarginContainer/MarginContainer/ChoiceText")
 
-[node name="ChoiceText" type="Label" parent="Choices/Choice4" unique_id=245839282]
-custom_maximum_size = Vector2(391, 54)
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice4" unique_id=5154222]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Choices/Choice4/MarginContainer" unique_id=245325655]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_c26mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Choices/Choice4/MarginContainer" unique_id=512997433]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="ChoiceText" type="Label" parent="Choices/Choice4/MarginContainer/MarginContainer" unique_id=190330217]
+custom_maximum_size = Vector2(391, 54)
+layout_mode = 2
 label_settings = SubResource("LabelSettings_yfaqm")
 vertical_alignment = 1
 

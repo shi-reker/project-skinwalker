@@ -1,7 +1,7 @@
 extends TextureButton
 class_name DialogueBox
 
-@export var speakerBox:TextureRect
+@export var speakerBox:MarginContainer
 @export var speakerText:Label
 @export var text:Label
 @export var c1:DialogueChoice
