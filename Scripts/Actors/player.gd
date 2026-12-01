@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 func set_interaction_available(available: bool, position: Vector2 = global_position) -> void:
 	can_interact = available
 	interact_pop_up.visible = available
-	interact_pop_up.global_position = position
+	#interact_pop_up.global_position = position
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://dhyhtxur58sse" path="res://Scripts/Menus/quests_display.gd" id="1_rf0si"]
 [ext_resource type="PackedScene" uid="uid://g77uxggti7hd" path="res://Scenes/quest_progress_display.tscn" id="2_jkj3m"]
 [ext_resource type="StyleBox" uid="uid://c3xag61ha6c0" path="res://Resources/Dialogues/dialogue_box.tres" id="3_1ac8q"]
-[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="4_20brn"]
+[ext_resource type="FontFile" uid="uid://dtyf883cvkg20" path="res://Fonts/HomeVideo-Regular.ttf" id="4_1ac8q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ac8q"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wj5hs"]
-font = ExtResource("4_20brn")
-font_size = 27
+font = ExtResource("4_1ac8q")
+font_size = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wj5hs"]
 bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
@@ -54,6 +54,7 @@ theme_override_styles/panel = ExtResource("3_1ac8q")
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer2" unique_id=1894744158]
 layout_mode = 2
 theme_override_constants/margin_top = 7
+theme_override_constants/margin_bottom = 6
 
 [node name="Label" type="Label" parent="MarginContainer2/MarginContainer" unique_id=285861960]
 layout_mode = 2

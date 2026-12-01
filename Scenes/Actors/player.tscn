@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://cf1avgvjf0ek1" path="res://Assets/VFX/Blood/B003.png" id="15_cc0yx"]
 [ext_resource type="Texture2D" uid="uid://b72elwsbsy7rl" path="res://Assets/VFX/Blood/B002.png" id="16_j4j5f"]
 [ext_resource type="Texture2D" uid="uid://fbnv7eflxp7d" path="res://Assets/VFX/Blood/B001.png" id="17_3a2fq"]
+[ext_resource type="FontFile" uid="uid://dtyf883cvkg20" path="res://Fonts/HomeVideo-Regular.ttf" id="19_grr5g"]
+[ext_resource type="Texture2D" uid="uid://ctiaextuy2ghd" path="res://Assets/UI/Keyboard/Keyboard/Letters/L. Key 5.png" id="20_u751f"]
 
 [sub_resource type="Gradient" id="Gradient_sfcrp"]
 offsets = PackedFloat32Array(0.15465465, 0.34384385, 0.7012012)
@@ -345,6 +347,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hoiu"]
 size = Vector2(9, 6)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7veuk"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_wj5hs"]
+font = ExtResource("19_grr5g")
+font_size = 7
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 60.0
 
@@ -419,13 +432,28 @@ shape = SubResource("RectangleShape2D_4hoiu")
 layout_mode = 3
 anchors_preset = 0
 
-[node name="Label" type="Label" parent="InteractPopUp" unique_id=1591524042]
+[node name="Panel" type="Panel" parent="InteractPopUp" unique_id=1968922788]
 layout_mode = 0
-offset_left = -37.0
-offset_top = -32.0
-offset_right = 57.0
-offset_bottom = -8.0
-text = "E: Interact"
+offset_left = -21.0
+offset_top = -24.0
+offset_right = 23.0
+offset_bottom = -14.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7veuk")
+
+[node name="Label" type="Label" parent="InteractPopUp" unique_id=1591524042]
+z_index = 1
+layout_mode = 0
+offset_left = -12.0
+offset_top = -23.0
+offset_right = 22.0
+offset_bottom = -15.0
+text = "Interact"
+label_settings = SubResource("LabelSettings_wj5hs")
+
+[node name="Sprite2D" type="Sprite2D" parent="InteractPopUp" unique_id=736925327]
+position = Vector2(-16, -19)
+scale = Vector2(0.49999997, 0.49999997)
+texture = ExtResource("20_u751f")
 
 [node name="DetectArea" type="Area2D" parent="." unique_id=370194297]
 collision_layer = 4
@@ -439,6 +467,7 @@ collision_layer = 4
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCDetectZone" unique_id=1628302002]
+position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_l0xjo")
 debug_color = Color(0.92482716, 0.06767778, 0.65130615, 0.41960785)
 

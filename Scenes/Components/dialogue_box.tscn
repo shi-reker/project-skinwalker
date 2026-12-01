@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://bg8n3qmuodx6e" path="res://Scripts/Components/dialogue_box.gd" id="1_10vpv"]
 [ext_resource type="Texture2D" uid="uid://db2yhk6hlwwci" path="res://Assets/Visuals/placeholder dialogue box.png" id="1_c26mk"]
 [ext_resource type="StyleBox" uid="uid://c3xag61ha6c0" path="res://Resources/Dialogues/dialogue_box.tres" id="2_c26mk"]
-[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="3_e04lf"]
+[ext_resource type="FontFile" uid="uid://dtyf883cvkg20" path="res://Fonts/HomeVideo-Regular.ttf" id="4_e04lf"]
 [ext_resource type="Script" uid="uid://chaqxec2doc0p" path="res://Scripts/Components/dialogue_choice.gd" id="4_ixl7y"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_frki8"]
-font = ExtResource("3_e04lf")
+font = ExtResource("4_e04lf")
 font_size = 60
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
@@ -15,14 +15,11 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="Theme" id="Theme_wj5hs"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5f28e"]
-font = ExtResource("3_e04lf")
+font = ExtResource("4_e04lf")
 font_size = 50
 
-[sub_resource type="SystemFont" id="SystemFont_spbju"]
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_yfaqm"]
-font = SubResource("SystemFont_spbju")
+font = ExtResource("4_e04lf")
 font_size = 38
 
 [node name="DialogueBox" type="TextureButton" unique_id=1390935538 node_paths=PackedStringArray("speakerBox", "speakerText", "text", "c1", "c2", "c3", "c4")]
@@ -72,7 +69,6 @@ label_settings = SubResource("LabelSettings_frki8")
 autowrap_mode = 3
 
 [node name="SpeakerContainer" type="MarginContainer" parent="." unique_id=1257383552]
-visible = false
 layout_mode = 0
 offset_left = 71.0
 offset_top = -45.0
