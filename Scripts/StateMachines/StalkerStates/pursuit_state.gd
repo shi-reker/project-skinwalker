@@ -60,7 +60,7 @@ func update_state(delta: float) -> void:
 	if stalker == null or stalker.movement_component == null:
 		return
 
-	_update_debug(delta)
+	#_update_debug(delta)
 
 	# Case 1: Player is currently visible.
 	if has_target:
@@ -151,30 +151,30 @@ func lose_target() -> void:
 # Debugging
 # =========================================================
 
-func _update_debug(delta: float) -> void:
-	_debug_elapsed += delta
-
-	if _debug_elapsed < 1.0:
-		return
-
-	_debug_elapsed = 0.0
-
-	if stalker_manager.debug_label != null:
-		stalker_manager.debug_label.text = (
-			"Pursuit\nDistance: %.1f" %
-			stalker.global_position.distance_to(
-				stalker.last_known_position
-			)
-		)
-
-	if has_target:
-		print_debug(
-			"[PursuitState] Following visible player; distance=",
-			stalker.global_position.distance_to(stalker.target.global_position)
-		)
-	elif has_last_known_position:
-		print_debug(
-			"[PursuitState] Following last-known position; distance=",
-			stalker.global_position.distance_to(stalker.last_known_position)
-		)
-		
+#func _update_debug(delta: float) -> void:
+	#_debug_elapsed += delta
+#
+	#if _debug_elapsed < 1.0:
+		#return
+#
+	#_debug_elapsed = 0.0
+#
+	#if stalker_manager.debug_label != null:
+		#stalker_manager.debug_label.text = (
+			#"Pursuit\nDistance: %.1f" %
+			#stalker.global_position.distance_to(
+				#stalker.last_known_position
+			#)
+		#)
+#
+	#if has_target:
+		#print_debug(
+			#"[PursuitState] Following visible player; distance=",
+			#stalker.global_position.distance_to(stalker.target.global_position)
+		#)
+	#elif has_last_known_position:
+		#print_debug(
+			#"[PursuitState] Following last-known position; distance=",
+			#stalker.global_position.distance_to(stalker.last_known_position)
+		#)
+		#

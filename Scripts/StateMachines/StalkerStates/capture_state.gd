@@ -2,17 +2,30 @@
 extends ActorState
 class_name CaptureState
 
+
+# =========================================================
+# Capture Settings
+# =========================================================
+
 @export var capture_duration: float = 2.0
+
+
+# =========================================================
+# Runtime Data
+# =========================================================
 
 var _timer: float = 0.0
 var stalker: StalkerActor
 
 
+# =========================================================
+# State Lifecycle
+# =========================================================
+
 func enter(previous_state: StringName) -> void:
 	print("[CaptureState] Player captured!")
 
 	_timer = capture_duration
-
 	stalker = actor as StalkerActor
 
 	if stalker == null:
@@ -43,11 +56,15 @@ func update_state(delta: float) -> void:
 		_return_to_searching()
 
 
+# =========================================================
+# State Transition
+# =========================================================
+
 func _return_to_searching() -> void:
 	if stalker_manager == null or stalker == null:
 		return
 
-	# Player masih terdeteksi.
+	# Player is still detected.
 	if (
 		is_instance_valid(stalker.target)
 		and stalker.is_player_detected
@@ -57,7 +74,7 @@ func _return_to_searching() -> void:
 		)
 		return
 
-	# Player sudah tidak terdeteksi.
+	# Player is no longer detected.
 	stalker_manager.change_state(
 		stalker_manager.searchingState
 	)

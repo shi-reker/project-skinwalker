@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b867a6fxqgem3"]
 
 [ext_resource type="Script" uid="uid://bg8n3qmuodx6e" path="res://Scripts/Components/dialogue_box.gd" id="1_10vpv"]
-[ext_resource type="Texture2D" uid="uid://db2yhk6hlwwci" path="res://Assets/Visuals/placeholder dialogue box.png" id="1_c26mk"]
 [ext_resource type="StyleBox" uid="uid://c3xag61ha6c0" path="res://Resources/Dialogues/dialogue_box.tres" id="2_c26mk"]
 [ext_resource type="FontFile" uid="uid://dtyf883cvkg20" path="res://Fonts/HomeVideo-Regular.ttf" id="4_e04lf"]
 [ext_resource type="Script" uid="uid://chaqxec2doc0p" path="res://Scripts/Components/dialogue_choice.gd" id="4_ixl7y"]
@@ -30,9 +29,6 @@ offset_right = 521.0
 offset_bottom = 88.5
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("1_c26mk")
-texture_pressed = ExtResource("1_c26mk")
-texture_hover = ExtResource("1_c26mk")
 script = ExtResource("1_10vpv")
 speakerBox = NodePath("SpeakerContainer")
 speakerText = NodePath("SpeakerContainer/MarginContainer/SpeakerLabel")

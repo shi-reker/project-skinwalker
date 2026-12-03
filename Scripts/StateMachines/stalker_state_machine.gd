@@ -3,17 +3,14 @@ extends StateMachine
 class_name StalkerStateMachine
 
 
-@export_group("Detection")
-@export var detection_loss_grace_period: float = 1.5
-
-var _detection_loss_timer: float = 0.0
-var _pending_detection_loss: bool = false
-var _marked_house_position: Vector2 = Vector2.ZERO
-var _has_marked_house_position: bool = false
+# =========================================================
+# Constants
+# =========================================================
 
 const CAMERA_SCENE: PackedScene = preload(
 	"res://Scenes/Environments/camera.tscn"
 )
+
 
 # =========================================================
 # State Definitions
@@ -28,6 +25,15 @@ enum State {
 
 
 # =========================================================
+# Detection Settings
+# =========================================================
+
+@export_group("Detection")
+
+@export var detection_loss_grace_period: float = 1.5
+
+
+# =========================================================
 # State References
 # =========================================================
 
@@ -37,6 +43,11 @@ enum State {
 @export var pursuitState: PursuitState
 @export var surveilState: SurveilState
 @export var captureState: CaptureState
+
+
+# =========================================================
+# Debug Settings
+# =========================================================
 
 @export_group("Debug")
 
@@ -48,6 +59,17 @@ enum State {
 # =========================================================
 
 var stalker: StalkerActor
+
+
+# =========================================================
+# Detection Data
+# =========================================================
+
+var _detection_loss_timer: float = 0.0
+var _pending_detection_loss: bool = false
+
+var _marked_house_position: Vector2 = Vector2.ZERO
+var _has_marked_house_position: bool = false
 
 
 # =========================================================
@@ -65,23 +87,28 @@ func setup(actor_node: CharacterBody2D) -> void:
 	if initial_state == null:
 		initial_state = searchingState
 
-	stateTable = {
-		State.SEARCHING: searchingState,
-		State.PURSUING: pursuitState,
-		State.SURVEILLING: surveilState,
-		State.CAPTURING: captureState,
-	}
+	_initialize_state_table()
 
 	super.setup(actor_node)
 
 	_initialize_states()
 	_update_debug_label()
+
 	print_debug(
 		"[StalkerStateMachine] Initialized: ",
 		stalker.name,
 		" | Initial state: ",
 		current_state.state_name
 	)
+
+
+func _initialize_state_table() -> void:
+	stateTable = {
+		State.SEARCHING: searchingState,
+		State.PURSUING: pursuitState,
+		State.SURVEILLING: surveilState,
+		State.CAPTURING: captureState,
+	}
 
 
 func _initialize_states() -> void:
@@ -96,6 +123,11 @@ func _initialize_states() -> void:
 # =========================================================
 # State Updates
 # =========================================================
+
+func _process(delta: float) -> void:
+	_update_detection_tracking(delta)
+	update_current_state(delta)
+
 
 func update_current_state(delta: float) -> void:
 	super.update_current_state(delta)
@@ -148,6 +180,7 @@ func _log_state_change(
 		current_state_id
 	)
 
+
 func _update_debug_label() -> void:
 	if debug_label == null:
 		return
@@ -157,6 +190,7 @@ func _update_debug_label() -> void:
 		return
 
 	debug_label.text = "State: " + str(current_state.state_name)
+
 
 # =========================================================
 # Detection Handling
@@ -174,6 +208,7 @@ func _on_detected(player: PlayerActor) -> void:
 			_pending_detection_loss = true
 			_detection_loss_timer = detection_loss_grace_period
 
+
 func _player_found(player: PlayerActor) -> void:
 	stalker.target = player
 	stalker.last_known_position = player.global_position
@@ -181,7 +216,6 @@ func _player_found(player: PlayerActor) -> void:
 	stalker.is_player_detected = true
 
 	_mark_house_interaction(player)
-
 	pursuitState.set_target(player)
 
 	print_debug(
@@ -198,12 +232,6 @@ func _player_found(player: PlayerActor) -> void:
 	if current_state != surveilState:
 		change_state(surveilState)
 
-func _mark_house_interaction(player: PlayerActor) -> void:
-	if not player.is_interacting_with_house:
-		return
-
-	_marked_house_position = player.global_position
-	_has_marked_house_position = true
 
 func _player_not_found() -> void:
 	if stalker == null:
@@ -220,42 +248,16 @@ func _player_not_found() -> void:
 
 	stalker.target = null
 	stalker.is_player_detected = false
-	_spawn_marked_camera()
 
-	
+	_spawn_marked_camera()
 
 	if stalker.has_last_known_position:
 		pass
-		#print_debug(
-			#"[StalkerStateMachine] Player lost. Last known position: ",
-			#stalker.last_known_position
-		#)
 	else:
 		pass
-		#print_debug(
-			#"[StalkerStateMachine] Player lost. No last-known position available."
-		#)
 
-func _spawn_marked_camera() -> void:
-	if not _has_marked_house_position:
-		return
 
-	var camera_parent := stalker.get_parent()
-	if camera_parent == null:
-		push_error("StalkerStateMachine: Cannot spawn a camera without a parent.")
-		return
-
-	var camera := CAMERA_SCENE.instantiate() as Camera
-	if camera == null:
-		push_error("StalkerStateMachine: Camera scene root must be a Camera.")
-		return
-
-	camera_parent.add_child(camera)
-	camera.global_position = _marked_house_position
-	_has_marked_house_position = false
-	NotifManager.mssgDisplay.Spawn(NotifManager.whiteBG, "A camera was setup!")
-
-func _process(delta: float) -> void:
+func _update_detection_tracking(delta: float) -> void:
 	if (
 		not _pending_detection_loss
 		and stalker != null
@@ -264,13 +266,69 @@ func _process(delta: float) -> void:
 	):
 		_mark_house_interaction(stalker.target)
 
-	update_current_state(delta)
-
 	if not _pending_detection_loss:
 		return
 
 	_detection_loss_timer -= delta
+
 	if _detection_loss_timer <= 0.0:
 		_pending_detection_loss = false
 		_detection_loss_timer = 0.0
 		_player_not_found()
+
+
+# =========================================================
+# House Interaction Tracking
+# =========================================================
+
+func _mark_house_interaction(player: PlayerActor) -> void:
+	if not player.is_interacting_with_house:
+		return
+
+	_marked_house_position = player.global_position
+	_has_marked_house_position = true
+
+
+# =========================================================
+# Camera Spawning
+# =========================================================
+
+func _spawn_marked_camera() -> void:
+	if not _has_marked_house_position:
+		return
+
+	var camera_parent := stalker.get_parent()
+
+	if camera_parent == null:
+		push_error("StalkerStateMachine: Cannot spawn a camera without a parent.")
+		return
+
+	var camera := CAMERA_SCENE.instantiate() as Camera
+
+	if camera == null:
+		push_error("StalkerStateMachine: Camera scene root must be a Camera.")
+		return
+
+	camera_parent.add_child(camera)
+	camera.global_position = _marked_house_position
+
+	_has_marked_house_position = false
+
+	NotifManager.mssgDisplay.Spawn(
+		NotifManager.whiteBG,
+		"A camera was setup!"
+	)
+
+
+# =========================================================
+# Disabled / Unused Code
+# =========================================================
+
+# print_debug(
+# 	"[StalkerStateMachine] Player lost. Last known position: ",
+# 	stalker.last_known_position
+# )
+
+# print_debug(
+# 	"[StalkerStateMachine] Player lost. No last-known position available."
+# )

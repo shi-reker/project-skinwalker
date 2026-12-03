@@ -14,10 +14,12 @@ class_name StalkerActor
 @export var animation: AnimationComponent
 @export var sprite: Sprite2D
 @export var detection_component: DetectionComponent
+@export var capture_distance: float = 24.0
+
 @onready var pursuit_scream: AudioStreamPlayer2D = $SoundFX/StalkerScream
 @onready var surveil_sound: AudioStreamPlayer2D = $SoundFX/StalkerSurveil
 @onready var state_machine: StalkerStateMachine = $StateMachine
-@export var capture_distance: float = 24.0
+
 
 # =========================================================
 # AI Data
@@ -51,15 +53,11 @@ var _cached_move_speed: float = 0.0
 
 
 # =========================================================
-# Initialization
+# Lifecycle
 # =========================================================
 
 func _ready() -> void:
-	target = null
-	last_known_position = Vector2.ZERO
-	has_last_known_position = false
-	is_player_detected = false
-
+	_initialize_data()
 	add_to_group("stalker")
 
 	_initialize_visuals()
@@ -67,6 +65,21 @@ func _ready() -> void:
 	call_deferred("_initialize_state_machine")
 	_initialize_detection()
 	_connect_signals()
+
+
+func _physics_process(_delta: float) -> void:
+	check_capture_distance()
+
+
+# =========================================================
+# Initialization
+# =========================================================
+
+func _initialize_data() -> void:
+	target = null
+	last_known_position = Vector2.ZERO
+	has_last_known_position = false
+	is_player_detected = false
 
 
 func _initialize_visuals() -> void:
@@ -146,6 +159,30 @@ func _connect_signals() -> void:
 
 
 # =========================================================
+# AI Behavior
+# =========================================================
+
+func check_capture_distance() -> void:
+	if state_machine == null:
+		return
+
+	if state_machine.current_state == state_machine.captureState:
+		return
+
+	var player := target
+
+	if not is_instance_valid(player):
+		return
+
+	var distance := global_position.distance_to(
+		player.global_position
+	)
+
+	if distance <= capture_distance:
+		state_machine.change_state(state_machine.captureState)
+
+
+# =========================================================
 # Immobilization
 # =========================================================
 
@@ -184,32 +221,17 @@ func add_hint() -> void:
 
 	if is_instance_valid(EnvironmentManager.home_node):
 		hints = EnvironmentManager.reveal_hints(hints)
-func check_capture_distance() -> void:
-	if state_machine == null:
-		return
 
-	if state_machine.current_state == state_machine.captureState:
-		return
 
-	var player := target
-
-	if not is_instance_valid(player):
-		return
-
-	var distance := global_position.distance_to(
-		player.global_position
-	)
-
-	if distance <= capture_distance:
-		state_machine.change_state(state_machine.captureState)
+# =========================================================
+# Audio
+# =========================================================
 
 func play_pursuit_scream() -> void:
 	if pursuit_scream != null:
 		pursuit_scream.play()
 
+
 func play_surveil_sound() -> void:
 	if surveil_sound != null:
 		surveil_sound.play()
-		
-func _physics_process(_delta: float) -> void:
-	check_capture_distance()

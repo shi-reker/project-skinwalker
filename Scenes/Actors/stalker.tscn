@@ -69,9 +69,9 @@ pitch_scale = 0.78
 [node name="Heartbeat" parent="SoundFX" unique_id=1200157401 instance=ExtResource("9_ih6vs")]
 sound_path = "uid://djyq7ghv4csj"
 show_hearing_range = false
-fade_in_duration = 4.0
 hearing_range = 200.0
 range_color = Color(0.8636386, 0.7201196, 0, 0.3019608)
+fade_in_duration = 4.0
 
 [node name="StateMachine" type="Node" parent="." unique_id=1892398123 node_paths=PackedStringArray("searchingState", "pursuitState", "surveilState", "captureState", "debug_label", "initial_state", "current_state", "available_states", "actor")]
 script = ExtResource("4_state_machine")
@@ -103,7 +103,6 @@ state_code = 2
 
 [node name="CaptureState" type="Node" parent="StateMachine" unique_id=399018609]
 script = ExtResource("10_x4g44")
-capture_duration = null
 state_name = &"CaptureState"
 state_code = 3
 

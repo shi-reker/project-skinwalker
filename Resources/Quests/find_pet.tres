@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_quest")
 id = 5
-title = "Find the missing cat"
-description = "Pick up the cat so you can go home."
+title = "Find your cat Mr.Biscuit"
+description = "Your cat has ran away, go find him before going home."
 objective = 3
 metadata/_custom_type_script = "uid://bm1bk3el6qi05"

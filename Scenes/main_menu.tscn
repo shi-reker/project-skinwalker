@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://dc226bm24psop" path="res://Assets/Main Menu Assets/credits on.png" id="13_8dnnj"]
 [ext_resource type="Texture2D" uid="uid://cyxlhb2l02bta" path="res://Assets/Main Menu Assets/Gallery off.png" id="14_m3bi6"]
 [ext_resource type="Texture2D" uid="uid://dpygfp1dtnmh6" path="res://Assets/Main Menu Assets/Gallery on.png" id="15_wyh8j"]
+[ext_resource type="Texture2D" uid="uid://c0um5e2jvt7y4" path="res://Assets/Main Menu Assets/Logo.png" id="16_ujyyl"]
+[ext_resource type="Script" uid="uid://c5dkiacbsveq5" path="res://Scripts/Menus/spinning logo.gd" id="17_mkpwh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t1dhk"]
 shader = ExtResource("12_t1dhk")
@@ -141,6 +143,15 @@ offset_left = 137.0
 offset_top = 1.0
 offset_right = 177.0
 offset_bottom = 41.0
+
+[node name="Logo" type="TextureRect" parent="." unique_id=919366827]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 98.0
+offset_right = 499.0
+offset_bottom = 488.0
+texture = ExtResource("16_ujyyl")
+script = ExtResource("17_mkpwh")
 
 [node name="ShaderCanvas" type="Control" parent="." unique_id=84579701]
 layout_mode = 1

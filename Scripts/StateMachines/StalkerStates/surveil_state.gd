@@ -2,23 +2,57 @@
 extends ActorState
 class_name SurveilState
 
+
+# =========================================================
+# Stalking Settings
+# =========================================================
+
 @export_group("Stalking")
+
 @export var preferred_distance: float = 250.0
 @export var minimum_distance: float = 180.0
 @export var maximum_distance: float = 320.0
 @export var destination_update_threshold: float = 64.0
 
+
+# =========================================================
+# Aggression Settings
+# =========================================================
+
 @export_group("Aggression")
+
 @export var aggression_distance: float = 300.0
 @export var aggression_duration: float = 6.0
 
+
+# =========================================================
+# Lost Target Settings
+# =========================================================
+
 @export_group("Lost Target")
+
 @export var lost_sight_grace_period: float = 0.75
 
+
+# =========================================================
+# Visibility Settings
+# =========================================================
+
 @export_group("Visibility")
+
 @export_flags_2d_physics var vision_collision_mask: int = 1
 
+
+# =========================================================
+# Actor Reference
+# =========================================================
+
 var stalker: StalkerActor
+
+
+# =========================================================
+# Runtime Data
+# =========================================================
 
 var _aggression_timer: float = 0.0
 var _lost_sight_timer: float = 0.0
@@ -30,12 +64,12 @@ var _has_stalk_destination: bool = false
 var _has_last_player_position: bool = false
 
 
-func enter(previous_state: StringName) -> void:
-	_aggression_timer = 0.0
-	_lost_sight_timer = 0.0
+# =========================================================
+# State Lifecycle
+# =========================================================
 
-	_has_stalk_destination = false
-	_has_last_player_position = false
+func enter(previous_state: StringName) -> void:
+	_reset_state_data()
 
 	if stalker == null:
 		return
@@ -46,6 +80,7 @@ func enter(previous_state: StringName) -> void:
 	print("[SurveilState] Entered")
 	stalker.play_surveil_sound()
 
+
 func exit(next_state: StringName) -> void:
 	if stalker == null:
 		return
@@ -54,9 +89,24 @@ func exit(next_state: StringName) -> void:
 		stalker.movement_component.stop_movement()
 		stalker.movement_component.clear_target()
 
+	_reset_stalking_data()
+
+
+func _reset_state_data() -> void:
+	_aggression_timer = 0.0
+	_lost_sight_timer = 0.0
+
+	_reset_stalking_data()
+
+
+func _reset_stalking_data() -> void:
 	_has_stalk_destination = false
 	_has_last_player_position = false
 
+
+# =========================================================
+# State Update
+# =========================================================
 
 func update_state(delta: float) -> void:
 	if stalker == null:
@@ -79,7 +129,7 @@ func update_state(delta: float) -> void:
 
 	_lost_sight_timer = 0.0
 
-	# Player melihat stalker: langsung mengejar.
+	# If the player sees the stalker, immediately start pursuit.
 	if _is_visible_to_player(player):
 		_begin_pursuit()
 		return
@@ -97,9 +147,9 @@ func update_state(delta: float) -> void:
 	_update_stalking_movement(player, distance, delta)
 
 
-# --------------------------------------------------
-# PLAYER LINE OF SIGHT
-# --------------------------------------------------
+# =========================================================
+# Player Line of Sight
+# =========================================================
 
 func _is_visible_to_player(player: PlayerActor) -> bool:
 	var space_state := stalker.get_world_2d().direct_space_state
@@ -120,13 +170,13 @@ func _is_visible_to_player(player: PlayerActor) -> bool:
 
 	var result := space_state.intersect_ray(query)
 
-	# Tidak ada penghalang berarti stalker terlihat.
+	# If there are no obstacles, the stalker is visible.
 	return result.is_empty()
 
 
-# --------------------------------------------------
-# STALKING MOVEMENT
-# --------------------------------------------------
+# =========================================================
+# Stalking Movement
+# =========================================================
 
 func _update_stalking_movement(
 	player: PlayerActor,
@@ -136,21 +186,15 @@ func _update_stalking_movement(
 	var movement := stalker.movement_component
 	var speed := movement.movement_definition.walk_speed
 
-	var player_moved := false
+	var player_moved := _has_player_moved(player)
 
-	if _has_last_player_position:
-		player_moved = (
-			_last_player_position.distance_to(player.global_position)
-			>= destination_update_threshold
-		)
-
-	# Periksa apakah stalker berada di luar jarak ideal.
+	# Check whether the stalker is outside the ideal distance range.
 	var outside_distance_range := (
 		distance < minimum_distance
 		or distance > maximum_distance
 	)
 
-	# Buat destination hanya ketika diperlukan.
+	# Only update the destination when necessary.
 	var should_update_destination := (
 		not _has_stalk_destination
 		or player_moved
@@ -162,29 +206,9 @@ func _update_stalking_movement(
 	)
 
 	if should_update_destination:
-		var direction_to_player := (
-			stalker.global_position.direction_to(
-				player.global_position
-			)
-		)
+		_update_stalk_destination(player)
 
-		# Titik tujuan berada pada jarak ideal dari player.
-		_last_stalk_destination = (
-			player.global_position
-			- direction_to_player * preferred_distance
-		)
-
-		_last_player_position = player.global_position
-
-		_has_stalk_destination = true
-		_has_last_player_position = true
-
-		print(
-			"[SurveilState] New destination: ",
-			_last_stalk_destination
-		)
-
-	# Gunakan destination yang stabil.
+	# Keep using the current stable destination.
 	movement.move_to(
 		_last_stalk_destination,
 		delta,
@@ -192,9 +216,43 @@ func _update_stalking_movement(
 	)
 
 
-# --------------------------------------------------
-# AGGRESSION
-# --------------------------------------------------
+func _has_player_moved(player: PlayerActor) -> bool:
+	if not _has_last_player_position:
+		return false
+
+	return (
+		_last_player_position.distance_to(player.global_position)
+		>= destination_update_threshold
+	)
+
+
+func _update_stalk_destination(player: PlayerActor) -> void:
+	var direction_to_player := (
+		stalker.global_position.direction_to(
+			player.global_position
+		)
+	)
+
+	# Position the destination at the preferred distance from the player.
+	_last_stalk_destination = (
+		player.global_position
+		- direction_to_player * preferred_distance
+	)
+
+	_last_player_position = player.global_position
+
+	_has_stalk_destination = true
+	_has_last_player_position = true
+
+	print(
+		"[SurveilState] New destination: ",
+		_last_stalk_destination
+	)
+
+
+# =========================================================
+# Aggression
+# =========================================================
 
 func _update_aggression_timer(
 	distance: float,
@@ -217,9 +275,9 @@ func _begin_pursuit() -> void:
 	)
 
 
-# --------------------------------------------------
-# LOST PLAYER
-# --------------------------------------------------
+# =========================================================
+# Lost Player
+# =========================================================
 
 func _handle_lost_player(delta: float) -> void:
 	_lost_sight_timer += delta
