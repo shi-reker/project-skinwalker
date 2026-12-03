@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_b55ey")
 walk_speed = 60.0
-run_speed = 115.0
+run_speed = 125.0
 acceleration = 150.0
 deceleration = 220.0
 metadata/_custom_type_script = "uid://drtrxby0qypyv"

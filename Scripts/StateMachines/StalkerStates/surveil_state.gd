@@ -129,22 +129,49 @@ func update_state(delta: float) -> void:
 
 	_lost_sight_timer = 0.0
 
-	# If the player sees the stalker, immediately start pursuit.
-	if _is_visible_to_player(player):
-		_begin_pursuit()
-		return
-
 	var distance := stalker.global_position.distance_to(
 		player.global_position
 	)
 
+	# Check whether the stalker is inside the player's camera.
+	var is_inside_camera := _is_inside_player_camera(player)
+
+	if is_inside_camera:
+		# Immediately pursue if the stalker is visible and unobstructed.
+		if _is_visible_to_player(player):
+			_begin_pursuit()
+			return
+
+		# Stay still when inside the camera but hidden behind obstacles.
+		_stop_stalking()
+		return
+
+	# Update aggression only while the stalker is outside the camera.
 	_update_aggression_timer(distance, delta)
 
 	if _aggression_timer >= aggression_duration:
 		_begin_pursuit()
 		return
 
+	# Continue stalking while waiting for aggression.
 	_update_stalking_movement(player, distance, delta)
+
+
+# =========================================================
+# Camera Visibility
+# =========================================================
+
+func _is_inside_player_camera(player: PlayerActor) -> bool:
+	var camera := player.get_node_or_null("Camera2D") as Camera2D
+
+	if camera == null:
+		return false
+
+	var screen_position: Vector2 = (
+		camera.get_canvas_transform() * stalker.global_position
+	)
+
+	return camera.get_viewport_rect().has_point(screen_position)
 
 
 # =========================================================
@@ -170,8 +197,24 @@ func _is_visible_to_player(player: PlayerActor) -> bool:
 
 	var result := space_state.intersect_ray(query)
 
-	# If there are no obstacles, the stalker is visible.
+	# Visible only when the raycast finds no obstacle.
 	return result.is_empty()
+
+
+# =========================================================
+# Stop Stalking
+# =========================================================
+
+func _stop_stalking() -> void:
+	var movement := stalker.movement_component
+
+	if movement == null:
+		return
+
+	movement.stop_movement()
+	movement.clear_target()
+
+	_has_stalk_destination = false
 
 
 # =========================================================
@@ -186,13 +229,15 @@ func _update_stalking_movement(
 	var movement := stalker.movement_component
 	var speed := movement.movement_definition.walk_speed
 
+	# Do not retreat when the player gets too close.
+	if distance <= minimum_distance:
+		_stop_stalking()
+		return
+
 	var player_moved := _has_player_moved(player)
 
 	# Check whether the stalker is outside the ideal distance range.
-	var outside_distance_range := (
-		distance < minimum_distance
-		or distance > maximum_distance
-	)
+	var outside_distance_range := distance > maximum_distance
 
 	# Only update the destination when necessary.
 	var should_update_destination := (
@@ -208,13 +253,11 @@ func _update_stalking_movement(
 	if should_update_destination:
 		_update_stalk_destination(player)
 
-	# Keep using the current stable destination.
 	movement.move_to(
 		_last_stalk_destination,
 		delta,
 		speed
 	)
-
 
 func _has_player_moved(player: PlayerActor) -> bool:
 	if not _has_last_player_position:

@@ -1147,7 +1147,6 @@ scale = Vector2(3.2714837, 3.2714837)
 frame_progress = 0.2780434
 
 [node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
-visible = false
 color = Color(0.21376091, 0.45668876, 0.70330316, 1)
 
 [node name="Actors" type="Node2D" parent="." unique_id=315016326]
@@ -1160,6 +1159,7 @@ position = Vector2(76, 120)
 
 [node name="Camera2D" type="Camera2D" parent="Actors/Player" unique_id=1530724991]
 position = Vector2(-1, 0)
+zoom = Vector2(6, 6)
 script = ExtResource("28_1j46v")
 mode = 1
 
