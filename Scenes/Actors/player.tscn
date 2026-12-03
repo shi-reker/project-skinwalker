@@ -414,6 +414,7 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
 frame_progress = 0.65842515
 script = ExtResource("7_tvyim")
+anim_has_idle = true
 
 [node name="Blood" type="AnimatedSprite2D" parent="." unique_id=545254327]
 process_mode = 3

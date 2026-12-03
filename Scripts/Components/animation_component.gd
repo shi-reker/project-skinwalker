@@ -4,6 +4,7 @@ class_name AnimationComponent
 
 #2D Top-Down Animation Component
 
+@export var anim_has_idle: bool = false
 # =========================================================
 # Movement Animation
 # =========================================================

@@ -1,6 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://d3vpl5bjmcmis"]
 
 [ext_resource type="Texture2D" uid="uid://1v6b51t56rca" path="res://Assets/Visuals/Sprites/stalker/enemy left.png" id="1_kyqnq"]
+[ext_resource type="Texture2D" uid="uid://cn13hwcr0u7ql" path="res://Assets/Visuals/Sprites/stalker/enemy down.png" id="1_qc56u"]
 [ext_resource type="Texture2D" uid="uid://gpp6xf8mg7u6" path="res://Assets/Visuals/Sprites/stalker/enemy right.png" id="2_qc56u"]
 [ext_resource type="Texture2D" uid="uid://2gtkbmtwiger" path="res://Assets/Visuals/Sprites/stalker/enemy up.png" id="3_ha5xw"]
 
@@ -30,6 +31,14 @@ region = Rect2(0, 287, 31, 41)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4nilu"]
 atlas = SubResource("CompressedTexture2D_bxu0v")
 region = Rect2(0, 328, 31, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha5xw"]
+atlas = ExtResource("1_qc56u")
+region = Rect2(0, 0, 31, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxu0v"]
+atlas = ExtResource("1_qc56u")
+region = Rect2(0, 41, 31, 41)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fbph1"]
 atlas = ExtResource("1_kyqnq")
@@ -119,6 +128,17 @@ animations = [{
 "loop": 1,
 "name": &"down",
 "speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha5xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxu0v")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
