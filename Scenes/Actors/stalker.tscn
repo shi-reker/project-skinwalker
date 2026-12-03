@@ -18,8 +18,9 @@
 [ext_resource type="Shader" uid="uid://bt62xn8furj1v" path="res://Shaders/stalker_shader.gdshader" id="11_mmacj"]
 [ext_resource type="PackedScene" uid="uid://boeh3l5d4y1i2" path="res://Scenes/Components/footstep_component.tscn" id="14_mmacj"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ibjgy"]
-radius = 8.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2110"]
+radius = 2.0
+height = 6.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bj6gk"]
 shader = ExtResource("11_mmacj")
@@ -98,6 +99,7 @@ state_code = 1
 script = ExtResource("9_hpxs0")
 preferred_distance = 180.0
 aggression_distance = 220.0
+aggression_duration = 20.0
 state_name = &"SurveilState"
 state_code = 2
 
@@ -107,7 +109,8 @@ state_name = &"CaptureState"
 state_code = 3
 
 [node name="StalkerCollision" type="CollisionShape2D" parent="." unique_id=1447720503]
-shape = SubResource("CircleShape2D_ibjgy")
+position = Vector2(-1, 3)
+shape = SubResource("CapsuleShape2D_e2110")
 
 [node name="DebugLabel" type="Label" parent="." unique_id=656796524]
 visible = false

@@ -89,9 +89,12 @@ func setup(actor_node: CharacterBody2D) -> void:
 
 	_initialize_state_table()
 
+	# Initialize state references BEFORE entering the initial state.
+	_initialize_states()
+
+	# Base setup initializes and enters the initial state.
 	super.setup(actor_node)
 
-	_initialize_states()
 	_update_debug_label()
 
 	print_debug(
@@ -100,7 +103,6 @@ func setup(actor_node: CharacterBody2D) -> void:
 		" | Initial state: ",
 		current_state.state_name
 	)
-
 
 func _initialize_state_table() -> void:
 	stateTable = {

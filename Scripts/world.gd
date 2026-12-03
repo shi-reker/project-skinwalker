@@ -63,6 +63,7 @@ func _ready() -> void:
 	_setup_tutorial()
 	_setup_debug()
 	_setup_world()
+	_initialize_stalker_search()
 	_connect_events()
 	_setup_managers()
 
@@ -157,6 +158,13 @@ func _setup_stalker() -> void:
 
 	stalker.add_hint()
 
+func _initialize_stalker_search() -> void:
+	if player == null or stalker == null:
+		return
+
+	stalker.state_machine.searchingState.set_initial_spawn_position(
+		player.global_position
+	)
 
 func _validate_player() -> void:
 	if player == null:
