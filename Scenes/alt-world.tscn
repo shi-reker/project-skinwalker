@@ -19,6 +19,8 @@
 [ext_resource type="Script" uid="uid://cxm8lpttu1dxt" path="res://Scripts/Actors/actors.gd" id="12_gn53j"]
 [ext_resource type="Resource" uid="uid://dh31wlw44pjmw" path="res://Resources/NPCs/impostor.tres" id="16_ukg31"]
 [ext_resource type="PackedScene" uid="uid://dpsgt3u853sxe" path="res://Scenes/text_overlay.tscn" id="17_p50x7"]
+[ext_resource type="PackedScene" uid="uid://cvg688yjosedx" path="res://Scenes/Components/quest_item.tscn" id="19_jfgu2"]
+[ext_resource type="Resource" uid="uid://dcnfvf3vdwkfj" path="res://Resources/Items/player_house_key.tres" id="20_jby4m"]
 [ext_resource type="Resource" uid="uid://5ojb1ranwha7" path="res://Resources/NPCs/observer1.tres" id="20_ubxmd"]
 [ext_resource type="PackedScene" uid="uid://dlxxrbsonwotc" path="res://Scenes/Environments/SpatialAudio.tscn" id="21_bftph"]
 [ext_resource type="Resource" uid="uid://cugy8861ddfkc" path="res://Resources/NPCs/observer2.tres" id="21_gn53j"]
@@ -76,6 +78,7 @@ shader_parameter/edge_softness = 12.0
 shader_parameter/transparency = 0.15
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7veuk"]
+render_priority = 0
 shader = ExtResource("8_8htsx")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6toth"]
@@ -1146,7 +1149,14 @@ position = Vector2(1321, 1502)
 scale = Vector2(3.2714837, 3.2714837)
 frame_progress = 0.2780434
 
+[node name="Items" type="Node2D" parent="." unique_id=81651551]
+
+[node name="HouseKey" parent="Items" unique_id=615424674 instance=ExtResource("19_jfgu2")]
+position = Vector2(3440, 2518)
+item_def = ExtResource("20_jby4m")
+
 [node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
+visible = false
 color = Color(0.21376091, 0.45668876, 0.70330316, 1)
 
 [node name="Actors" type="Node2D" parent="." unique_id=315016326]
@@ -1155,7 +1165,7 @@ position = Vector2(2400, 2200)
 script = ExtResource("12_gn53j")
 
 [node name="Player" parent="Actors" unique_id=473171831 groups=["player"] instance=ExtResource("27_2105l")]
-position = Vector2(76, 120)
+position = Vector2(-1170, 182)
 
 [node name="Camera2D" type="Camera2D" parent="Actors/Player" unique_id=1530724991]
 position = Vector2(-1, 0)

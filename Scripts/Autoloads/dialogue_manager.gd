@@ -3,21 +3,41 @@ extends Node
 var dialogue_box: DialogueBox
 var _is_any_dialogue_active: bool = false
 var _active_component: DialogueComponent = null
+var close_button: Button
 
 enum DialogueStatus { NEVER, QUEST, DONE, RECRUITED }
 enum DialogueAction { NONE, QUEST, RECRUIT }
 
 var dialogue_statuses: Dictionary[DialogueDefinition, DialogueStatus] = {}
 
-func setup(dialogue_box_node: DialogueBox):
+func setup(dialogue_box_node: DialogueBox) -> void:
 	dialogue_box = dialogue_box_node
-	#dialogue_box.text.text = "balls in yo jaw"
 
+	close_button = dialogue_box.closeButton
+
+	if close_button == null:
+		push_error("DialogueManager: CloseButton not found!")
+		return
+
+	if not close_button.pressed.is_connected(_on_close_button_pressed):
+		close_button.pressed.connect(_on_close_button_pressed)
+		
 func begin_session(component: DialogueComponent) -> void:
+	if _active_component != null and _active_component != component:
+		end_session(_active_component)
+
 	_active_component = component
-	dialogue_box.pressed.connect(component.advance_dialogue)
+
+	if not dialogue_box.pressed.is_connected(component.advance_dialogue):
+		dialogue_box.pressed.connect(component.advance_dialogue)
+
 
 func end_session(component: DialogueComponent) -> void:
+	if dialogue_box.pressed.is_connected(component.advance_dialogue):
+		dialogue_box.pressed.disconnect(component.advance_dialogue)
+
+	if _active_component == component:
+		_active_component = null
 	if _active_component == component:
 		_active_component = null
 
@@ -62,3 +82,19 @@ func disable_dialogue():
 
 func enable_dialogue():
 	dialogue_box.disabled = false
+
+func show_simple_dialogue(speaker: String, message: String) -> void:
+	_is_any_dialogue_active = true
+	dialogue_box.show()
+
+	dialogue_box.speakerBox.show()
+	dialogue_box.speakerText.text = speaker
+	dialogue_box.text.text = message
+
+	hide_choices()
+
+func _on_close_button_pressed() -> void:
+	if _active_component != null:
+		_active_component.end_dialogue()
+	else:
+		hide_dialogue()

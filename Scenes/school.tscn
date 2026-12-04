@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de5tcsbmtfth5"]
 
-[ext_resource type="Texture2D" uid="uid://cvtki456ulg8f" path="res://Assets/Visuals/school map placeholder.png" id="1_mlgpo"]
+[ext_resource type="Texture2D" path="res://Assets/Visuals/school map placeholder.png" id="1_mlgpo"]
 [ext_resource type="PackedScene" uid="uid://buk8rjcec7rm6" path="res://Scenes/Environments/interest_point.tscn" id="2_hnxbv"]
 [ext_resource type="Script" uid="uid://bdq00javdngjw" path="res://Resources/Events/event_base.gd" id="3_ti8f2"]
 [ext_resource type="Script" uid="uid://bpsr3ni5x3orx" path="res://Scripts/Components/camera_system.gd" id="3_yrja8"]
@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="4_nxj8n"]
 [ext_resource type="Resource" uid="uid://ydf13xd5qb3k" path="res://Resources/Events/aura_farm.tres" id="5_r4ihy"]
 [ext_resource type="Resource" uid="uid://g1nil5oplqav" path="res://Resources/Events/confession.tres" id="5_uppob"]
-[ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/placeholder_dialogue.tres" id="5_ybkmv"]
+[ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/UI Elements/placeholder_dialogue.tres" id="5_ybkmv"]
 [ext_resource type="Resource" uid="uid://dkomxucwsp3q" path="res://Resources/Events/monk_technique.tres" id="6_gsf5s"]
 [ext_resource type="Resource" uid="uid://bfehkv62fa6xb" path="res://Resources/Events/promise.tres" id="6_u1uw6"]
 [ext_resource type="Resource" uid="uid://c2ay6620ou5qo" path="res://Resources/Events/consultation.tres" id="9_5f28e"]

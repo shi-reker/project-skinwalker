@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EventBase" format=3 uid="uid://deglcnhg1ftqv"]
 
-[ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/placeholder_dialogue.tres" id="1_0qr6w"]
+[ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/UI Elements/placeholder_dialogue.tres" id="1_0qr6w"]
 [ext_resource type="Script" uid="uid://bdq00javdngjw" path="res://Resources/Events/event_base.gd" id="1_sfsda"]
 
 [resource]

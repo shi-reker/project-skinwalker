@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://dcnfvf3vdwkfj"]
+
+[ext_resource type="Script" uid="uid://5vb7khhfpc6b" path="res://Scripts/Resources/item_definition.gd" id="1_cjr4c"]
+[ext_resource type="Texture2D" uid="uid://dh8ooulhpfxgp" path="res://Assets/Visuals/Sprites/Items/items1.png" id="2_cmw6y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj5hs"]
+atlas = ExtResource("2_cmw6y")
+region = Rect2(61.617645, 24.9553, 24.882736, 20.0447)
+
+[resource]
+script = ExtResource("1_cjr4c")
+id = 3
+name = "House Key"
+texture = SubResource("AtlasTexture_wj5hs")
+metadata/_custom_type_script = "uid://5vb7khhfpc6b"

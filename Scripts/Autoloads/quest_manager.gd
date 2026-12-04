@@ -12,7 +12,8 @@ enum QuestId {
 	FIND_KEY,
 	ESCORT_NPC,
 	FIND_CLOTHES,
-	FIND_PET
+	FIND_PET,
+	FIND_YOUR_HOUSE_KEY
 }
 
 enum QuestObjectiveId {
@@ -111,6 +112,11 @@ func _load_default_quest_resources() -> void:
 	_load_default_quest(
 		QuestId.FIND_PET,
 		"res://Resources/Quests/find_pet.tres"
+	)
+	
+	_load_default_quest(
+		QuestId.FIND_YOUR_HOUSE_KEY,
+		"res://Resources/Quests/find_your_house_key.tres"
 	)
 
 
@@ -215,10 +221,40 @@ func record_pet_pickup() -> bool:
 func is_pet_quest_active() -> bool:
 	return get_quest_status(QuestId.FIND_PET) == QuestStatus.ACTIVE
 
-
 func is_pet_quest_completed() -> bool:
 	return get_quest_status(QuestId.FIND_PET) == QuestStatus.COMPLETED
 
+# =========================================================
+# House Key Quest
+# =========================================================
+func record_house_key_pickup() -> bool:
+	var quest_id := QuestId.FIND_YOUR_HOUSE_KEY
+
+	if get_quest_status(quest_id) != QuestStatus.ACTIVE:
+		push_error(
+			"Cannot record house key pickup when the house key quest is not active."
+		)
+		return false
+
+	var definition: QuestDefinition = quest_resource.get(quest_id)
+
+	if definition == null:
+		push_error("House key quest definition is missing.")
+		return false
+
+	quest_progress[quest_id] = mini(
+		int(quest_progress.get(quest_id, 0)) + 1,
+		definition.required_count
+	)
+
+	_check_completed(definition)
+	return true
+	
+func is_house_key_quest_active() -> bool:
+	return get_quest_status(QuestId.FIND_YOUR_HOUSE_KEY) == QuestStatus.ACTIVE
+	
+func is_house_key_quest_completed() -> bool:
+	return get_quest_status(QuestId.FIND_YOUR_HOUSE_KEY) == QuestStatus.COMPLETED
 
 # =========================================================
 # Quest Interaction

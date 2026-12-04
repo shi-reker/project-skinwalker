@@ -1,6 +1,6 @@
 extends Node
 
-enum ItemsId {NONE, KEY, HAIR_PRODUCT}
+enum ItemsId {NONE, KEY, HAIR_PRODUCT, PLAYER_HOUSE_KEY}
 enum Weight {NONE, LIGHT, MEDIUM, HEAVY}
 
 var item_resource: Dictionary[ItemsId, ItemDefinition] = {}
@@ -14,6 +14,7 @@ var world: World
 
 func setup(_world: World):
 	world = _world
+	#Hair product item
 	var hair_product := load(
 		"res://Resources/Quests/hair_product.tres"
 	) as ItemDefinition
@@ -21,7 +22,17 @@ func setup(_world: World):
 		push_error("ItemManager: Failed to load hair product item definition.")
 		return
 	item_resource[ItemsId.HAIR_PRODUCT] = hair_product
+	
+	#player house key item
+	var player_house_key := load(
+	"res://Resources/Items/player_house_key.tres"
+	) as ItemDefinition
 
+	if player_house_key == null:
+		push_error("ItemManager: Failed to load house key.")
+		return
+	item_resource[ItemsId.PLAYER_HOUSE_KEY] = player_house_key
+	
 func spawn_item(item_id: ItemsId, quantity: int = 1):
 	var item_def: ItemDefinition = item_resource[item_id]
 	var item_node: Item = item_scene.instantiate()

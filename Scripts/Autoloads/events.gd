@@ -22,7 +22,7 @@ func setup(_world: World):
 
 func resolve_house_entry(is_home: bool, stalker_detected: bool = false):
 	if not is_home and is_npc_nearby:
-		await _notify_house_outcome("An NPC saw you trespass.")
+		await _notify_house_outcome("You were caught tresspassing into someone's house")
 		tresspassed.emit()
 		return
 	if stalker_detected:
@@ -31,9 +31,6 @@ func resolve_house_entry(is_home: bool, stalker_detected: bool = false):
 	elif is_camera_nearby:
 		await _notify_house_outcome("A camera saw you enter the house.")
 		home_exposed.emit()
-	elif is_npc_nearby:
-		await _notify_house_outcome("An NPC saw you enter the house.")
-		tresspassed.emit()
 	elif is_home:
 		victory.emit()
 

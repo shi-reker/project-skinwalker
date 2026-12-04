@@ -10,6 +10,7 @@ class_name DialogueBox
 @export var speakerBox: MarginContainer
 @export var speakerText: Label
 @export var text: Label
+@export var closeButton : Button
 
 
 # =========================================================

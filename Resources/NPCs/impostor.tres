@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="NPCDefinition" format=3 uid="uid://dh31wlw44pjmw"]
 
 [ext_resource type="Resource" uid="uid://ddbsmo1wa86tb" path="res://Resources/Abilities/disguise_ability.tres" id="1_3u862"]
-[ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/placeholder_dialogue.tres" id="2_yh68x"]
+[ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/UI Elements/placeholder_dialogue.tres" id="2_yh68x"]
 [ext_resource type="Resource" uid="uid://bkokfmli3nwno" path="res://Resources/NPCs/impostor_movement.tres" id="3_3u862"]
 [ext_resource type="Script" uid="uid://c5kiv4arqwtk5" path="res://Scripts/Resources/hint_definition.gd" id="3_5neh4"]
 [ext_resource type="Resource" uid="uid://c47jisbui7a6n" path="res://Resources/Quests/fetch_clothes.tres" id="3_bwqth"]

@@ -21,7 +21,7 @@ font_size = 50
 font = ExtResource("4_e04lf")
 font_size = 38
 
-[node name="DialogueBox" type="TextureButton" unique_id=1390935538 node_paths=PackedStringArray("speakerBox", "speakerText", "text", "c1", "c2", "c3", "c4")]
+[node name="DialogueBox" type="TextureButton" unique_id=1390935538 node_paths=PackedStringArray("speakerBox", "speakerText", "text", "closeButton", "c1", "c2", "c3", "c4")]
 anchors_preset = -1
 offset_left = -521.0
 offset_top = -88.5
@@ -32,7 +32,8 @@ grow_vertical = 2
 script = ExtResource("1_10vpv")
 speakerBox = NodePath("SpeakerContainer")
 speakerText = NodePath("SpeakerContainer/MarginContainer/SpeakerLabel")
-text = NodePath("DialogueContainer/MarginContainer/DialogueText")
+text = NodePath("DialogueContainer/HBoxContainer/MarginContainer/DialogueText")
+closeButton = NodePath("DialogueContainer/HBoxContainer/CloseButton")
 c1 = NodePath("Choices/Choice1")
 c2 = NodePath("Choices/Choice2")
 c3 = NodePath("Choices/Choice3")
@@ -50,19 +51,32 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_c26mk")
 
-[node name="MarginContainer" type="MarginContainer" parent="DialogueContainer" unique_id=880855223]
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueContainer" unique_id=1094832696]
 layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueContainer/HBoxContainer" unique_id=880855223]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_left = 100
 theme_override_constants/margin_top = 78
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 50
 
-[node name="DialogueText" type="Label" parent="DialogueContainer/MarginContainer" unique_id=1574403242]
+[node name="DialogueText" type="Label" parent="DialogueContainer/HBoxContainer/MarginContainer" unique_id=1574403242]
 custom_maximum_size = Vector2(1680, 230)
 layout_mode = 2
 size_flags_vertical = 1
 label_settings = SubResource("LabelSettings_frki8")
 autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="DialogueContainer/HBoxContainer" unique_id=1862940588]
+custom_maximum_size = Vector2(70, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_e04lf")
+theme_override_font_sizes/font_size = 50
+text = "X"
+flat = true
 
 [node name="SpeakerContainer" type="MarginContainer" parent="." unique_id=1257383552]
 layout_mode = 0

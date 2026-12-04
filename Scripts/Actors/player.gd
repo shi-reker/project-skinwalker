@@ -163,6 +163,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_handle_interaction_released()
 
 
+
 func _handle_interaction_pressed(target: InteractableComponent) -> void:
 	if not target.is_interactable:
 		return
@@ -179,8 +180,6 @@ func _handle_interaction_pressed(target: InteractableComponent) -> void:
 		hold_target = target
 		target.begin_hold()
 		get_viewport().set_input_as_handled()
-
-
 func _handle_interaction_released() -> void:
 	if holding_interact and hold_target:
 		hold_target.cancel_hold()

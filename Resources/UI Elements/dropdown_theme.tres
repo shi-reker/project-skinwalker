@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://dt5appisb3apr"]
 
-[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="1_rw4l8"]
+[ext_resource type="FontFile" uid="uid://c58chvw3cpwej" path="res://Fonts/HandymandiFree.ttf" id="1_o5i2f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ldam6"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -59,7 +59,7 @@ OptionButton/colors/font_hover_pressed_color = Color(0.08235294, 0.08235294, 0.0
 OptionButton/colors/font_pressed_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
 OptionButton/colors/icon_normal_color = Color(0, 0, 0, 1)
 OptionButton/font_sizes/font_size = 25
-OptionButton/fonts/font = ExtResource("1_rw4l8")
+OptionButton/fonts/font = ExtResource("1_o5i2f")
 OptionButton/styles/focus = SubResource("StyleBoxFlat_ldam6")
 OptionButton/styles/hover = SubResource("StyleBoxFlat_638hp")
 OptionButton/styles/normal = SubResource("StyleBoxFlat_june7")
@@ -72,9 +72,9 @@ PopupMenu/colors/title_outline_modulate = Color(1, 1, 1, 1)
 PopupMenu/font_sizes/font_separator_size = 19
 PopupMenu/font_sizes/font_size = 19
 PopupMenu/font_sizes/title_font_size = 19
-PopupMenu/fonts/font = ExtResource("1_rw4l8")
-PopupMenu/fonts/font_separator = ExtResource("1_rw4l8")
-PopupMenu/fonts/title_font = ExtResource("1_rw4l8")
+PopupMenu/fonts/font = ExtResource("1_o5i2f")
+PopupMenu/fonts/font_separator = ExtResource("1_o5i2f")
+PopupMenu/fonts/title_font = ExtResource("1_o5i2f")
 PopupMenu/styles/embedded_border = SubResource("StyleBoxFlat_nkl1c")
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_7p0qj")
 PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxFlat_im0ij")

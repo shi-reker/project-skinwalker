@@ -223,13 +223,11 @@ func on_player_captured() -> void:
 func _on_player_captured() -> void:
 	pass
 
-
 func _on_player_entered_home() -> void:
 	Events.resolve_house_entry(
 		true,
 		is_instance_valid(stalker) and stalker.is_player_detected
 	)
-
 
 # =========================================================
 # Background Music

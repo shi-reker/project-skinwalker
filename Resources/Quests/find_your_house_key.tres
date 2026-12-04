@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://c4gvup2pvje0x"]
+
+[ext_resource type="Script" uid="uid://bm1bk3el6qi05" path="res://Scripts/Resources/quest_definition.gd" id="1_xtlmn"]
+
+[resource]
+script = ExtResource("1_xtlmn")
+id = 6
+title = "Find Your House Key"
+description = "Find the key to your house."
+objective = 1
+metadata/_custom_type_script = "uid://bm1bk3el6qi05"

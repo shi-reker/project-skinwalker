@@ -1,16 +1,26 @@
+
 extends Node2D
 class_name House
 
 var number: int
+
 @export var color: EnvironmentManager.HouseColor
 @export var street: Street
 @export var order_no: int = -1
 @export var interactable: InteractableComponent
 @export var is_home: bool = false
+@export var tresspassing_warning: int = 0
+var original_weight: ItemManager.Weight
+
 
 func _ready() -> void:
 	EnvironmentManager.add_house(self)
+	
+	if is_home and interactable != null:
+		original_weight = interactable.weight
+
 	setup_house_interaction()
+
 
 func setup_house_interaction() -> void:
 	if interactable == null:
@@ -20,29 +30,78 @@ func setup_house_interaction() -> void:
 	interactable.entity = self
 	interactable.interact_name = "GO HOME" if is_home else "ENTER HOUSE"
 	interactable.interact = enter_house
-	interactable.is_interactable = not is_home or is_home_unlocked()
+	interactable.is_interactable = true
 
 	if is_home:
 		if not is_in_group("home"):
 			add_to_group("home")
+
+		_update_interaction_weight()
+
 		if not QuestManager.quest_status_changed.is_connected(_on_quest_status_changed):
 			QuestManager.quest_status_changed.connect(_on_quest_status_changed)
+
 
 func setup_home() -> void:
 	is_home = true
 	setup_house_interaction()
 
+
+
 func enter_house() -> void:
-	if is_home and not is_home_unlocked():
-		return
 	if is_home:
+		# Pet quest must be completed first.
+		if not QuestManager.is_pet_quest_completed():
+			DialogueManager.show_simple_dialogue(
+				"You",
+				"I need to find Mr.Biscuit first"
+			)
+			return
+
+		# After finding the pet, the player must find the house key.
+		if not QuestManager.is_house_key_quest_completed():
+			QuestManager.offer_quest(
+				QuestManager.quest_resource[QuestManager.QuestId.FIND_YOUR_HOUSE_KEY]
+			)
+			DialogueManager.show_simple_dialogue(
+				"You",
+				"Oh no! i lost my key! I must've dropped it at the gas station."
+			)
+			return
+
 		Events.home_entered.emit()
+	#If player trying to enter the wrong house, give a tresspassing warning, max 3 tries
 	else:
-		Events.resolve_house_entry(false)
+		tresspassing_warning += 1
+		if tresspassing_warning <= 2:
+			DialogueManager.show_simple_dialogue(
+				"You",
+				"Wait.. This is not my house!"
+			)
+			NotifManager.mssgDisplay.Spawn(
+				NotifManager.whiteBG,
+				"Trespassing Warning %d/2" % tresspassing_warning
+			)
+		else :
+			Events.resolve_house_entry(false)
+
 
 func is_home_unlocked() -> bool:
-	return not QuestManager.is_pet_quest_active()
+	return (
+		QuestManager.is_pet_quest_completed()
+		and QuestManager.is_house_key_quest_completed()
+	)
 
-func _on_quest_status_changed(_quest_id: QuestManager.QuestId, _status: QuestManager.QuestStatus) -> void:
-	if is_home and interactable != null:
-		interactable.is_interactable = is_home_unlocked()
+
+func _update_interaction_weight() -> void:
+	if not is_home or interactable == null:
+		return
+
+	interactable.bypass_weight = not is_home_unlocked()
+
+
+func _on_quest_status_changed(
+	_quest_id: QuestManager.QuestId,
+	_status: QuestManager.QuestStatus
+) -> void:
+	_update_interaction_weight()

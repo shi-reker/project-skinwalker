@@ -76,8 +76,9 @@ theme_override_constants/separation = 0
 
 [node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1868048950]
 custom_minimum_size = Vector2(0, 60)
-custom_maximum_size = Vector2(-1, 60)
+custom_maximum_size = Vector2(-1, 70)
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_wj5hs")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1404368605]
@@ -92,7 +93,6 @@ size_flags_vertical = 3
 
 [node name="Quest2" parent="MarginContainer/VBoxContainer/MarginContainer/QuestsContainer" unique_id=1872932627 instance=ExtResource("2_jkj3m")]
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="Panel2" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1897207102]
 custom_maximum_size = Vector2(-1, 50)
