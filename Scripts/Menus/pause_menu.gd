@@ -8,13 +8,14 @@ class_name PauseMenu
 # =========================================================
 
 const SETTINGS_SCENE: PackedScene = preload(
-	"res://Scenes/Components/Pause Component/options.tscn"
+	"res://Scenes/Menus/options.tscn"
+	
 )
-
-const MAIN_MENU_SCENE: String = "res://Scenes/main_menu.tscn"
+const MAIN_MENU_SCENE: String = "res://Scenes/Menus/main_menu.tscn"
 
 const POINTER_SCENE: PackedScene = preload(
-	"res://Scenes/pointer.tscn"
+	"res://Scenes/UI Elements/pointer.tscn"
+	
 )
 
 const MAP_WORLD_TOP_LEFT := Vector2(296.0, 434.0)

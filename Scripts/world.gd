@@ -30,7 +30,14 @@ class_name World
 @onready var fire_ambiance: AudioStreamPlayer = $FireAmbiance
 @onready var vhs_ambiance: AudioStreamPlayer = $VhsAmbiance
 
-
+# =========================================================
+# Scenes
+# =========================================================
+const GAMEOVER_SCENE: String = "res://Scenes/Menus/game_over.tscn"
+const CAPTURED_SCENE: String = "res://Scenes/Menus/game_over_captured.tscn"
+const EXPOSED_SCENE: String = "res://Scenes/Menus/game_over_exposed.tscn"
+const TRESSPASSING_SCENE: String = "res://Scenes/Menus/game_over_tresspassing.tscn"
+const VICTORY_SCENE: String = "res://Scenes/Menus/victory.tscn"
 # =========================================================
 # Spawn Configuration
 # =========================================================
@@ -276,21 +283,21 @@ func game_over_captured() -> void:
 	await get_tree().create_timer(3.0).timeout
 
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
+	get_tree().change_scene_to_file(GAMEOVER_SCENE)
 
 
 func game_over_exposed() -> void:
 	Events.ending = 2
-	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
+	get_tree().change_scene_to_file(GAMEOVER_SCENE)
 
 
 func game_over_tresspassed() -> void:
 	Events.ending = 2
-	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
+	get_tree().change_scene_to_file(GAMEOVER_SCENE)
 
 
 func game_won() -> void:
-	get_tree().change_scene_to_file("res://Scenes/victory.tscn")
+	get_tree().change_scene_to_file(VICTORY_SCENE)
 
 
 # =========================================================

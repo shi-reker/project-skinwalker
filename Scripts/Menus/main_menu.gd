@@ -21,14 +21,16 @@ extends Control
 # =========================================================
 
 const SETTINGS_SCENE: PackedScene = preload(
-	"res://Scenes/Components/Pause Component/options.tscn"
+	"res://Scenes/Menus/options.tscn"
+	
 )
 
 const CREDITS_SCENE: PackedScene = preload(
-	"res://Scenes/credits.tscn"
+	"res://Scenes/Menus/credits.tscn"
+	
 )
 
-const WORLD_SCENE: String = "res://Scenes/alt-world.tscn"
+const WORLD_SCENE: String = "res://Scenes/Gameplay Scenes/alt-world.tscn"
 
 
 # =========================================================

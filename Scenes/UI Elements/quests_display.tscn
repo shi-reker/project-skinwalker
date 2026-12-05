@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yn8f3738u5hw"]
 
 [ext_resource type="Script" uid="uid://dhyhtxur58sse" path="res://Scripts/Menus/quests_display.gd" id="1_rf0si"]
-[ext_resource type="PackedScene" uid="uid://g77uxggti7hd" path="res://Scenes/quest_progress_display.tscn" id="2_jkj3m"]
+[ext_resource type="PackedScene" uid="uid://g77uxggti7hd" path="res://Scenes/UI Elements/quest_progress_display.tscn" id="2_jkj3m"]
 [ext_resource type="StyleBox" uid="uid://c3xag61ha6c0" path="res://Resources/Dialogues/dialogue_box.tres" id="3_1ac8q"]
 [ext_resource type="FontFile" uid="uid://dtyf883cvkg20" path="res://Fonts/HomeVideo-Regular.ttf" id="4_1ac8q"]
 
@@ -29,7 +29,6 @@ corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
 [node name="QuestsDisplay" type="PanelContainer" unique_id=2563716 node_paths=PackedStringArray("quests_container")]
-anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -1921.0

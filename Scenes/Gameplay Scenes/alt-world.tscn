@@ -18,9 +18,9 @@
 [ext_resource type="Texture2D" uid="uid://b5svf2q82yph8" path="res://Assets/Visuals/Tilemaps/pixelarium.png" id="12_elfcg"]
 [ext_resource type="Script" uid="uid://cxm8lpttu1dxt" path="res://Scripts/Actors/actors.gd" id="12_gn53j"]
 [ext_resource type="Resource" uid="uid://dh31wlw44pjmw" path="res://Resources/NPCs/impostor.tres" id="16_ukg31"]
-[ext_resource type="PackedScene" uid="uid://dpsgt3u853sxe" path="res://Scenes/text_overlay.tscn" id="17_p50x7"]
+[ext_resource type="PackedScene" uid="uid://dpsgt3u853sxe" path="res://Scenes/UI Elements/text_overlay.tscn" id="17_p50x7"]
 [ext_resource type="PackedScene" uid="uid://cvg688yjosedx" path="res://Scenes/Components/quest_item.tscn" id="19_jfgu2"]
-[ext_resource type="Resource" uid="uid://dcnfvf3vdwkfj" path="res://Resources/Items/player_house_key.tres" id="20_jby4m"]
+[ext_resource type="Resource" uid="uid://dcnfvf3vdwkfj" path="res://Resources/Audio/player_house_key.tres" id="20_jby4m"]
 [ext_resource type="Resource" uid="uid://5ojb1ranwha7" path="res://Resources/NPCs/observer1.tres" id="20_ubxmd"]
 [ext_resource type="PackedScene" uid="uid://dlxxrbsonwotc" path="res://Scenes/Environments/SpatialAudio.tscn" id="21_bftph"]
 [ext_resource type="Resource" uid="uid://cugy8861ddfkc" path="res://Resources/NPCs/observer2.tres" id="21_gn53j"]
@@ -34,12 +34,12 @@
 [ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="29_jp7ex"]
 [ext_resource type="PackedScene" uid="uid://bxsfjho2h3vhj" path="res://Scenes/Actors/stalker.tscn" id="30_fyxux"]
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="31_lkpmk"]
-[ext_resource type="PackedScene" uid="uid://drtlc4sdxqd3s" path="res://Scenes/Components/tutorial.tscn" id="32_1eudv"]
-[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="32_1eudv1"]
+[ext_resource type="PackedScene" uid="uid://drtlc4sdxqd3s" path="res://Scenes/Menus/tutorial.tscn" id="32_1eudv"]
+[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/UI Elements/text_notification.tscn" id="32_1eudv1"]
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="33_866uu"]
 [ext_resource type="PackedScene" uid="uid://dal3i3qvx2elt" path="res://Scenes/Environments/street.tscn" id="34_la76y"]
-[ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/pause_menu.tscn" id="39_amo57"]
-[ext_resource type="PackedScene" uid="uid://yn8f3738u5hw" path="res://Scenes/quests_display.tscn" id="39_la76y"]
+[ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/Menus/pause_menu.tscn" id="39_amo57"]
+[ext_resource type="PackedScene" uid="uid://yn8f3738u5hw" path="res://Scenes/UI Elements/quests_display.tscn" id="39_la76y"]
 [ext_resource type="Resource" uid="uid://85aim7l853wo" path="res://Resources/NPCs/oji-san.tres" id="40_jfgu2"]
 [ext_resource type="Resource" uid="uid://c3qsmrhowax0k" path="res://Resources/NPCs/yapper.tres" id="41_jby4m"]
 [ext_resource type="Resource" uid="uid://d0w7ug4rrn1f2" path="res://Resources/NPCs/innocent_idiot.tres" id="42_elfcg"]
@@ -47,6 +47,9 @@
 
 [sub_resource type="Environment" id="Environment_wj5hs"]
 background_mode = 3
+ambient_light_source = 2
+ambient_light_color = Color(0.32156864, 0.41960785, 0.5137255, 1)
+ambient_light_energy = 2.0
 ssao_radius = 1.99
 glow_enabled = true
 glow_intensity = 1.83
@@ -1165,7 +1168,7 @@ position = Vector2(2400, 2200)
 script = ExtResource("12_gn53j")
 
 [node name="Player" parent="Actors" unique_id=473171831 groups=["player"] instance=ExtResource("27_2105l")]
-position = Vector2(-1170, 182)
+position = Vector2(80, 109)
 
 [node name="Camera2D" type="Camera2D" parent="Actors/Player" unique_id=1530724991]
 position = Vector2(-1, 0)
@@ -1638,6 +1641,7 @@ grow_vertical = 2
 
 [node name="QuestsDisplay" parent="Overlays/HUD" unique_id=2563716 instance=ExtResource("39_la76y")]
 layout_mode = 1
+anchors_preset = 1
 offset_left = -1869.0
 offset_top = 23.0
 offset_right = -1469.0

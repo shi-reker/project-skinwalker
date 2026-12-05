@@ -6,8 +6,18 @@ extends CanvasLayer
 @export var bg:TextureRect
 @export var sub:Label
 
+# =========================================================
+# Scenes
+# =========================================================
+
+const WORLD_SCENE: String = "res://Scenes/Gameplay Scenes/alt-world.tscn"
+const MAIN_MENU_SCENE: String = "res://Scenes/Menus/main_menu.tscn"
+# =========================================================
+# Assets
+# =========================================================
 var bg1 := preload("res://Assets/Game Over & Victory Screens/gameover1.png")
 var bg2 := preload("res://Assets/Game Over & Victory Screens/gameover2.png")
+
 var gameOver1Pos:Vector2 = Vector2(96, 220)
 var gameOver2Pos:Vector2 = Vector2(934, 220)
 var subText1:String = "You've Been Caught by The Stalker"
@@ -32,8 +42,8 @@ func _ready() -> void:
 
 func _on_retry_pressed() -> void:
 	SoundManager.play_button_sfx()
-	get_tree().change_scene_to_file("res://Scenes/alt-world.tscn")
+	get_tree().change_scene_to_file(WORLD_SCENE)
 
 func _on_back_to_menu_pressed() -> void:
 	SoundManager.general_button_sfx()
-	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

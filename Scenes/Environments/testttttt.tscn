@@ -5,12 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://bxsfjho2h3vhj" path="res://Scenes/Actors/stalker.tscn" id="3_4towk"]
 [ext_resource type="PackedScene" uid="uid://dal3i3qvx2elt" path="res://Scenes/Environments/street.tscn" id="4_ytxsv"]
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="5_1jlw6"]
-[ext_resource type="PackedScene" uid="uid://yn8f3738u5hw" path="res://Scenes/quests_display.tscn" id="7_1jlw6"]
-[ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/pause_menu.tscn" id="8_1jlw6"]
+[ext_resource type="PackedScene" uid="uid://yn8f3738u5hw" path="res://Scenes/UI Elements/quests_display.tscn" id="7_1jlw6"]
+[ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/Menus/pause_menu.tscn" id="8_1jlw6"]
 [ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="8_ytxsv"]
 [ext_resource type="PackedScene" uid="uid://0m4qe4w4uu0p" path="res://Scenes/Environments/pet.tscn" id="10_b0yhb"]
 [ext_resource type="PackedScene" uid="uid://cd6t27wb4rlh5" path="res://Scenes/Environments/camera.tscn" id="10_nc72j"]
-[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/text_notification.tscn" id="11_nc72j"]
+[ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/UI Elements/text_notification.tscn" id="11_nc72j"]
 
 [node name="Node2D" type="Node2D" unique_id=1552784915 node_paths=PackedStringArray("player", "stalker", "home", "search_route_locs", "quests_display", "debug_label", "pause_menu")]
 script = ExtResource("1_cy3qn")
