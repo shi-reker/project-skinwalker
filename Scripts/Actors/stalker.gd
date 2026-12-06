@@ -32,7 +32,7 @@ var has_last_known_position: bool = false
 
 var is_player_detected: bool = false
 #change this to true to disable stalker for debugging purpose
-@export var debug_disable_stalker: bool = true
+@export var debug_disable_stalker: bool = false
 
 # =========================================================
 # Environment Data

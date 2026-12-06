@@ -26,7 +26,7 @@ func setup() -> void:
 		return
 
 	sprite.texture = item_def.texture
-	global_position = item_def.position
+	sprite.scale = item_def.sprite_scale
 
 	ItemManager.item_quantities[item_def.id] = 0
 

@@ -8,4 +8,5 @@ id = 6
 title = "Find Your House Key"
 description = "Find the key to your house."
 objective = 1
+target_item_id = 3
 metadata/_custom_type_script = "uid://bm1bk3el6qi05"

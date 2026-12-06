@@ -75,7 +75,6 @@ func _ready() -> void:
 	_setup_managers()
 
 	show_tutorial()
-
 	if notif != null:
 		NotifManager.mssgDisplay.Spawn(
 			NotifManager.whiteBG,
