@@ -31,7 +31,8 @@ var last_known_position: Vector2 = Vector2.ZERO
 var has_last_known_position: bool = false
 
 var is_player_detected: bool = false
-
+#change this to true to disable stalker for debugging purpose
+@export var debug_disable_stalker: bool = true
 
 # =========================================================
 # Environment Data
@@ -65,7 +66,6 @@ func _ready() -> void:
 	call_deferred("_initialize_state_machine")
 	_initialize_detection()
 	_connect_signals()
-
 
 func _physics_process(_delta: float) -> void:
 	check_capture_distance()
@@ -126,7 +126,8 @@ func _initialize_state_machine() -> void:
 		return
 
 	state_machine.setup(self)
-
+	if debug_disable_stalker:
+		_disable_stalker_for_debug()
 
 func _initialize_detection() -> void:
 	if detection_component == null:
@@ -235,3 +236,31 @@ func play_pursuit_scream() -> void:
 func play_surveil_sound() -> void:
 	if surveil_sound != null:
 		surveil_sound.play()
+
+
+# =========================================================
+# Debug
+# =========================================================
+
+func _disable_stalker_for_debug() -> void:
+	set_physics_process(false)
+	visible = false
+
+	if state_machine != null:
+		state_machine.set_physics_process(false)
+		state_machine.set_process(false)
+
+	if detection_component != null:
+		detection_component.set_physics_process(false)
+		detection_component.set_process(false)
+		detection_component.monitoring = false
+
+	if movement_component != null:
+		movement_component.set_physics_process(false)
+		movement_component.set_process(false)
+
+	if pursuit_scream != null:
+		pursuit_scream.stop()
+
+	if surveil_sound != null:
+		surveil_sound.stop()

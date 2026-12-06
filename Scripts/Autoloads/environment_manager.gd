@@ -19,7 +19,7 @@ var house_nodes: Array[House] = []
 var color_houses: Dictionary[HouseColor, Array] = {} # [house_node1, house_node2]
 
 var home_node: House = null
-
+var trespassing_warning: int = 0
 
 # =========================================================
 # Home Hints

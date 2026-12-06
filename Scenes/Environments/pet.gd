@@ -150,8 +150,6 @@ func _on_pickup_attempted() -> void:
 		print_debug("FAIL!")
 		return
 
-	print_debug("GOTCHA")
-
 	interactable.is_interactable = false
 	# interactable.set_deferred("monitoring", false)
 

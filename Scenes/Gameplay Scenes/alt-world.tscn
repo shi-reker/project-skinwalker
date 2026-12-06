@@ -31,7 +31,7 @@
 [ext_resource type="Resource" uid="uid://bxjy2p0h8a5cf" path="res://Resources/NPCs/observer6.tres" id="25_8aklq"]
 [ext_resource type="PackedScene" uid="uid://bj87j4ak260gm" path="res://Scenes/Actors/player.tscn" id="27_2105l"]
 [ext_resource type="Script" uid="uid://bpsr3ni5x3orx" path="res://Scripts/Components/camera_system.gd" id="28_1j46v"]
-[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="29_jp7ex"]
+[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/UI Elements/dialogue_box.tscn" id="29_jp7ex"]
 [ext_resource type="PackedScene" uid="uid://bxsfjho2h3vhj" path="res://Scenes/Actors/stalker.tscn" id="30_fyxux"]
 [ext_resource type="Shader" uid="uid://byktscp4wujur" path="res://Shaders/VHSEffect.gdshader" id="31_lkpmk"]
 [ext_resource type="PackedScene" uid="uid://drtlc4sdxqd3s" path="res://Scenes/Menus/tutorial.tscn" id="32_1eudv"]
@@ -1168,7 +1168,7 @@ position = Vector2(2400, 2200)
 script = ExtResource("12_gn53j")
 
 [node name="Player" parent="Actors" unique_id=473171831 groups=["player"] instance=ExtResource("27_2105l")]
-position = Vector2(80, 109)
+position = Vector2(776, 352)
 
 [node name="Camera2D" type="Camera2D" parent="Actors/Player" unique_id=1530724991]
 position = Vector2(-1, 0)
@@ -1641,7 +1641,6 @@ grow_vertical = 2
 
 [node name="QuestsDisplay" parent="Overlays/HUD" unique_id=2563716 instance=ExtResource("39_la76y")]
 layout_mode = 1
-anchors_preset = 1
 offset_left = -1869.0
 offset_top = 23.0
 offset_right = -1469.0

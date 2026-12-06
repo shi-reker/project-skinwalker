@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://rueawrs8jnyg" path="res://Scenes/Actors/npc.tscn" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="4_k7acu"]
 [ext_resource type="PackedScene" uid="uid://dal3i3qvx2elt" path="res://Scenes/Environments/street.tscn" id="5_5v1tr"]
-[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="9_ikia7"]
+[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/UI Elements/dialogue_box.tscn" id="9_ikia7"]
 [ext_resource type="PackedScene" uid="uid://yn8f3738u5hw" path="res://Scenes/UI Elements/quests_display.tscn" id="12_7yui6"]
 [ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/Menus/pause_menu.tscn" id="13_c5t2i"]
 [ext_resource type="AudioStream" uid="uid://kcemnfiico12" path="res://Assets/Audio/Ambience/182368__kingsrow__fire-crackling-02.ogg" id="14_kn0ld"]

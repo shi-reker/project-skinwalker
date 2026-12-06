@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://nl0y62c0b23m" path="res://Resources/Events/placeholder_event.tres" id="4_c8duk"]
 [ext_resource type="Script" uid="uid://bmte47gmnm3nf" path="res://Scripts/Components/dialogue_component.gd" id="4_frki8"]
 [ext_resource type="Resource" uid="uid://bqalncvxla66c" path="res://Resources/Events/10_shadows.tres" id="4_jt518"]
-[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="4_nxj8n"]
+[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/UI Elements/dialogue_box.tscn" id="4_nxj8n"]
 [ext_resource type="Resource" uid="uid://ydf13xd5qb3k" path="res://Resources/Events/aura_farm.tres" id="5_r4ihy"]
 [ext_resource type="Resource" uid="uid://g1nil5oplqav" path="res://Resources/Events/confession.tres" id="5_uppob"]
 [ext_resource type="Resource" uid="uid://y56ophejvnt6" path="res://Resources/UI Elements/placeholder_dialogue.tres" id="5_ybkmv"]

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://4rkiat0jfniq" path="res://Scenes/Environments/house.tscn" id="5_1jlw6"]
 [ext_resource type="PackedScene" uid="uid://yn8f3738u5hw" path="res://Scenes/UI Elements/quests_display.tscn" id="7_1jlw6"]
 [ext_resource type="PackedScene" uid="uid://ccory64uumym1" path="res://Scenes/Menus/pause_menu.tscn" id="8_1jlw6"]
-[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/Components/dialogue_box.tscn" id="8_ytxsv"]
+[ext_resource type="PackedScene" uid="uid://b867a6fxqgem3" path="res://Scenes/UI Elements/dialogue_box.tscn" id="8_ytxsv"]
 [ext_resource type="PackedScene" uid="uid://0m4qe4w4uu0p" path="res://Scenes/Environments/pet.tscn" id="10_b0yhb"]
 [ext_resource type="PackedScene" uid="uid://cd6t27wb4rlh5" path="res://Scenes/Environments/camera.tscn" id="10_nc72j"]
 [ext_resource type="PackedScene" uid="uid://cesbbqqqtm23h" path="res://Scenes/UI Elements/text_notification.tscn" id="11_nc72j"]

@@ -56,6 +56,11 @@ signal quest_status_changed(
 	status: QuestStatus
 )
 
+signal quest_progress_changed(
+	quest_id: QuestId,
+	progress: int
+)
+
 
 # =========================================================
 # Target Node Registration

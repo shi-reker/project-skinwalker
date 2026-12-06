@@ -215,21 +215,46 @@ func _on_detect_area_area_entered(area: Area2D) -> void:
 	if not (area is InteractableComponent):
 		return
 
-	if not area.interaction_ended.is_connected(_on_interaction_ended):
-		area.interaction_ended.connect(_on_interaction_ended)
+	if not area.interactable_changed.is_connected(
+		_on_interactable_changed
+	):
+		area.interactable_changed.connect(
+			_on_interactable_changed
+		)
 
-	set_interaction_available(true, area.global_position)
-	cur_interactables.push_back(area)
+	if area.is_interactable:
+		if area not in cur_interactables:
+			cur_interactables.push_back(area)
 
+	_refresh_interact_popup()
 
 func _on_detect_area_area_exited(area: Area2D) -> void:
 	if not (area is InteractableComponent):
 		return
 
+	if area.interactable_changed.is_connected(
+		_on_interactable_changed
+	):
+		area.interactable_changed.disconnect(
+			_on_interactable_changed
+		)
+
 	if hold_target == area:
-		hold_target.cancel_hold()
+		area.cancel_hold()
 
 	cur_interactables.erase(area)
+
+	_refresh_interact_popup()
+	
+func _on_interactable_changed(_value: bool) -> void:
+	_refresh_interact_popup()
+
+
+func _refresh_interact_popup() -> void:
+	cur_interactables = cur_interactables.filter(
+		func(item):
+			return is_instance_valid(item) and item.is_interactable
+	)
 
 	if cur_interactables.is_empty():
 		set_interaction_available(false)
@@ -238,7 +263,6 @@ func _on_detect_area_area_exited(area: Area2D) -> void:
 			true,
 			cur_interactables[0].global_position
 		)
-
 
 # =========================================================
 # NPC Detection

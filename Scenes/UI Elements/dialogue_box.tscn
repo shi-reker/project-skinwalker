@@ -22,11 +22,12 @@ font = ExtResource("4_e04lf")
 font_size = 38
 
 [node name="DialogueBox" type="TextureButton" unique_id=1390935538 node_paths=PackedStringArray("speakerBox", "speakerText", "text", "closeButton", "c1", "c2", "c3", "c4")]
+custom_maximum_size = Vector2(1750, -1)
 anchors_preset = -1
-offset_left = -521.0
-offset_top = -88.5
-offset_right = 521.0
-offset_bottom = 88.5
+offset_left = 55.0
+offset_top = 840.0
+offset_right = 1855.0
+offset_bottom = 1017.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_10vpv")
@@ -40,6 +41,7 @@ c3 = NodePath("Choices/Choice3")
 c4 = NodePath("Choices/Choice4")
 
 [node name="DialogueContainer" type="MarginContainer" parent="." unique_id=2035431577]
+custom_maximum_size = Vector2(1750, -1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,13 +50,16 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="Panel" parent="DialogueContainer" unique_id=126773779]
+custom_maximum_size = Vector2(1750, -1)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_c26mk")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DialogueContainer" unique_id=1094832696]
+custom_maximum_size = Vector2(1750, -1)
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="DialogueContainer/HBoxContainer" unique_id=880855223]
+custom_maximum_size = Vector2(-1, 800)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 100

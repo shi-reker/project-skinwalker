@@ -5,8 +5,16 @@ class_name InteractableComponent
 signal interaction_ended
 
 @export var interact_name: String = ""
-@export var is_interactable: bool = true
 @export var weight: ItemManager.Weight = ItemManager.Weight.NONE
+signal interactable_changed(value: bool)
+
+@export var is_interactable: bool = true:
+	set(value):
+		if is_interactable == value:
+			return
+
+		is_interactable = value
+		interactable_changed.emit(value)
 
 var entity: Node2D
 var progress_bar: TextureProgressBar

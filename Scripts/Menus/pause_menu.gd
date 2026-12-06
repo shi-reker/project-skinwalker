@@ -23,7 +23,7 @@ const MAP_WORLD_SIZE := Vector2(4235.0, 4177.0)
 const MAP_DISPLAY_SIZE := Vector2(778.0, 760.0)
 
 const HOME_ICON_TEXTURE: Texture2D = preload(
-	"res://Assets/Visuals/icons/home by Flaticon.png"
+	"res://Assets/Visuals/Icons/home by Flaticon.png"
 )
 
 const PLAYER_ICON: Texture2D = preload(

@@ -25,6 +25,33 @@ var quest_node: Dictionary[QuestManager.QuestId, ProgressDisplay] = {}
 func setup() -> void:
 	reset()
 
+	if not QuestManager.quest_status_changed.is_connected(
+		_on_quest_status_changed
+	):
+		QuestManager.quest_status_changed.connect(
+			_on_quest_status_changed
+		)
+
+	if not QuestManager.quest_progress_changed.is_connected(
+		_on_quest_progress_changed
+	):
+		QuestManager.quest_progress_changed.connect(
+			_on_quest_progress_changed
+		)
+
+
+func _on_quest_progress_changed(
+	quest_id: QuestManager.QuestId,
+	progress: int
+) -> void:
+	var quest_def: QuestDefinition = QuestManager.quest_resource.get(
+		quest_id
+	)
+
+	if quest_def == null:
+		return
+
+	update_quest(quest_def, progress)
 
 # =========================================================
 # Quest Management
@@ -51,7 +78,30 @@ func update_quest(quest: QuestDefinition, progress: int) -> void:
 		quest.required_count
 	]
 
+func _on_quest_status_changed(
+	quest_id: QuestManager.QuestId,
+	status: QuestManager.QuestStatus
+) -> void:
 
+	if status == QuestManager.QuestStatus.ACTIVE:
+		var quest_def: QuestDefinition = QuestManager.quest_resource.get(
+			quest_id
+		)
+
+		if quest_def == null:
+			return
+
+		add_quest(quest_def)
+
+	elif status == QuestManager.QuestStatus.COMPLETED:
+		remove_quest(quest_id)
+
+func remove_quest(quest_id: QuestManager.QuestId) -> void:
+	if not quest_node.has(quest_id):
+		return
+
+	quest_node[quest_id].queue_free()
+	quest_node.erase(quest_id)
 # =========================================================
 # Reset
 # =========================================================

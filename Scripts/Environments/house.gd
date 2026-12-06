@@ -9,7 +9,6 @@ var number: int
 @export var order_no: int = -1
 @export var interactable: InteractableComponent
 @export var is_home: bool = false
-@export var tresspassing_warning: int = 0
 var original_weight: ItemManager.Weight
 
 
@@ -60,27 +59,31 @@ func enter_house() -> void:
 
 		# After finding the pet, the player must find the house key.
 		if not QuestManager.is_house_key_quest_completed():
-			QuestManager.offer_quest(
-				QuestManager.quest_resource[QuestManager.QuestId.FIND_YOUR_HOUSE_KEY]
-			)
-			DialogueManager.show_simple_dialogue(
-				"You",
-				"Oh no! i lost my key! I must've dropped it at the gas station."
-			)
-			return
+			var key_quest_id = QuestManager.QuestId.FIND_YOUR_HOUSE_KEY
+
+			if QuestManager.get_quest_status(key_quest_id) == QuestManager.QuestStatus.NOT_STARTED:
+				QuestManager.offer_quest(
+					QuestManager.quest_resource[key_quest_id]
+				)
+				DialogueManager.show_simple_dialogue(
+					"You",
+		            "Oh no! I lost my key! I must've dropped it at the gas station."
+				)
+
+		return
 
 		Events.home_entered.emit()
 	#If player trying to enter the wrong house, give a tresspassing warning, max 3 tries
 	else:
-		tresspassing_warning += 1
-		if tresspassing_warning <= 2:
+		EnvironmentManager.trespassing_warning += 1
+		if EnvironmentManager.trespassing_warning <= 2:
 			DialogueManager.show_simple_dialogue(
 				"You",
 				"Wait.. This is not my house!"
 			)
 			NotifManager.mssgDisplay.Spawn(
 				NotifManager.whiteBG,
-				"Trespassing Warning %d/2" % tresspassing_warning
+				"Trespassing Warning %d/2" % EnvironmentManager.trespassing_warning
 			)
 		else :
 			Events.resolve_house_entry(false)
