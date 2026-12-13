@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br3hett5r1uas"
-path="res://.godot/imported/oak_spring_32px.png-0c3e16e3140450a142b47e13e7ddbce4.ctex"
+path="res://.godot/imported/oak_spring_32px.png-b1525778adfaae92537749baacd8fb73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/packs/Seedgrown/Seedgrown_32px/no_shadow/oak_spring_32px.png"
-dest_files=["res://.godot/imported/oak_spring_32px.png-0c3e16e3140450a142b47e13e7ddbce4.ctex"]
+source_file="res://Assets/Visuals/tilemaps/packs/Seedgrown/Seedgrown_32px/no_shadow/oak_spring_32px.png"
+dest_files=["res://.godot/imported/oak_spring_32px.png-b1525778adfaae92537749baacd8fb73.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

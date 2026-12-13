@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8ofmffhqk7i1"
-path="res://.godot/imported/tile_0248.png-36d29bc46ffc54471d5228038a44ac6c.ctex"
+path="res://.godot/imported/tile_0248.png-ecd71715139651902f0600ef1ce573dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/packs/kenney_rpgUrbanKit/Tiles/tile_0248.png"
-dest_files=["res://.godot/imported/tile_0248.png-36d29bc46ffc54471d5228038a44ac6c.ctex"]
+source_file="res://Assets/Visuals/tilemaps/packs/kenney_rpgUrbanKit/Tiles/tile_0248.png"
+dest_files=["res://.godot/imported/tile_0248.png-ecd71715139651902f0600ef1ce573dd.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

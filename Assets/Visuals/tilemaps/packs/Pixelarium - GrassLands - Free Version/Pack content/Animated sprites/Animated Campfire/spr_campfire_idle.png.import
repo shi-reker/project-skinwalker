@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s47deb8deow2"
-path="res://.godot/imported/spr_campfire_idle.png-85572cb37c0b29c6b79b8df18703e27a.ctex"
+path="res://.godot/imported/spr_campfire_idle.png-5956f6e2306bf0c64a1a9c81b5f580ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Campfire/spr_campfire_idle.png"
-dest_files=["res://.godot/imported/spr_campfire_idle.png-85572cb37c0b29c6b79b8df18703e27a.ctex"]
+source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated Campfire/spr_campfire_idle.png"
+dest_files=["res://.godot/imported/spr_campfire_idle.png-5956f6e2306bf0c64a1a9c81b5f580ff.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

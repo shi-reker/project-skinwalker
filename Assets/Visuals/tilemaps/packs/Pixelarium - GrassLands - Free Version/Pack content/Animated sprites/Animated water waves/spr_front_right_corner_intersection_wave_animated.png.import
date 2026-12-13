@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfhwgbt4svwrl"
-path="res://.godot/imported/spr_front_right_corner_intersection_wave_animated.png-ac029976747084f5c63962e42d54027b.ctex"
+path="res://.godot/imported/spr_front_right_corner_intersection_wave_animated.png-857cb99f4a58029485b15a2ba27cd724.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_front_right_corner_intersection_wave_animated.png"
-dest_files=["res://.godot/imported/spr_front_right_corner_intersection_wave_animated.png-ac029976747084f5c63962e42d54027b.ctex"]
+source_file="res://Assets/Visuals/tilemaps/packs/Pixelarium - GrassLands - Free Version/Pack content/Animated sprites/Animated water waves/spr_front_right_corner_intersection_wave_animated.png"
+dest_files=["res://.godot/imported/spr_front_right_corner_intersection_wave_animated.png-857cb99f4a58029485b15a2ba27cd724.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

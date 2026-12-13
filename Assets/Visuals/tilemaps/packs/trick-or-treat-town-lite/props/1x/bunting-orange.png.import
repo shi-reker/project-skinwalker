@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6qwepmplx347"
-path="res://.godot/imported/bunting-orange.png-ab977be041511b9f5ddf7f8e1b796b72.ctex"
+path="res://.godot/imported/bunting-orange.png-77b0050112835e2da31c93d962c15d83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/packs/trick-or-treat-town-lite/props/1x/bunting-orange.png"
-dest_files=["res://.godot/imported/bunting-orange.png-ab977be041511b9f5ddf7f8e1b796b72.ctex"]
+source_file="res://Assets/Visuals/tilemaps/packs/trick-or-treat-town-lite/props/1x/bunting-orange.png"
+dest_files=["res://.godot/imported/bunting-orange.png-77b0050112835e2da31c93d962c15d83.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

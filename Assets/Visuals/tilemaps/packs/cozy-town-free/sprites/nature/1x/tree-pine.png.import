@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5elcbakd6l35"
-path="res://.godot/imported/tree-pine.png-d5f52b02e8026b97da5d84a92b9f6477.ctex"
+path="res://.godot/imported/tree-pine.png-bca93e0712fa499360b5a685149844d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/packs/cozy-town-free/sprites/nature/1x/tree-pine.png"
-dest_files=["res://.godot/imported/tree-pine.png-d5f52b02e8026b97da5d84a92b9f6477.ctex"]
+source_file="res://Assets/Visuals/tilemaps/packs/cozy-town-free/sprites/nature/1x/tree-pine.png"
+dest_files=["res://.godot/imported/tree-pine.png-bca93e0712fa499360b5a685149844d5.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

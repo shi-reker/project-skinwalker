@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cixdgtleeb8iu"
-path="res://.godot/imported/npc7 d.png-d906024c78c67673f3d34babc20c18fb.ctex"
+path="res://.godot/imported/npc7 d.png-1502d0c34407ea6450c27b48489be29f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Sprites/NPCs/individual 16x16/npc7 d.png"
-dest_files=["res://.godot/imported/npc7 d.png-d906024c78c67673f3d34babc20c18fb.ctex"]
+source_file="res://Assets/Visuals/sprites/NPCs/individual 16x16/npc7 d.png"
+dest_files=["res://.godot/imported/npc7 d.png-1502d0c34407ea6450c27b48489be29f.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

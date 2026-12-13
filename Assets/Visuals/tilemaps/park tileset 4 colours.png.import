@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ycsx6qaxs4j6"
-path="res://.godot/imported/park tileset 4 colours.png-4f54f6c1dca0333a0a5bffee2105b682.ctex"
+path="res://.godot/imported/park tileset 4 colours.png-8716f794c2d4a6786a6b8c15c33d8037.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/park tileset 4 colours.png"
-dest_files=["res://.godot/imported/park tileset 4 colours.png-4f54f6c1dca0333a0a5bffee2105b682.ctex"]
+source_file="res://Assets/Visuals/tilemaps/park tileset 4 colours.png"
+dest_files=["res://.godot/imported/park tileset 4 colours.png-8716f794c2d4a6786a6b8c15c33d8037.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

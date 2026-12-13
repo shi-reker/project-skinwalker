@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7f7pgc4f45kp"
-path="res://.godot/imported/pixel houses.png-cfbb41c06ed1762d66e99348544baab7.ctex"
+path="res://.godot/imported/pixel houses.png-3c16e6c872ae98b42a91f8ed6dede1cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Visuals/Tilemaps/pixel houses.png"
-dest_files=["res://.godot/imported/pixel houses.png-cfbb41c06ed1762d66e99348544baab7.ctex"]
+source_file="res://Assets/Visuals/tilemaps/pixel houses.png"
+dest_files=["res://.godot/imported/pixel houses.png-3c16e6c872ae98b42a91f8ed6dede1cf.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
