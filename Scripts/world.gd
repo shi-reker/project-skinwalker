@@ -26,10 +26,6 @@ class_name World
 @onready var hud: Control = $Overlays/HUD
 @onready var environment: Node2D = $Environment
 @onready var trees: TileMapLayer = $Environment/Trees
-
-@onready var fire_ambiance: AudioStreamPlayer = $FireAmbiance
-@onready var vhs_ambiance: AudioStreamPlayer = $VhsAmbiance
-
 # =========================================================
 # Scenes
 # =========================================================

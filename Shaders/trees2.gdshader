@@ -12,27 +12,27 @@
 //uniform float sway_falloff : hint_range(0.0, 1.0) = 0.25;
 //
 //void vertex() {
-    //// Sample the texture color at this vertex.
-    //vec4 tex = texture(TEXTURE, UV);
-    //vec3 color = tex.rgb;
+	//// Sample the texture color at this vertex.
+	//vec4 tex = texture(TEXTURE, UV);
+	//vec3 color = tex.rgb;
 //
-    //// Detect green-dominant pixels.
-    //float green_score = color.g - max(color.r, color.b);
+	//// Detect green-dominant pixels.
+	//float green_score = color.g - max(color.r, color.b);
 //
-    //float leaf_mask = smoothstep(
-        //green_threshold,
-        //green_threshold + 0.08,
-        //green_score
-    //);
+	//float leaf_mask = smoothstep(
+		//green_threshold,
+		//green_threshold + 0.08,
+		//green_score
+	//);
 //
-    //// Reduce sway near the lower part of the tree.
-    //leaf_mask *= smoothstep(
-        //0.0,
-        //sway_falloff,
-        //1.0 - UV.y
-    //);
+	//// Reduce sway near the lower part of the tree.
+	//leaf_mask *= smoothstep(
+		//0.0,
+		//sway_falloff,
+		//1.0 - UV.y
+	//);
 //
-    //float sway = sin(TIME * sway_speed);
+	//float sway = sin(TIME * sway_speed);
 //
-    //VERTEX.x += sway * sway_strength * leaf_mask;
+	//VERTEX.x += sway * sway_strength * leaf_mask;
 //}

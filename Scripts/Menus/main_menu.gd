@@ -12,9 +12,6 @@ extends Control
 
 @onready var music_delay: Timer = $MusicDelay
 
-@onready var fire_ambiance: AudioStreamPlayer = $FireAmbiance
-@onready var vhs_ambiance: AudioStreamPlayer = $VhsAmbiance
-
 
 # =========================================================
 # Scenes
@@ -44,7 +41,8 @@ func _ready() -> void:
 
 func _connect_signals() -> void:
 	SoundManager.BGMPlayer.finished.connect(_on_music_finished)
-	music_delay.timeout.connect(_on_music_delay_timeout)
+	if not music_delay.timeout.is_connected(_on_music_delay_timeout):
+		music_delay.timeout.connect(_on_music_delay_timeout)
 
 
 func _setup_audio() -> void:

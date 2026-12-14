@@ -136,14 +136,6 @@ texture_normal = ExtResource("14_m3bi6")
 texture_pressed = ExtResource("15_wyh8j")
 texture_hover = ExtResource("15_wyh8j")
 
-[node name="MainMenuContent" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1253420565]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 137.0
-offset_top = 1.0
-offset_right = 177.0
-offset_bottom = 41.0
-
 [node name="Logo" type="TextureRect" parent="." unique_id=919366827]
 layout_mode = 0
 offset_left = 115.0

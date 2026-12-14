@@ -11,7 +11,7 @@ enum QuestId {
 	MAYA_LOCKET,
 	FIND_KEY,
 	ESCORT_NPC,
-	FIND_CLOTHES,
+	FIND_MAKEUP,
 	FIND_PET,
 	FIND_YOUR_HOUSE_KEY
 }
@@ -108,10 +108,13 @@ func _load_default_quest_resources() -> void:
 		QuestId.ESCORT_NPC,
 		"res://Resources/Quests/fetch_spare_key.tres"
 	)
-
+	
+	# WORKING QUESTS
+	
 	_load_default_quest(
-		QuestId.FIND_CLOTHES,
-		"res://Resources/Quests/fetch_clothes.tres"
+		QuestId.FIND_MAKEUP,
+		"res://Resources/Quests/find_makeup.tres"
+		
 	)
 
 	_load_default_quest(

@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("2_taybp")
-id = 2
-title = "Find her some hair products!"
+id = 4
+title = "Find Sussy makeup to disguise herself"
 objective = 1
 target_item_id = 2
+target_npc_id = 4
 metadata/_custom_type_script = "uid://bm1bk3el6qi05"

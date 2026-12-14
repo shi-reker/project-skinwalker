@@ -73,10 +73,14 @@ func _ready() -> void:
 func setup(_world: World) -> void:
 	world = _world
 
-	options_button.pressed.connect(_on_options_pressed)
-	resume_button.pressed.connect(_on_resume_pressed)
-	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	if not options_button.pressed.is_connected(_on_options_pressed):
+		options_button.pressed.connect(_on_options_pressed)
 
+	if not resume_button.pressed.is_connected(_on_resume_pressed):
+		resume_button.pressed.connect(_on_resume_pressed)
+
+	if not main_menu_button.pressed.is_connected(_on_main_menu_pressed):
+		main_menu_button.pressed.connect(_on_main_menu_pressed)
 
 # =========================================================
 # Map Refresh

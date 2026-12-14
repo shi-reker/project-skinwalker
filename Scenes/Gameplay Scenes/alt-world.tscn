@@ -1166,7 +1166,22 @@ position = Vector2(3469, 2579)
 [node name="KeySpawn4" type="Marker2D" parent="Items/HouseKeySpawnPoints" unique_id=614287692]
 position = Vector2(3778, 2516)
 
+[node name="MakeupSpawnPoints" type="Node2D" parent="Items" unique_id=33996881]
+
+[node name="MakeupSpawn1" type="Marker2D" parent="Items/MakeupSpawnPoints" unique_id=540413404]
+position = Vector2(1639, 3151)
+
+[node name="MakeupSpawn2" type="Marker2D" parent="Items/MakeupSpawnPoints" unique_id=1134068622]
+position = Vector2(2264, 3231)
+
+[node name="MakeupSpawn3" type="Marker2D" parent="Items/MakeupSpawnPoints" unique_id=970122278]
+position = Vector2(2387, 2855)
+
+[node name="MakeupSpawn4" type="Marker2D" parent="Items/MakeupSpawnPoints" unique_id=25569619]
+position = Vector2(2349, 2772)
+
 [node name="NightColor" type="CanvasModulate" parent="." unique_id=4613796]
+visible = false
 color = Color(0.21376091, 0.45668876, 0.70330316, 1)
 
 [node name="Actors" type="Node2D" parent="." unique_id=315016326]

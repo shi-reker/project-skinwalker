@@ -6,7 +6,7 @@ extends Node
 # Enums
 # =========================================================
 
-enum ItemsId {NONE, KEY, HAIR_PRODUCT, PLAYER_HOUSE_KEY}
+enum ItemsId {NONE, KEY, MAKEUP, PLAYER_HOUSE_KEY}
 enum Weight {NONE, LIGHT, MEDIUM, HEAVY}
 
 
@@ -49,8 +49,9 @@ func setup(_world: World) -> void:
 func _register_items() -> void:
 	# Hair product item
 	_load_item(
-		ItemsId.HAIR_PRODUCT,
-		"res://Resources/Quests/hair_product.tres"
+		ItemsId.MAKEUP,
+		"res://Resources/Items/makeup.tres"
+		
 	)
 
 	# Player house key item
@@ -83,10 +84,10 @@ func _register_item_spawn_points() -> void:
 		"Items/HouseKeySpawnPoints"
 	)
 
-	# Hair product spawn points
+	# Make up spawn points
 	_register_spawn_points_from_path(
-		ItemsId.HAIR_PRODUCT,
-		"Items/HairProductSpawnPoints"
+		ItemsId.MAKEUP,
+		"Items/MakeupSpawnPoints"
 	)
 
 

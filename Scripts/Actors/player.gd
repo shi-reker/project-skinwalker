@@ -174,12 +174,12 @@ func _handle_interaction_pressed(target: InteractableComponent) -> void:
 	if target.weight == ItemManager.Weight.NONE:
 		target.interact.call()
 		is_interacting_with_house = false
-		get_viewport().set_input_as_handled()
+		#get_viewport().set_input_as_handled()
 	else:
 		holding_interact = true
 		hold_target = target
 		target.begin_hold()
-		get_viewport().set_input_as_handled()
+		#get_viewport().set_input_as_handled()
 func _handle_interaction_released() -> void:
 	if holding_interact and hold_target:
 		hold_target.cancel_hold()
