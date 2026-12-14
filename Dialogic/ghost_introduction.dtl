@@ -1,0 +1,19 @@
+Reimi: Hello....
+Reimi: Um... i know this might be troublesome
+Reimi: But can you help me find my student id card?
+- Sure i don't mind
+	Reimi: Thank you!
+	do QuestManager.offer_quest()
+	[end_timeline]
+- Sorry, i'm in a hurry
+	Reimi: Ahh... I understand
+	[end_timeline]
+Reimi: gl
+do 
+[end_timeline]
+Reimi: thx
+do 
+[end_timeline]
+Reimi: we fren
+do 
+[end_timeline]

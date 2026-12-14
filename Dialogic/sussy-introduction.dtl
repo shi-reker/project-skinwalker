@@ -1,0 +1,7 @@
+join Sussy center [extra_data="WOOOWWWW"]
+join Sussy center [extra_data="I really like your hair!"]
+Sussy: hiiii
+join  center [extra_data="Can you show me your brand?"]
+- sure...
+	do Dialogic.randomize_npc(QuestManager.)
+- ...
